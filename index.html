@@ -32,6 +32,10 @@ button:disabled{opacity:.4}
 .bar{display:flex;justify-content:space-between;font-size:12px;color:var(--mu);margin-top:8px}
 details summary{cursor:pointer;padding:6px 0}
 </style>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
   import { initializeApp } from "firebase/app";
   import { getAnalytics } from "firebase/analytics";
 
@@ -47,6 +51,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const analytics = getAnalytics(app);
+  </script>
 </head><body>
 <div class="haz"></div>
 <div class="w"><h1>☢ BUNKER</h1><div class="sub">OMON QOLISH O'YINI</div><div id="app"></div></div>
