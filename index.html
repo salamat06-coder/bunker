@@ -53,12 +53,12 @@ details summary{cursor:pointer;padding:8px 2px;font-weight:700;display:flex;just
 <div class="haz"></div>
 <div class="w">
   <div class="top-bar">
-    <span class="mu" id="net-st">● BUNKER v2.1</span>
+    <span class="mu" id="net-st">● BUNKER v2.2</span>
     <button class="s g" id="snd-btn">🔊 OVOZ: YONIQ</button>
   </div>
   <h1>☢ BUNKER</h1>
   <div class="sub">OMON QOLISH STRATEGIYASI</div>
-  <div id="app"><div class="p big">Tizimga ulanmoqda…</div></div>
+  <div id="app"><div class="p big">Yuklanmoqda…</div></div>
 </div>
 
 <script type="module">
@@ -78,93 +78,66 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-// --- BUNKER OVOZ EFFEKTLARI (2.5 SONIYALIK SIRENA VA KUCHAYTIRILGAN TOVUSHLAR) ---
+// --- XAVFSIZ WEB AUDIO OVOZ EFFEKTLARI ---
 let soundOn = true;
-const ctx = new (window.AudioContext || window.webkitAudioContext)();
+let ctx = null;
 
 function playSfx(type){
   if(!soundOn) return;
-  if(ctx.state === 'suspended') ctx.resume();
-  const now = ctx.currentTime;
+  try{
+    if(!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if(ctx.state === 'suspended') ctx.resume();
+    const now = ctx.currentTime;
 
-  if(type === 'siren'){
-    // 2.6 soniyalik Bunker radiatsiya sirenasi + past chastotali guvillash
-    const o1 = ctx.createOscillator();
-    const o2 = ctx.createOscillator();
+    if(type === 'siren'){
+      const o1 = ctx.createOscillator();
+      const o2 = ctx.createOscillator();
+      const g = ctx.createGain();
+      o1.type = 'sawtooth';
+      o2.type = 'triangle';
+      o1.frequency.setValueAtTime(160, now);
+      o1.frequency.linearRampToValueAtTime(420, now + 0.9);
+      o1.frequency.linearRampToValueAtTime(210, now + 1.8);
+      o1.frequency.linearRampToValueAtTime(380, now + 2.3);
+      o1.frequency.exponentialRampToValueAtTime(110, now + 2.65);
+      o2.frequency.setValueAtTime(65, now);
+      o2.frequency.linearRampToValueAtTime(55, now + 2.65);
+      g.gain.setValueAtTime(0.01, now);
+      g.gain.linearRampToValueAtTime(0.16, now + 0.25);
+      g.gain.setValueAtTime(0.15, now + 2.1);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 2.65);
+      o1.connect(g); o2.connect(g); g.connect(ctx.destination);
+      o1.start(now); o2.start(now);
+      o1.stop(now + 2.65); o2.stop(now + 2.65);
+      return;
+    }
+
+    const o = ctx.createOscillator();
     const g = ctx.createGain();
-    o1.type = 'sawtooth';
-    o2.type = 'triangle';
+    o.connect(g); g.connect(ctx.destination);
 
-    // Sirena ko'tarilib tushishi (2.6 soniya)
-    o1.frequency.setValueAtTime(160, now);
-    o1.frequency.linearRampToValueAtTime(420, now + 0.9);
-    o1.frequency.linearRampToValueAtTime(210, now + 1.8);
-    o1.frequency.linearRampToValueAtTime(380, now + 2.3);
-    o1.frequency.exponentialRampToValueAtTime(110, now + 2.65);
-
-    // Bunker temir eshiklari / generator foni
-    o2.frequency.setValueAtTime(65, now);
-    o2.frequency.linearRampToValueAtTime(55, now + 2.65);
-
-    g.gain.setValueAtTime(0.01, now);
-    g.gain.linearRampToValueAtTime(0.16, now + 0.25);
-    g.gain.setValueAtTime(0.15, now + 2.1);
-    g.gain.exponentialRampToValueAtTime(0.001, now + 2.65);
-
-    o1.connect(g); o2.connect(g); g.connect(ctx.destination);
-    o1.start(now); o2.start(now);
-    o1.stop(now + 2.65); o2.stop(now + 2.65);
-    return;
-  }
-
-  const o = ctx.createOscillator();
-  const g = ctx.createGain();
-  o.connect(g); g.connect(ctx.destination);
-
-  if(type === 'click'){
-    o.type = 'sine';
-    o.frequency.setValueAtTime(480, now);
-    o.frequency.exponentialRampToValueAtTime(200, now + 0.14);
-    g.gain.setValueAtTime(0.14, now);
-    g.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
-    o.start(now); o.stop(now + 0.14);
-  } else if(type === 'reveal'){
-    // Karta ochilganda mexanik shiqillash va ohang
-    o.type = 'triangle';
-    o.frequency.setValueAtTime(260, now);
-    o.frequency.setValueAtTime(420, now + 0.12);
-    o.frequency.exponentialRampToValueAtTime(660, now + 0.35);
-    g.gain.setValueAtTime(0.18, now);
-    g.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
-    o.start(now); o.stop(now + 0.35);
-  } else if(type === 'action'){
-    // Maxsus karta ishlatilganda
-    o.type = 'sawtooth';
-    o.frequency.setValueAtTime(320, now);
-    o.frequency.setValueAtTime(480, now + 0.15);
-    o.frequency.setValueAtTime(720, now + 0.3);
-    o.frequency.setValueAtTime(960, now + 0.45);
-    g.gain.setValueAtTime(0.15, now);
-    g.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
-    o.start(now); o.stop(now + 0.65);
-  } else if(type === 'vote'){
-    // Ovoz berilganda og'ir muhr bosish ovozi
-    o.type = 'square';
-    o.frequency.setValueAtTime(220, now);
-    o.frequency.exponentialRampToValueAtTime(110, now + 0.25);
-    g.gain.setValueAtTime(0.14, now);
-    g.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
-    o.start(now); o.stop(now + 0.25);
-  } else if(type === 'kick'){
-    // Bunkerdan haydalganda og'ir eshik yopilishi (1.2 soniya)
-    o.type = 'sawtooth';
-    o.frequency.setValueAtTime(180, now);
-    o.frequency.linearRampToValueAtTime(90, now + 0.5);
-    o.frequency.exponentialRampToValueAtTime(42, now + 1.2);
-    g.gain.setValueAtTime(0.22, now);
-    g.gain.exponentialRampToValueAtTime(0.001, now + 1.2);
-    o.start(now); o.stop(now + 1.2);
-  }
+    if(type === 'click'){
+      o.type = 'sine'; o.frequency.setValueAtTime(480, now); o.frequency.exponentialRampToValueAtTime(200, now + 0.14);
+      g.gain.setValueAtTime(0.14, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+      o.start(now); o.stop(now + 0.14);
+    } else if(type === 'reveal'){
+      o.type = 'triangle'; o.frequency.setValueAtTime(260, now); o.frequency.setValueAtTime(420, now + 0.12); o.frequency.exponentialRampToValueAtTime(660, now + 0.35);
+      g.gain.setValueAtTime(0.18, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+      o.start(now); o.stop(now + 0.35);
+    } else if(type === 'action'){
+      o.type = 'sawtooth'; o.frequency.setValueAtTime(320, now); o.frequency.setValueAtTime(480, now + 0.15); o.frequency.setValueAtTime(720, now + 0.3); o.frequency.setValueAtTime(960, now + 0.45);
+      g.gain.setValueAtTime(0.15, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+      o.start(now); o.stop(now + 0.65);
+    } else if(type === 'vote'){
+      o.type = 'square'; o.frequency.setValueAtTime(220, now); o.frequency.exponentialRampToValueAtTime(110, now + 0.25);
+      g.gain.setValueAtTime(0.14, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+      o.start(now); o.stop(now + 0.25);
+    } else if(type === 'kick'){
+      o.type = 'sawtooth'; o.frequency.setValueAtTime(180, now); o.frequency.linearRampToValueAtTime(90, now + 0.5); o.frequency.exponentialRampToValueAtTime(42, now + 1.2);
+      g.gain.setValueAtTime(0.22, now); g.gain.exponentialRampToValueAtTime(0.001, now + 1.2);
+      o.start(now); o.stop(now + 1.2);
+    }
+  }catch(e){}
 }
 
 const $=s=>document.querySelector(s);$('#snd-btn').onclick=()=>{
@@ -180,7 +153,6 @@ function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);v===null?lo
 let room=null,players={},code='',unsubs=[],err='',msg='',lastRound=0,lastOutLen=0;
 const me={id:ls('bk_id')||('p'+Math.random().toString(36).slice(2,9)),name:ls('bk_name')||''};ls('bk_id',me.id);
 
-// --- KREATIV VA BALANSLANGAN KARTALAR BAZASI ---
 const D={
 "Kasb":[
   ["Jarroh shifokor",1],["Muhandis-mexanik",1],["Agronom-dehqon",1],["Harbiy qutqaruvchi",1],
@@ -192,311 +164,4 @@ const D={
 ],
 "Salomatlik":[
   ["Mutlaqo sog'lom",1],["Temir immunitet",1],["Sportchi (chidamli)",1],["O'tkir ko'rish qobiliyati",1],
-  ["Allergiya (gul changiga)",0],["Yengil miopiya (ko'zoynak)",0],["Yassioyoqlik",0],["Tez-tez bosh og'rig'i",0],
-  ["Astma (ingalyator kerak)",-1],["Qandli diabet",-1],["Yurak yetishmovchiligi",-1],["Surunkali uyqusizlik",-1],
-  ["Bel churrasi (og'ir ko'tarolmaydi)",-1],["Epilepsiya",-1],["Klaustrofobiya xurujlari",-1]
-],
-"Hobbi":[
-  ["Baliq ovlash va ovchilik",1],["Issiqxona bog'dorchiligi",1],["Duradgorlik",1],["Radioelektronika yig'ish",1],
-  ["Dorivor o'simliklar yig'ish",1],["Shaxmat va mantiq",0],["Gitara chalish",0],["Rasm chizish",0],
-  ["Kitob o'qish",0],["Pazandachilik",1],["Karta o'yinlari",0],["Yugurish",0],
-  ["Video o'yinlar",-1],["Tungi klublar",-1],["Qimor o'yinlari",-1],["Kun bo'yi uxlash",-1],["Xarid qilish (shopogolik)",-1]
-],
-"Xarakter":[
-  ["Sovuqqon va vazmin",1],["Tashabbuskor lider",1],["Mehnatkash",1],["Hazilkash (ruhiyatni ko'taradi)",1],
-  ["Rahmdil va g'amxo'r",1],["Kamgap",0],["Qiziquvchan",0],["Ehtiyotkor",0],
-  ["Perfeksionist",0],["Jahldor va tajovuzkor",-1],["Vahimachi (panikyor)",-1],["Xudbin (egoist)",-1],
-  ["Yolg'onchi",-1],["Dangasa",-1],["Hasadgo'y",-1]
-],
-"Bagaj":[
-  ["Katta harbiy dori qutisi",1],["Universal asboblar jamlanmasi",1],["100 xil sabzavot urug'lari",1],["Suv tozalash filtri",1],
-  ["Quyosh batareyasi paneli",1],["O't oldirgich va 5 ta pichoq",1],["Tibbiy ensiklopediya",0],["Shaxmat va stol o'yinlari",0],
-  ["Akustik gitara",0],["Issiq jun adyollar",0],["Chiroq va batareykalar",1],["5 litr spirt (antiseptik)",1],
-  ["Selfi tayoq va ring-lampa",-1],["Qimmatbaho brend soat",-1],["Katta devor ko'zgusi",-1],["Bo'sh chamadon",-1],["PlayStation 5 (televizorsiz)",-1]
-],
-"Fobiya":[
-  ["Fobiyasi yo'q (jasur)",1],["Fobiyasi yo'q",1],["Balandlikdan qo'rqadi",0],["Ochiq dengizdan qo'rqadi",0],
-  ["Ilonlardan qo'rqadi",0],["Yopiq tor joydan (klaustrofobiya)",-1],["Qorong'ulikdan qo'rqadi",-1],
-  ["Qon ko'rsa hushidan ketadi",-1],["Hasharot va kalamushlardan qo'rqadi",-1],["Bakteriya va kirdan qo'rqadi",-1]
-],
-"Fakt":[
-  ["Birinchi tibbiy yordam kursini tugatgan",1],["Harbiy xizmatni o'tagan",1],["5 ta xorijiy tilni biladi",0],
-  ["Bunker qurilishida ishlagan",1],["O'qotar quroldan yaxshi otadi",1],["Uzoq vaqt ovqatsiz chiday oladi",1],
-  ["Qorong'uda yaxshi ko'radi",1],["Juda qattiq xurrak otadi",-1],["Sir saqlay olmaydi",-1],
-  ["Oyparast (tunda yuradi)",-1],["Ko'p ovqat yeydi (2 kishilik)",-1],["Texnikani tez buzib qo'yadi",-1]
-]};
-
-const ACTIONS = [
-  {id:"immune", name:"🛡️ IMMUNITET", desc:"Bu raundda sizga berilgan barcha ovozlar bekor qilinadi!"},
-  {id:"double", name:"⚖️ IKKITA OVOZ (2x)", desc:"Bu raunddagi ovozingiz 2 ta ovoz sifatida hisoblanadi!"},
-  {id:"reroll_job", name:"🔄 KASBNI YANGILASH", desc:"O'z kasb kartangizni bazadan yangi tasodifiy kasbga almashtirasiz."},
-  {id:"heal", name:"💉 SOG'LIQNI TIKLASH", desc:"Salomatlik kartangiz 'Mutlaqo sog'lom' holatiga o'zgaradi."},
-  {id:"force_rev", name:"🔍 MAJBURIY OCHISH", desc:"Boshqa o'yinchining tasodifiy 1 ta yopiq kartasini majburan ochtiradi."}
-];
-
-const DISASTERS = [
-  {
-    title: "☢ YADRO QISHI",
-    desc: "Yirik davlatlar o'rtasidagi yadro urushidan so'ng osmonni qora kul qopladi. Tashqarida harorat -55°C, radiatsiya darajasi halokatli.",
-    events: [
-      "1-raund: Bunker eshiklari muhrlandi. Hozircha hamma tizimlar me'yorda, faqat kasbingizni oching va tanishing.",
-      "2-raund: Tashqaridagi sovuq tufayli isitish tizimi ishdan chiqdi! Zudlik bilan texnikani tushunadigan odam kerak.",
-      "3-raund: Radiatsiya shamoli filtrlar orqali o'tdi. Ba'zi o'yinchilarda nurlanish alomatlari bor — shifokor va dorilar zarur.",
-      "4-raund: Oziq-ovqat zaxirasi kamaymoqda. Bunkerdagi issiqxonada ekin yetishtirish va ozuqani tejash kerak.",
-      "5-raund: Bunkerdagi ruhiy bosim kuchaydi. Jamoani birlashtiruvchi sovuqqon lider kerak."
-    ]
-  },
-  {
-    title: "🦠 'OMEGA' PANDEMIYASI",
-    desc: "Laboratoriyadan chiqqan noma'lum virus insoniyatning 98% qismini yo'q qildi. Tashqarida havo va suv zararlangan.",
-    events: [
-      "1-raund: Karantin boshlandi. Faqat kasblaringizni oching va kim bunker uchun foydali ekanini muhokama qiling.",
-      "2-raund: Bunkerga virusning yengil shtammi kirib qoldi! Immuniteti zaif va kasal odamlar katta xavf tug'dirmoqda.",
-      "3-raund: Suv tozalash tizimida bakteriyalar ko'paydi. Kimyo yoki suv tozalash vositalarisiz hamma zaharlanishi mumkin.",
-      "4-raund: Tashqaridan omon qolganlar guruhi bunkerga hujum qilishga urinyapti. Mudofaa va sovuqqonlik kerak.",
-      "5-raund: Vaksina yaratish uchun laboratoriya jihozlarini ishga tushirish vaqti keldi."
-    ]
-  },
-  {
-    title: "☄️ METEORIT YOMG'IRI",
-    desc: "Ulkan asteroid Yer bilan to'qnashdi. Tektonik plitalar siljib, shaharlar vayron bo'ldi. Tashqarida zaharli gazlar tarqalgan.",
-    events: [
-      "1-raund: Yer osti bunkeriga tushdingiz. Chiroqlar miltillamoqda. Kasbingizni e'lon qiling.",
-      "2-raund: Kuchli yer silkinishidan so'ng bunker devoridan suv siza boshladi. Qurilish va ta'mirlash ishlari zarur.",
-      "3-raund: Dizel generatorning yoqilg'isi tugayapti. Muqobil energiya manbaini ulash kerak.",
-      "4-raund: Havo almashtirish shaxtasini tosh bosib qoldi. Kislorod kamaymoqda, vahima qilmaslik kerak!",
-      "5-raund: Yer yuzasiga chiqish va yangi sivilizatsiya qurish uchun eng kuchli va foydali jamoani tanlang."
-    ]
-  }
-];
-
-function genBio(){
-  const male = Math.random() < 0.5;
-  const age = 18 + Math.floor(Math.random()*54);
-  const fertile = age <= 52 ? (Math.random() < 0.85) : (male && Math.random() < 0.4);
-  const txt = `${male?'Erkak':'Ayol'}, ${age} yosh (${fertile?'nasl qoldira oladi':'bepusht'})`;
-  const val = (age<=45 && fertile) ? 1 : (age>58 && !fertile) ? -1 : 0;
-  return {k:"Biologiya", t:txt, v:val};
-}
-
-function genCards(){
-  const cs = [genBio()];
-  for(const k in D){
-    const [n,v] = pick(D[k]);
-    cs.push({k, t:n, v});
-  }
-  return cs;
-}
-
-function watch(c){
-  code=c; ls('bk_code',c); unsubs.forEach(f=>f()); unsubs=[];
-  unsubs.push(onSnapshot(doc(db,'rooms',c), s=>{
-    room = s.exists() ? s.data() : null;
-    if(room){
-      if(room.round > lastRound && room.round > 0) playSfx('siren');
-      if(room.out && room.out.length > lastOutLen) playSfx('kick');
-      lastRound = room.round;
-      lastOutLen = room.out ? room.out.length : 0;
-    }
-    draw();
-  }, e=>{err='Ulanish xatosi: '+e.message; draw()}));
-
-  unsubs.push(onSnapshot(collection(db,'rooms',c,'players'), q=>{
-    players={};
-    q.docs.forEach(d=>players[d.id]=d.data());
-    draw();
-  }, e=>{err='Ulanish xatosi: '+e.message; draw()}));
-}
-
-async function create(){
-  playSfx('click');
-  const n=$('#nm').value.trim(); if(!n) return say('Ismingizni yozing');
-  me.name=n; ls('bk_name',n);
-  const c=Array.from({length:4},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ"[Math.floor(Math.random()*24)]).join('');
-  try{
-    await setDoc(doc(db,'rooms',c),{
-      host:me.id, phase:'lobby', round:0, out:[], last:'',
-      extraAllowedRound:0, runoff:[], voteRound:1, created:Date.now()
-    });
-    await setDoc(doc(db,'rooms',c,'players',me.id),{
-      name:n, cards:genCards(), rev:[], vote:'', action:pick(ACTIONS), actUsed:false, immuneRound:0, doubleRound:0
-    });
-    watch(c);
-  }catch(e){say('Xona yaratib bo\'lmadi: '+e.message)}
-}
-
-async function join(){
-  playSfx('click');
-  const n=$('#nm').value.trim(), c=$('#cd').value.trim().toUpperCase();
-  if(!n||c.length!==4) return say('Ism va 4 harfli kodni yozing');
-  me.name=n; ls('bk_name',n);
-  try{
-    const r=await getDoc(doc(db,'rooms',c));
-    if(!r.exists()) return say('Bunday xona topilmadi');
-    const p=await getDoc(doc(db,'rooms',c,'players',me.id));
-    if(!p.exists()){
-      if(r.data().phase!=='lobby') return say("O'yin allaqachon boshlangan");
-      await setDoc(doc(db,'rooms',c,'players',me.id),{
-        name:n, cards:genCards(), rev:[], vote:'', action:pick(ACTIONS), actUsed:false, immuneRound:0, doubleRound:0
-      });
-    }
-    watch(c);
-  }catch(e){say('Ulanib bo\'lmadi: '+e.message)}
-}
-
-function say(m){err=m; draw()}
-function notice(m){msg=m; draw()}
-function leave(){playSfx('click'); unsubs.forEach(f=>f()); unsubs=[]; room=null; players={}; code=''; lastRound=0; lastOutLen=0; ls('bk_code',null); draw()}
-
-async function start(){
-  const n=Object.keys(players).length;
-  if(n<3) return say("O'yinni boshlash uchun kamida 3 o'yinchi kerak");
-  playSfx('siren');
-  const dis = pick(DISASTERS);
-  await updateDoc(doc(db,'rooms',code),{
-    phase:'play', round:1, out:[], last:'', extraAllowedRound:0, runoff:[], voteRound:1,
-    cap:Math.max(1, Math.floor(n/2)),
-    disTitle: dis.title,
-    disDesc: dis.desc,
-    disEvents: dis.events,
-    area: pick([90,130,180])+' m²',
-    food: pick(["1 yilga","1.5 yilga","2 yilga"])+' yetarli zaxira'
-  });
-}
-
-async function reveal(i){
-  const p=players[me.id];
-  if(!p || room.out.includes(me.id) || p.rev.includes(i)) return;
-  // HAMMA UCHUN (Hostga ham!) 1-raundda FAQAT Kasb (index 1) ochilishi shart
-  if(room.round === 1 && i !== 1){
-    return say("1-raundda faqat 'KASB' kartasini ochish mumkin!");
-  }
-  const maxAllowed = room.round + (room.extraAllowedRound === room.round ? 1 : 0);
-  if(p.rev.length >= maxAllowed){
-    return say(`Bu raundda karta ochish limiti (${maxAllowed} ta) tugadi!`);
-  }
-  playSfx('reveal');
-  await updateDoc(doc(db,'rooms',code,'players',me.id),{rev:[...p.rev,i]});
-}
-
-async function allowExtraCard(){
-  playSfx('action');
-  await updateDoc(doc(db,'rooms',code),{extraAllowedRound: room.round});
-  notice("Barcha o'yinchilarga yana 1 ta qo'shimcha karta ochishga ruxsat berildi!");
-}
-
-async function useAction(){
-  const p = players[me.id];
-  if(!p || p.actUsed || room.out.includes(me.id)) return;
-  playSfx('action');
-  const actId = p.action.id;
-  if(actId === 'immune'){
-    await updateDoc(doc(db,'rooms',code,'players',me.id),{actUsed:true, immuneRound: room.round});
-    notice("🛡️ IMMUNITET faollashdi! Bu raundda sizga berilgan ovozlar hisoblanmaydi.");
-  } else if(actId === 'double'){
-    await updateDoc(doc(db,'rooms',code,'players',me.id),{actUsed:true, doubleRound: room.round});
-    notice("⚖️ IKKITA OVOZ faollashdi! Bu raunddagi ovozingiz 2x hisoblanadi.");
-  } else if(actId === 'reroll_job'){
-    const [n,v] = pick(D["Kasb"]);
-    const newCards = [...p.cards];
-    newCards[1] = {k:"Kasb", t:n, v};
-    await updateDoc(doc(db,'rooms',code,'players',me.id),{actUsed:true, cards:newCards});
-    notice(`🔄 Kasbingiz yangilandi: ${n}!`);
-  } else if(actId === 'heal'){
-    const newCards = [...p.cards];
-    newCards[2] = {k:"Salomatlik", t:"Mutlaqo sog'lom", v:1};
-    await updateDoc(doc(db,'rooms',code,'players',me.id),{actUsed:true, cards:newCards});
-    notice("💉 Salomatligingiz to'liq tiklandi!");
-  } else if(actId === 'force_rev'){
-    const others = Object.keys(players).filter(id => id !== me.id && !room.out.includes(id));
-    let targetId = null, closedIdx = [];
-    for(const oid of others){
-      const cl = [0,1,2,3,4,5,6,7].filter(idx => !players[oid].rev.includes(idx));
-      if(cl.length > 0){ targetId = oid; closedIdx = cl; break; }
-    }
-    if(!targetId) return say("Boshqa o'yinchilarda yopiq karta qolmagan!");
-    const chosen = pick(closedIdx);
-    await updateDoc(doc(db,'rooms',code,'players',targetId),{rev:[...players[targetId].rev, chosen]});
-    await updateDoc(doc(db,'rooms',code,'players',me.id),{actUsed:true});
-    notice(`🔍 ${players[targetId].name}ning '${players[targetId].cards[chosen].k}' kartasi majburan ochildi!`);
-  }
-}
-
-async function startVote(){
-  if(room.round <= 1) return say("1-raundda ovoz berish mumkin emas!");
-  playSfx('click');
-  await Promise.all(Object.keys(players).map(i=>updateDoc(doc(db,'rooms',code,'players',i),{vote:''})));
-  await updateDoc(doc(db,'rooms',code),{phase:'vote', runoff:[], voteRound:1});
-}
-
-async function backToPlay(){
-  playSfx('click');
-  await updateDoc(doc(db,'rooms',code),{phase:'play', runoff:[], voteRound:1});
-}
-
-async function vote(id){
-  if(room.round <= 1 || room.out.includes(me.id) || id === me.id) return;
-  if(room.runoff && room.runoff.length > 0 && !room.runoff.includes(id)) return;
-  playSfx('vote');
-  await updateDoc(doc(db,'rooms',code,'players',me.id),{vote:id});
-}
-
-function getVoteCounts(){
-  const alive = Object.keys(players).filter(i=>!room.out.includes(i));
-  const counts = {};
-  alive.forEach(i => counts[i] = 0);
-  alive.forEach(voterId => {
-    const vp = players[voterId];
-    const targetId = vp.vote;
-    if(targetId && alive.includes(targetId)){
-      if(players[targetId].immuneRound === room.round) return;
-      const weight = (vp.doubleRound === room.round) ? 2 : 1;
-      counts[targetId] = (counts[targetId] || 0) + weight;
-    }
-  });
-  return counts;
-}
-
-async function tally(){
-  const alive = Object.keys(players).filter(i=>!room.out.includes(i));
-  const counts = getVoteCounts();
-  const candidates = (room.runoff && room.runoff.length > 0) ? room.runoff : alive;
-  const maxVotes = Math.max(0, ...candidates.map(i => counts[i] || 0));
-
-  if(maxVotes === 0) return say("Hali hech kim ovoz bermadi (yoki nomzodda immunitet bor)!");
-
-  const tied = candidates.filter(i => (counts[i] || 0) === maxVotes);
-
-  // Ovozlar teng kelsa -> QAYTA OVOZ BERISH (2-TUR)
-  if(tied.length > 1 && room.voteRound === 1){
-    playSfx('action');
-    await Promise.all(Object.keys(players).map(i=>updateDoc(doc(db,'rooms',code,'players',i),{vote:''})));
-    await updateDoc(doc(db,'rooms',code),{runoff: tied, voteRound: 2});
-    notice("⚖️ OVOZLAR TENG KELDI! Endi faqat teng ovoz olgan nomzodlar ustida qayta ovoz beriladi.");
-    return;
-  }
-
-  const kickedId = pick(tied);
-  const left = alive.length - 1;
-  playSfx('kick');
-
-  await Promise.all(Object.keys(players).map(i=>updateDoc(doc(db,'rooms',code,'players',i),{vote:''})));
-  await updateDoc(doc(db,'rooms',code),{
-    out: [...room.out, kickedId],
-    last: kickedId,
-    round: room.round + 1,
-    runoff: [],
-    voteRound: 1,
-    phase: left <= room.cap ? 'end' : 'play'
-  });
-}
-
-async function nextRoundFromR1(){
-  playSfx('siren');
-  await updateDoc(doc(db,'rooms',code),{round: 2, phase: 'play'});
-}
-
-async function again(){
-  playSfx('siren');
-  await Promise.all(Object.keys(players).map(i=>updateDoc(doc(db,'rooms',code,'players',i),{
-    cards:genCards(), rev:[], vote:'', action:pick(ACTIONS), actUsed:
+  ["Allergiya (gul changiga)",0],["Yengil miopiya (ko'zoynak)",0],["Yassioyoqlik",0],["Tez-tez bosh og'rig'i",
