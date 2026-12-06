@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BUNKER</title>
+<style>
+:root{--bg:#14171a;--pn:#1e2328;--ln:#3a4249;--tx:#d8dde1;--mu:#8b959d;--am:#f2b705;--gd:#6fcf6f;--bd:#e05555;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#14171a}}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font-family:'Courier New',ui-monospace,monospace;-webkit-tap-highlight-color:transparent}
+body{background-image:repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 4px);min-height:100vh}
+.w{max-width:480px;margin:0 auto;padding:12px}
+.haz{height:12px;background:repeating-linear-gradient(45deg,var(--am) 0 12px,#111 12px 24px);border-radius:2px}
+h1{font-size:34px;letter-spacing:8px;text-align:center;margin:14px 0 2px;color:var(--am);text-shadow:0 0 12px #f2b70555}
+.sub{text-align:center;color:var(--mu);font-size:12px;letter-spacing:2px;margin-bottom:14px}
+.p{background:var(--pn);border:2px solid var(--ln);border-radius:6px;padding:12px;margin:10px 0;position:relative;box-shadow:inset 0 0 0 3px #00000040}
+.p:before,.p:after{content:"";position:absolute;top:5px;width:6px;height:6px;border-radius:50%;background:#4b545c}.p:before{left:5px}.p:after{right:5px}
+.p h2{margin:0 0 8px;font-size:13px;letter-spacing:3px;color:var(--am);text-transform:uppercase}
+input{width:100%;background:#0e1113;border:2px solid var(--ln);color:var(--tx);padding:13px;font:inherit;font-size:16px;border-radius:4px;margin:5px 0}
+button{font:inherit;font-weight:700;letter-spacing:1px;background:var(--am);color:#111;border:0;padding:13px 14px;border-radius:4px;width:100%;margin:5px 0;font-size:15px;touch-action:manipulation}
+button.g{background:transparent;color:var(--am);border:2px solid var(--am)}button.s{width:auto;padding:8px 12px;margin:0;font-size:13px}
+button:disabled{opacity:.4}
+.code{font-size:44px;letter-spacing:12px;text-align:center;color:var(--am);padding:6px 0 6px 12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--ln)}.row:last-child{border:0}
+.mu{color:var(--mu);font-size:12px}.out{opacity:.45;text-decoration:line-through}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.c{background:#0e1113;border:2px solid var(--ln);border-radius:4px;padding:8px;min-height:62px;font-size:13px}
+.c b{display:block;font-size:10px;letter-spacing:2px;color:var(--mu);margin-bottom:3px;text-transform:uppercase}
+.c.v1{border-color:#3f7a3f}.c.v-1{border-color:#8a3a3a}.c.v0{border-color:#8a7a2a}
+.c.h{color:var(--mu);text-align:center;border-style:dashed}.c.mine{background:#171c20}
+.tag{display:inline-block;border:1px solid var(--am);color:var(--am);font-size:11px;padding:1px 6px;border-radius:3px;margin:2px 2px 0 0}
+.big{text-align:center;font-size:20px;color:var(--am);margin:6px 0}
+.warn{background:#3a1e1e;border:2px solid var(--bd);color:#ffb4b4;padding:10px;border-radius:4px;margin:10px 0;font-size:13px}
+.bar{display:flex;justify-content:space-between;font-size:12px;color:var(--mu);margin-top:8px}
+details summary{cursor:pointer;padding:6px 0}
+</style></head><body>
+<div class="haz"></div>
+<div class="w"><h1>☢ BUNKER</h1><div class="sub">OMON QOLISH O'YINI</div><div id="app"></div></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}}
+let db=null,room=null,players={},code='',unsubs=[],err='',ready=false;
+const me={id:ls('bk_id')||('p'+Math.random().toString(36).slice(2,9)),name:ls('bk_name')||''};ls('bk_id',me.id);
+const D={
+"Kasb":[["Shifokor",1],["Muhandis",1],["Dehqon",1],["Oshpaz",1],["Elektrik",1],["O'qituvchi",0],["Haydovchi",0],["Dasturchi",0],["Sotuvchi",0],["Bloger",-1],["Menejer",-1],["Aktyor",-1],["Siyosatchi",-1]],
+"Salomatlik":[["Mutlaqo sog'lom",1],["Jismonan baquvvat",1],["Allergiyasi bor",0],["Astma (yengil)",0],["Tez charchaydi",-1],["Surunkali yo'tal",-1],["Qand kasalligi",-1]],
+"Hobbi":[["Baliq ovlash",1],["Bog'dorchilik",1],["Shaxmat",0],["Gitara chalish",0],["Kolleksiya yig'ish",0],["Video o'yinlar",-1],["Kun bo'yi uxlash",-1]],
+"Xarakter":[["Sabrli",1],["Tashabbuskor",1],["Do'stona",1],["Xotirjam",0],["Ijodkor",0],["Jahldor",-1],["Dangasa",-1],["Yolg'onchi",-1]],
+"Bagaj":[["Dori qutisi",1],["Asboblar to'plami",1],["Sabzavot urug'lari",1],["Kitoblar",0],["Karta o'yinlari",0],["Gitara",0],["Selfi tayoq",-1],["Katta ko'zgu",-1],["Qimmat soat",-1]],
+"Fobiya":[["Yo'q",1],["Yo'q",1],["Balandlik",0],["Suv",0],["Hasharotlar",-1],["Qorong'ulik",-1],["Qon",-1]],
+"Fakt":[["Birinchi yordam biladi",1],["Bolalar bilan til topishadi",1],["Uch tilni biladi",0],["Yarim tunda uyg'onadi",0],["Qattiq xurrak otadi",-1],["Sirni saqlay olmaydi",-1]]};
+function gen(){for(let t=0;t<400;t++){const age=18+Math.floor(Math.random()*58);let cs=[{k:"Yosh",t:age+" yosh",v:age<=45?1:age<=60?0:-1}];
+for(const k in D){const [n,v]=pick(D[k]);cs.push({k,t:n,v})}
+if(Math.abs(cs.reduce((a,c)=>a+c.v,0))<=1)return cs}return []}
+const DIS=["Yadro urushi","O'limga olib boruvchi virus","Meteorit yog'ini","Kimyoviy ifloslanish","Quyosh bo'roni","Zombi epidemiyasi"];
+const EXTRA=["Tibbiy xona bor","Dizel generator bor","Issiqxona bor","Kutubxona bor","Suv filtri eskirgan","Ventilyatsiya ba'zan buziladi","Ombor kichkina","Aloqa uzilgan"];
+function db_(){return db}
+function watch(c){code=c;ls('bk_code',c);unsubs.forEach(f=>f());unsubs=[];
+unsubs.push(db.doc('rooms/'+c).onSnapshot(s=>{room=s.exists?s.data():null;draw()},e=>{err='Ulanish xatosi';draw()}));
+unsubs.push(db.collection('rooms/'+c+'/players').onSnapshot(q=>{players={};q.docs.forEach(d=>players[d.id]=d.data());draw()},e=>{err='Ulanish xatosi';draw()}))}
+async function create(){const n=$('#nm').value.trim();if(!n)return say('Ismingizni yozing');me.name=n;ls('bk_name',n);
+const c=Array.from({length:4},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ"[Math.floor(Math.random()*24)]).join('');
+try{await db.doc('rooms/'+c).set({host:me.id,phase:'lobby',round:0,out:[],last:'',created:Date.now()});await db.doc('rooms/'+c+'/players/'+me.id).set({name:n,cards:gen(),rev:[],vote:''});watch(c)}catch(e){say('Xona yaratib bo\'lmadi')}}
+async function join(){const n=$('#nm').value.trim(),c=$('#cd').value.trim().toUpperCase();if(!n||c.length!==4)return say('Ism va 4 harfli kodni yozing');
+me.name=n;ls('bk_name',n);try{const r=await db.doc('rooms/'+c).get();if(!r.exists)return say('Bunday xona topilmadi');
+const p=await db.doc('rooms/'+c+'/players/'+me.id).get();
+if(!p.exists){if(r.data().phase!=='lobby')return say("O'yin boshlangan");await db.doc('rooms/'+c+'/players/'+me.id).set({name:n,cards:gen(),rev:[],vote:''})}
+watch(c)}catch(e){say('Ulanib bo\'lmadi')}}
+function say(m){err=m;draw()}
+function leave(){unsubs.forEach(f=>f());unsubs=[];room=null;players={};code='';ls('bk_code',null);draw()}
+async function start(){const n=Object.keys(players).length;if(n<3)return say("Kamida 3 o'yinchi kerak");
+await db.doc('rooms/'+code).update({phase:'play',round:1,out:[],last:'',cap:Math.max(1,Math.ceil(n/2)),disaster:pick(DIS),area:pick([80,120,200])+' m²',food:pick(["6 oyga","1 yilga","2 yilga"])+' oziq-ovqat',ex:[pick(EXTRA),pick(EXTRA)]})}
+async function reveal(i){const p=players[me.id];if(!p||room.out.includes(me.id)||p.rev.includes(i))return;if(p.rev.length>=room.round)return say('Bu raundda ochish limiti tugadi');
+await db.doc('rooms/'+code+'/players/'+me.id).update({rev:[...p.rev,i]})}
+const setPh=p=>db.doc('rooms/'+code).update({phase:p});
+async function vote(id){await db.doc('rooms/'+code+'/players/'+me.id).update({vote:id})}
+async function tally(){const alive=Object.keys(players).filter(i=>!room.out.includes(i)),c={};
+alive.forEach(i=>{const v=players[i].vote;if(v&&alive.includes(v))c[v]=(c[v]||0)+1});const m=Math.max(0,...Object.values(c));
+if(!m)return say("Hali hech kim ovoz bermadi");const t=pick(alive.filter(i=>c[i]===m));
+const left=alive.length-1;await Promise.all(Object.keys(players).map(i=>db.doc('rooms/'+code+'/players/'+i).update({vote:''})));
+await db.doc('rooms/'+code).update({out:[...room.out,t],last:t,round:room.round+1,phase:left<=room.cap?'end':'play'})}
+async function again(){await Promise.all(Object.keys(players).map(i=>db.doc('rooms/'+code+'/players/'+i).update({cards:gen(),rev:[],vote:''})));await db.doc('rooms/'+code).update({phase:'lobby',round:0,out:[],last:''})}
+function card(c,show,mine){return show?`<div class="c v${c.v} ${mine?'mine':''}"><b>${esc(c.k)}</b>${esc(c.t)}</div>`:`<div class="c h"><b>${esc(c.k)}</b>▓▓▓▓</div>`}
+function draw(){const a=$('#app');if(!ready){a.innerHTML='<div class="p big">Ulanmoqda…</div>';return}
+if(!db){a.innerHTML='<div class="warn">Real vaqt rejimi ishlamayapti. Sahifani claude.ai hisobingiz bilan oching.</div>';return}
+const e=err?`<div class="warn">${esc(err)}</div>`:'';err='';
+if(!code||!room){a.innerHTML=e+`<div class="p"><h2>Kirish</h2><input id="nm" placeholder="Ismingiz" maxlength="14" value="${esc(me.name)}"><button data-a="create">YANGI XONA OCHISH</button></div><div class="p"><h2>Xonaga qo'shilish</h2><input id="cd" placeholder="KOD" maxlength="4" style="text-transform:uppercase;text-align:center;letter-spacing:8px"><button class="g" data-a="join">QO'SHILISH</button></div><div class="p mu">Bunker sig'imi cheklangan. Kim omon qoladi — ovoz berish hal qiladi.</div>`;return}
+const ids=Object.keys(players),host=room.host===me.id,mp=players[me.id];let h=e;
+const nameOf=i=>players[i]?esc(players[i].name):'?';
+if(room.phase==='lobby'){h+=`<div class="p"><h2>Xona kodi</h2><div class="code">${esc(code)}</div><div class="mu" style="text-align:center">Do'stlaringizga shu kodni yuboring</div></div><div class="p"><h2>O'yinchilar (${ids.length})</h2>${ids.map(i=>`<div class="row"><span>${nameOf(i)}${i===room.host?' ★':''}</span></div>`).join('')}</div>`+(host?`<button data-a="start">BUNKERNI YOPISH · BOSHLASH</button>`:'<div class="p big">Boshqaruvchi boshlashini kuting…</div>')+`<button class="g" data-a="leave">CHIQISH</button>`}
+else{const alive=ids.filter(i=>!room.out.includes(i)),end=room.phase==='end',vp=room.phase==='vote';
+h+=`<div class="p"><h2>☣ Katastrofa: ${esc(room.disaster)}</h2><div>Bunker: ${esc(room.area)} · ${esc(room.food)}</div><div>${room.ex.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div><div class="big">Joylar: ${room.cap} · Tirik: ${alive.length}</div><div class="bar"><span>RAUND ${room.round}</span><span>${end?'YAKUN':vp?'OVOZ BERISH':'MUHOKAMA'}</span><span>#${esc(code)}</span></div></div>`;
+if(room.last&&players[room.last])h+=`<div class="warn">🚪 Chiqarib yuborildi: <b>${nameOf(room.last)}</b></div>`;
+if(end)h+=`<div class="p"><h2>Omon qolganlar</h2><div class="big">${alive.map(nameOf).join(' · ')}</div></div>`;
+if(mp){const dead=room.out.includes(me.id);h+=`<div class="p"><h2>Sizning kartalaringiz${dead?' (chiqarilgansiz)':''}</h2><div class="cards">${mp.cards.map((c,i)=>{const r=mp.rev.includes(i);return card(c,true,true).replace('</div>',r?'<span class="tag">ochiq</span></div>':(!dead&&!end?`<button class="s" data-a="rev" data-i="${i}">OCHISH</button></div>`:'</div>'))}).join('')}</div><div class="mu" style="margin-top:6px">Raund boshiga ochish limiti: ${room.round} ta (${mp.rev.length} ochilgan)</div></div>`}
+h+=`<div class="p"><h2>O'yinchilar</h2>${ids.map(i=>{const p=players[i],o=room.out.includes(i),show=end||o;
+return `<details ${i===me.id?'':''}><summary class="${o?'out':''}">${nameOf(i)}${i===room.host?' ★':''}${vp&&p.vote?' ✔':''} <span class="mu">(${p.rev.length}/8 ochiq)</span></summary><div class="cards">${p.cards.map((c,k)=>card(c,show||p.rev.includes(k))).join('')}</div>${vp&&!o&&i!==me.id&&mp&&!room.out.includes(me.id)?`<button class="s" style="margin:6px 0" data-a="vote" data-i="${i}">${mp.vote===i?'✔ OVOZ BERILGAN':'OVOZ BERISH'}</button>`:''}</details>`}).join('')}</div>`;
+if(host&&!end){h+=vp?`<div class="mu" style="text-align:center">Ovoz berganlar: ${alive.filter(i=>players[i].vote).length}/${alive.length}</div><button data-a="tally">OVOZLARNI SANASH</button><button class="g" data-a="ph" data-i="play">MUHOKAMAGA QAYTISH</button>`:`<button data-a="ph" data-i="vote">OVOZ BERISHNI BOSHLASH</button>`}
+if(host&&end)h+=`<button data-a="again">YANGI O'YIN (shu xonada)</button>`;
+h+=`<button class="g" data-a="leave">CHIQISH</button>`}
+const open=[...a.querySelectorAll('details')].map(d=>d.open);a.innerHTML=h;a.querySelectorAll('details').forEach((d,i)=>{if(open[i])d.open=true})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=b.dataset.i;
+({create,join,start,leave,tally,again,rev:()=>reveal(+i),vote:()=>vote(i),ph:()=>setPh(i)})[a]()});
+(async()=>{try{db=await Promise.race([claude.use('db'),new Promise(r=>setTimeout(()=>r(null),10000))])}catch(e){db=null}
+ready=true;draw();const c=ls('bk_code');if(db&&c){try{const p=await db.doc('rooms/'+c+'/players/'+me.id).get();if(p.exists)watch(c)}catch(e){}}})();
+</script></body></html>
