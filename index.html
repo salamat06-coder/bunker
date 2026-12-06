@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="uz"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BUNKER PRO v3.1</title>
+<title>BUNKER PRO v3.4</title>
 <style>
 :root{--bg:#121518;--pn:#1b2025;--ln:#363e46;--tx:#e1e6eb;--mu:#8c969e;--am:#f2b705;--gd:#5cd65c;--bd:#e65050;--cy:#38bdf8;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font-family:'Courier New',ui-monospace,monospace;-webkit-tap-highlight-color:transparent}
@@ -49,12 +49,21 @@ details summary{cursor:pointer;padding:8px 2px;font-weight:700;display:flex;just
 .v-right{display:flex;align-items:center;gap:8px}
 .v-badge{background:var(--am);color:#111;font-weight:700;padding:4px 9px;border-radius:4px;font-size:12px;white-space:nowrap}
 .v-item.top .v-badge{background:var(--bd);color:#fff}
+.sim-box{background:linear-gradient(180deg,#141a21,#0d1012);border:2px solid var(--cy);border-radius:6px;padding:12px;margin:12px 0;box-shadow:0 0 24px #38bdf822}
+.meter{height:12px;background:#090b0d;border:1px solid var(--ln);border-radius:6px;overflow:hidden;margin:8px 0}
+.meter-fill{height:100%;transition:width .6s ease}
+.chronicle{border-left:2px solid var(--am);padding-left:10px;margin:10px 0 4px}
+.ch-step{margin-bottom:10px;font-size:12.5px;line-height:1.45}
+.ch-step b{color:var(--am);display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:2px}
+.title-badge{display:inline-block;background:#1e293b;border:1px solid var(--am);color:var(--am);font-size:11px;padding:3px 7px;border-radius:4px;margin:0 0 8px;font-weight:700}
+.av{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:50%;background:#0d1012;border:1.5px solid var(--am);font-size:14px;margin-right:6px;vertical-align:middle;flex-shrink:0}
+.av.hidden-job{border-color:var(--ln);opacity:.8}
 </style>
 </head><body>
 <div class="haz"></div>
 <div class="w">
   <div class="top-bar">
-    <span class="mu" id="net-st">● BUNKER v3.1</span>
+    <span class="mu" id="net-st">● BUNKER v3.4</span>
     <button class="s g" id="snd-btn">🔊 OVOZ: YONIQ</button>
   </div>
   <h1>☢ BUNKER</h1>
@@ -102,7 +111,6 @@ function playSfx(type){
     audio.volume = 0.75;
     audio.play().catch(() => {});
 
-    // siren va win 5 soniya, round 2.5 soniya, kick 1.8 soniya, qolganlari 1.2 soniya
     const maxTime = (type === 'siren' || type === 'win') ? 5000 : (type === 'round' ? 2500 : (type === 'kick' ? 1800 : 1200));
     clearTimeout(audio._timer);
     audio._timer = setTimeout(() => {
@@ -172,6 +180,46 @@ const D={
   ["Oyparast (tunda yuradi)",-1],["Ko'p ovqat yeydi (2 kishilik)",-1],["Texnikani tez buzib qo'yadi",-1]
 ]};
 
+// --- KASBGA MOS AVATAR / STIKERLAR ---
+const JOB_ICONS = {
+  "Jarroh shifokor":"🩺",
+  "Muhandis-mexanik":"🔧",
+  "Agronom-dehqon":"🌾",
+  "Harbiy qutqaruvchi":"🪖",
+  "Energetik-elektrik":"⚡",
+  "Kimyogar-biolog":"🧪",
+  "Quruvchi-usta":"🧱",
+  "Oshpaz-texnolog":"👨‍🍳",
+  "Veterinar":"🐾",
+  "Psixolog":"🧠",
+  "O'qituvchi":"📚",
+  "Yuk mashina haydovchisi":"🚛",
+  "Dasturchi-xaker":"💻",
+  "Sartarosh":"✂️",
+  "Ovchi-o'rmonchi":"🏹",
+  "Tikuvchi":"🧵",
+  "TikTok bloger":"📱",
+  "Kriptovalyuta treyderi":"📈",
+  "Ko'cha musiqachisi":"🎸",
+  "Zargar":"💎",
+  "Siyosatchi":"👔",
+  "Astrolog-folbin":"🔮",
+  "Stand-up komik":"🎤",
+  "Model":"📸"
+};
+
+function avatarOf(id, forceShow=false){
+  const p = players[id];
+  if(!p || !p.cards || !p.cards[1]) return `<span class="av hidden-job">👤</span>`;
+  const jobOpened = forceShow || (p.rev && p.rev.includes(1)) || (room && (room.phase === 'end' || room.out.includes(id)));
+  if(jobOpened){
+    const jobName = p.cards[1].t;
+    const icon = JOB_ICONS[jobName] || "👷";
+    return `<span class="av" title="${esc(jobName)}">${icon}</span>`;
+  }
+  return `<span class="av hidden-job" title="Kasbi hali ochilmagan">🕵️</span>`;
+}
+
 // --- 10 TA MAXSUS HARAKAT KARTALARI ---
 const ACTIONS = [
   {id:"immune", name:"🛡️ IMMUNITET", desc:"Bu raundda sizga berilgan barcha ovozlar bekor qilinadi!"},
@@ -232,6 +280,190 @@ function genCards(){
     cs.push({k, t:n, v});
   }
   return cs;
+}
+
+// --- HAR BIR G'OLIB UCHUN MAXSUS UNVON (TITUL) ---
+function getPlayerTitle(p){
+  const c = p.cards;
+  const totalV = c.reduce((s, x) => s + x.v, 0);
+  const job = c[1].t, hp = c[2].t, char = c[4].t, phob = c[6].t, fact = c[7].t;
+
+  if(/shifokor|veterinar/i.test(job)) return "🩺 HAYOT SAQLOVCHISI";
+  if(/muhandis|energetik|quruvchi|kimyogar/i.test(job)) return "⚙️ BUNKER ME'MORI";
+  if(/agronom|ovchi|oshpaz/i.test(job)) return "🌾 OZUQA TA'MINOTCHISI";
+  if(/harbiy/i.test(job) || /quroldan/i.test(fact)) return "🛡️ TEMIR QALQON";
+  if(/lider/i.test(char)) return "👑 BUNKER SARDORI";
+  if(/hazilkash/i.test(char)) return "🎭 RUHIYAT USTASI";
+  if(/jahldor|yolg'onchi|xudbin/i.test(char) && totalV <= -2) return "🧨 ICHKI XAVF MANBAI";
+  if(/2 kishilik/i.test(fact)) return "🍔 ZAXIRA KUSHANDASI";
+  if(/xurrak/i.test(fact)) return "🔊 TUNGI SIRENA";
+  if(/klaustrofobiya/i.test(phob + ' ' + hp)) return "😱 TOR JOY ASIRI";
+  if(totalV >= 4) return "⭐ JAMOA TAYANCHI";
+  if(totalV <= -3) return "🛋️ BEHUDA JOY EGALLAGAN";
+  return "🧭 OMON QOLGAN ISHTIROKCHI";
+}
+
+// --- KREATIV BASHORAT VA POST-APOKALIPSIS SIMULYATORI ---
+function buildProphecy(aliveIds){
+  const team = aliveIds.map(id => {
+    const p = players[id];
+    const c = p.cards;
+    return {
+      name: p.name,
+      bio: c[0].t,
+      job: c[1].t, jobV: c[1].v,
+      hp: c[2].t, hpV: c[2].v,
+      hobby: c[3].t, hobbyV: c[3].v,
+      char: c[4].t, charV: c[4].v,
+      bag: c[5].t, bagV: c[5].v,
+      phob: c[6].t, phobV: c[6].v,
+      fact: c[7].t, factV: c[7].v,
+      totalV: c.reduce((s, x) => s + x.v, 0)
+    };
+  });
+
+  const rawScore = team.reduce((s, m) => s + m.totalV, 0);
+  const maxPossible = team.length * 6;
+  let pct = Math.round(52 + (rawScore / Math.max(1, maxPossible)) * 48);
+
+  const fertileMen = team.filter(m => m.bio.startsWith('Erkak') && m.bio.includes('nasl qoldira oladi'));
+  const fertileWomen = team.filter(m => m.bio.startsWith('Ayol') && m.bio.includes('nasl qoldira oladi'));
+  const canReproduce = fertileMen.length > 0 && fertileWomen.length > 0;
+
+  const medics = team.filter(m => /shifokor|veterinar|tibbiy|dori qutisi|spirt/i.test(m.job + ' ' + m.bag + ' ' + m.fact));
+  const builders = team.filter(m => /muhandis|energetik|quruvchi|kimyogar|asboblar|quyosh|bunker qurilishi/i.test(m.job + ' ' + m.bag + ' ' + m.fact));
+  const foodPros = team.filter(m => /agronom|oshpaz|ovchi|baliq|bog'dorchilik|urug'lari|filtr/i.test(m.job + ' ' + m.hobby + ' ' + m.bag));
+  const sickOnes = team.filter(m => m.hpV === -1);
+  const toxicOnes = team.filter(m => m.charV === -1);
+  const glutton = team.find(m => /2 kishilik/i.test(m.fact));
+  const snorer = team.find(m => /xurrak/i.test(m.fact));
+  const mvp = [...team].sort((a,b) => b.totalV - a.totalV)[0];
+  const weakLink = [...team].sort((a,b) => a.totalV - b.totalV)[0];
+
+  const claustro = team.find(m => /klaustrofobiya/i.test(m.phob + ' ' + m.hp));
+  const darkPhob = team.find(m => /qorong'ulikdan/i.test(m.phob));
+  const bloodPhob = team.find(m => /qon ko'rsa/i.test(m.phob));
+  const ratPhob = team.find(m => /kalamushlardan/i.test(m.phob));
+  const techBreaker = team.find(m => /tez buzib/i.test(m.fact));
+  const sleepWalker = team.find(m => /oyparast/i.test(m.fact));
+  const secretLeaker = team.find(m => /sir saqlay/i.test(m.fact));
+  const ps5Owner = team.find(m => /PlayStation/i.test(m.bag));
+  const musician = team.find(m => /gitara|musiqachisi/i.test(m.job + ' ' + m.hobby + ' ' + m.bag));
+
+  if(canReproduce) pct += 8; else pct -= 10;
+  if(medics.length > 0) pct += 7; else if(sickOnes.length > 0) pct -= 14;
+  if(builders.length > 0) pct += 6; else pct -= 8;
+  if(foodPros.length > 0) pct += 6; else pct -= 9;
+  if(toxicOnes.length >= 2) pct -= 10;
+  if(techBreaker && builders.length === 0) pct -= 7;
+  pct = Math.max(7, Math.min(98, pct));
+
+  const dis = room.disTitle || '';
+  let disasterNote = '';
+  if(dis.includes('YADRO') || dis.includes('MUZLIK')){
+    disasterNote = builders.length > 0
+      ? `Tashqaridagi qahraton sovuqda ${esc(builders[0].name)} (${esc(builders[0].job)}) isitish va energiya tizimini to'xtovsiz ishlatib turdi.`
+      : `Tashqaridagi ekstremal sovuqda muhandis va muqobil energiya yo'qligi sababli jamoa chiroqlarni o'chirib, adyol ostida jon saqlashga majbur bo'ldi.`;
+  } else if(dis.includes('PANDEMIYA')){
+    disasterNote = medics.length > 0
+      ? `Virus xavfi avj olgan paytda ${esc(medics[0].name)} qat'iy karantin va antiseptik qoidalarini o'rnatib, jamoani o'limdan saqlab qoldi.`
+      : `Tibbiy mutaxassis va dorilar yetishmagani bois oddiy shamollash ham bunkerdagilar orasida katta vahima uyg'otdi.`;
+  } else if(dis.includes('INTELLEKT')){
+    const hacker = team.find(m => /dasturchi|radioelektronika/i.test(m.job + ' ' + m.hobby));
+    disasterNote = hacker
+      ? `${esc(hacker.name)} bunkerning barcha tashqi signallarini bloklab, qidiruv dronlaridan jamoani yashirib qoldi.`
+      : `Dronlar bunker ustidan uchib o'tganda hamma nafasini ichiga yutib, bir necha kun sukut saqladi.`;
+  } else {
+    disasterNote = foodPros.length > 0
+      ? `${esc(foodPros[0].name)} oziq-ovqat va suv zaxirasini tejamkor taqsimlab, resurslarni rejadagidan 2 barobar ko'pga yetkazdi.`
+      : `Resurslarni boshqarish tajribasi yo'qligi tufayli zaxiralar tez kamayib, jamoa qattiq ochlik yoqasiga kelib qoldi.`;
+  }
+
+  let innerLife = '';
+  if(toxicOnes.length > 0){
+    innerLife += `${esc(toxicOnes[0].name)}ning "${esc(toxicOnes[0].char)}" xarakteri tufayli 4-oyda jiddiy nizo kelib chiqdi`;
+    if(mvp && mvp.name !== toxicOnes[0].name){
+      innerLife += `, biroq ${esc(mvp.name)} vaziyatni qo'lga olib jamoani parokandalikdan asradi. `;
+    } else {
+      innerLife += ` va jamoa ichidagi ishonchga darz ketdi. `;
+    }
+  } else {
+    innerLife += `Jamoada tajovuzkor odamlar bo'lmagani uchun bunker ichida temir intizom va hamjihatlik hukm surdi. `;
+  }
+
+  if(sickOnes.length > 0){
+    innerLife += medics.length > 0
+      ? `${esc(sickOnes[0].name)}dagi "${esc(sickOnes[0].hp)}" muammosi ${esc(medics[0].name)}ning tezkor yordami bilan nazoratga olindi. `
+      : `${esc(sickOnes[0].name)}ning "${esc(sickOnes[0].hp)}" kasalligi zaxira dorilar tugagach og'irlashdi. `;
+  }
+
+  let funnyEvents = [];
+  if(claustro) funnyEvents.push(`Bunker eshiklari yopilgan ilk haftadayoq ${esc(claustro.name)} klaustrofobiya tufayli baqirib, eshikni tirnay boshladi.`);
+  if(darkPhob) funnyEvents.push(`Generator bir zum o'chganida qorong'ulikdan qo'rqadigan ${esc(darkPhob.name)} butun bunkerni boshiga ko'tardi.`);
+  if(bloodPhob && medics.length > 0) funnyEvents.push(`Jarrohlik amaliyoti paytida ${esc(bloodPhob.name)} qon ko'rib hushidan ketdi va shifokorlar birinchi bo'lib uning o'zini o'ziga keltirishdi.`);
+  if(ratPhob) funnyEvents.push(`Omborda bitta kalamush paydo bo'lganida ${esc(ratPhob.name)} stul ustiga chiqib olib, 3 kun pastga tushmadi.`);
+  if(techBreaker) funnyEvents.push(`${esc(techBreaker.name)} suv filtrini "yaxshilayman" deb buzib qo'ydi — muhandislar uni 2 kun tuzatishdi.`);
+  if(sleepWalker) funnyEvents.push(`Oyparast ${esc(sleepWalker.name)} kechasi uyqusida asosiy lyukni ochishga uringani uchun uni tunda bog'lab qo'yishga to'g'ri keldi.`);
+  if(ps5Owner) funnyEvents.push(`${esc(ps5Owner.name)} olib kirgan PlayStation 5 televizor yo'qligi sababli shunchaki qimmatbaho stul vazifasini o'tadi.`);
+  if(glutton) funnyEvents.push(`${esc(glutton.name)} yashirincha 2 kishilik ovqat yegani uchun zaxira 3 oy ertaroq tugadi.`);
+  if(snorer) funnyEvents.push(`${esc(snorer.name)}ning traktornikidek xurragi tufayli qolganlar haftalab uxlay olmadi.`);
+  if(musician) funnyEvents.push(`Kechqurunlari ${esc(musician.name)}ning kuy-qo'shiqlari jamoaga katta ruhiy dalda berib turdi.`);
+  if(secretLeaker && funnyEvents.length === 0) funnyEvents.push(`${esc(secretLeaker.name)} hammaning sirini bir-biriga aytib qo'ygani uchun bunkerdagi hayot haqiqiy serialga aylandi.`);
+
+  const funnyHTML = funnyEvents.length > 0
+    ? `<div class="ch-step"><b>3-BOSQICH · KUTILMAGAN VOQEALAR</b>${funnyEvents.slice(0, 3).join(' ')}</div>`
+    : '';
+
+  let endingTitle = '', endingColor = 'var(--gd)', endingDesc = '';
+  if(pct >= 75 && canReproduce){
+    endingTitle = "🌟 YANGI SIVILIZATSIYA ASOSCHILARI";
+    endingColor = "var(--gd)";
+    endingDesc = `Bunker eshiklari ochilganda jamoa sog'lom va kuchga to'la edi. ${esc(fertileMen[0].name)} va ${esc(fertileWomen[0].name)} boshchiligida yangi avlod dunyoga keldi. ${esc(mvp.name)} esa jamoaning haqiqiy qahramoniga aylandi!`;
+  } else if(pct >= 55 && !canReproduce){
+    endingTitle = "⏳ SO'NGGI AVLOD QAHRAMONLARI";
+    endingColor = "var(--am)";
+    endingDesc = `Jamoa barcha qiyinchiliklarni yengib, tirik holda tashqariga chiqdi va o'zlaridan keyin boshpana barpo etdi. Ammo jamoada nasl qoldiruvchi juftlik bo'lmagani sababli ular insoniyatning oxirgi avlodiga aylanishdi.`;
+  } else if(pct >= 45){
+    endingTitle = "⚖️ OG'IR SINOVDAN O'TGANLAR";
+    endingColor = "var(--am)";
+    endingDesc = `Bunkerdan chiqish oson kechmadi — resurslar tugab, jamoa holdan toygan edi. Shunga qaramay, ${esc(mvp.name)}ning sa'y-harakatlari evaziga omon qolganlar tashqi dunyoda boshqa tirik guruhlarni izlab yo'lga chiqishdi.`;
+  } else {
+    endingTitle = "💀 FOJIALI YAKUN";
+    endingColor = "var(--bd)";
+    endingDesc = `Afsuski, noto'g'ri tanlangan tarkib va kerakli mutaxassislar yo'qligi o'z so'zini aytdi. Ayniqsa ${esc(weakLink.name)}ning zaif tomonlari jamoani og'ir ahvolga soldi va bunker eshiklari ochilishiga sanoqli oylar qolganda aloqa uzildi...`;
+  }
+
+  return `
+    <div class="sim-box" style="border-color:${endingColor}">
+      <h2 style="color:${endingColor};margin-bottom:4px">🔮 BUNKER BASHORATI VA KELAJAK XRONIKASI</h2>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-top:6px">
+        <span>Omon qolish ehtimoli:</span>
+        <b style="color:${endingColor};font-size:16px">${pct}%</b>
+      </div>
+      <div class="meter">
+        <div class="meter-fill" style="width:${pct}%;background:${endingColor}"></div>
+      </div>
+      <div style="margin:6px 0">
+        <span class="tag ${canReproduce?'gd':'bd'}">${canReproduce?'🧬 Nasl davom etadi':'⚠️ Nasl qoldirish imkonsiz'}</span>
+        <span class="tag ${medics.length?'gd':'bd'}">${medics.length?'🩺 Tibbiyot bor':'🩺 Shifokor yo\'q'}</span>
+        <span class="tag ${foodPros.length?'gd':'bd'}">${foodPros.length?'🌾 Oziq-ovqat nazoratda':'🌾 Zaxira xavf ostida'}</span>
+      </div>
+      <div class="chronicle">
+        <div class="ch-step">
+          <b>1-BOSQICH · TASHQI OFATGA QARSHILIK</b>
+          ${disasterNote}
+        </div>
+        <div class="ch-step">
+          <b>2-BOSQICH · BUNKER ICHIDAGI HAYOT</b>
+          ${innerLife}
+        </div>
+        ${funnyHTML}
+        <div class="ch-step" style="margin-bottom:0">
+          <b style="color:${endingColor}">YAKUN · ${endingTitle}</b>
+          ${endingDesc}
+        </div>
+      </div>
+    </div>`;
 }
 
 function watch(c){
@@ -540,7 +772,7 @@ function draw(){
       </div>
       <div class="p">
         <h2>O'yinchilar (${ids.length})</h2>
-        ${ids.map(i=>`<div class="row"><span>${nameOf(i)}${i===room.host?' ★ (Host)':''}</span><span class="tag gd">Tayyor</span></div>`).join('')}
+        ${ids.map(i=>`<div class="row"><span><span class="av hidden-job">👤</span>${nameOf(i)}${i===room.host?' ★ (Host)':''}</span><span class="tag gd">Tayyor</span></div>`).join('')}
       </div>
       ${host ? `<button data-a="start">BUNKERNI YOPISH · O'YINNI BOSHLASH</button>` : `<div class="p big">Host o'yinni boshlashini kuting…</div>`}
       <button class="g" data-a="leave">XONADAN CHIQISH</button>`;
@@ -549,17 +781,20 @@ function draw(){
     const end = room.phase === 'end';
     const vp = (room.phase === 'vote' && room.round > 1);
 
-    // O'YIN TUGAGANDA: OYNAlAR YOPILIB, FAQAT G'OLIBLAR VA ULARNING KARTALARI CHIQADI
+    // O'YIN TUGAGANDA: BASHORAT, UNVONLAR, AVATARLAR VA G'OLIBLARNING TO'LIQ KARTALARI
     if(end){
+      h += buildProphecy(alive);
+
       h += `
         <div class="p" style="border-color:var(--gd);box-shadow:0 0 24px #5cd65c33">
           <h2 style="color:var(--gd)">🔒 BUNKER ESHIKLARI YOPILDI · G'OLIBLAR</h2>
           <div class="mu" style="margin-bottom:8px">
-            <b>${esc(room.disTitle || '')}</b> sharoitida quyidagi o'yinchilar bunkerdan joy oldi va omon qoldi:
+            <b>${esc(room.disTitle || '')}</b> sharoitida quyidagi o'yinchilar bunkerdan joy oldi:
           </div>
           ${alive.map(i => `
             <div style="background:#0d1012;border:2px solid var(--gd);border-radius:6px;padding:10px;margin:10px 0">
-              <div class="big" style="color:var(--gd);text-align:left;margin:0 0 8px">🏆 ${nameOf(i)} ${i===room.host?'★':''}</div>
+              <div class="big" style="color:var(--gd);text-align:left;margin:0 0 4px">${avatarOf(i, true)}🏆 ${nameOf(i)} ${i===room.host?'★':''}</div>
+              <div class="title-badge">${getPlayerTitle(players[i])}</div>
               <div class="cards">
                 ${players[i].cards.map(c => cardHTML(c, true, true)).join('')}
               </div>
@@ -571,7 +806,7 @@ function draw(){
         h += `
           <div class="p">
             <h2>🚪 Tashqarida qolganlar (${room.out.length})</h2>
-            <div class="mu">${room.out.map(nameOf).join(', ')}</div>
+            <div class="mu">${room.out.map(i => `${avatarOf(i, true)}${nameOf(i)}`).join(' · ')}</div>
           </div>`;
       }
 
@@ -583,7 +818,7 @@ function draw(){
       return;
     }
 
-    // TEPADA QOLADIGAN KATASTROFA VA TASODIFIY VAZIYAT PANELI (PASTGA TUSHGANDA QO'SHILIB TUSHMAYDI)
+    // TEPADA QOLADIGAN KATASTROFA VA TASODIFIY VAZIYAT PANELI
     h += `
       <div class="p top-mission">
         <h2>${esc(room.disTitle || '☢ KATASTROFA')} <span>#${esc(code)}</span></h2>
@@ -602,7 +837,7 @@ function draw(){
       </div>`;
 
     if(room.last && players[room.last]){
-      h += `<div class="warn">🚪 Bunkerdan chiqarib yuborildi: <b>${nameOf(room.last)}</b></div>`;
+      h += `<div class="warn">🚪 Bunkerdan chiqarib yuborildi: ${avatarOf(room.last, true)}<b>${nameOf(room.last)}</b></div>`;
     }
 
     if(mp){
@@ -623,7 +858,7 @@ function draw(){
 
       h += `
         <div class="p">
-          <h2>Sizning kartalaringiz ${dead ? '(chiqarilgansiz)' : ''}</h2>
+          <h2>${avatarOf(me.id)}Sizning kartalaringiz ${dead ? '(chiqarilgansiz)' : ''}</h2>
           ${room.round===1 && !dead ? `<div class="tag" style="margin-bottom:6px">1-raund: Faqat KASB kartasini oching!</div>` : ''}
           <div class="cards">
             ${mp.cards.map((c,i)=>{
@@ -650,7 +885,7 @@ function draw(){
       h += `
         <details>
           <summary class="${o ? 'out' : ''}">
-            <span>${nameOf(i)}${i===room.host?' ★':''}${p.immuneRound===room.round?' 🛡️':''}${p.silencedRound===room.round?' 🤐':''}</span>
+            <span>${avatarOf(i)}${nameOf(i)}${i===room.host?' ★':''}${p.immuneRound===room.round?' 🛡️':''}${p.silencedRound===room.round?' 🤐':''}</span>
             <span class="mu">${vp && !o ? (p.vote ? '✔ Ovoz berdi ' : '⏳ ') : ''}(${p.rev.length}/8)</span>
           </summary>
           <div class="cards" style="margin-top:6px">
@@ -684,7 +919,7 @@ function draw(){
             return `
               <div class="v-item ${isTop ? 'top' : ''}">
                 <div class="v-left">
-                  <span><b>${idx+1}. ${nameOf(id)}</b> ${hasImm ? '<span class="tag cy">🛡️ Immunitet</span>' : ''}</span>
+                  <span>${avatarOf(id)}<b>${idx+1}. ${nameOf(id)}</b> ${hasImm ? '<span class="tag cy">🛡️ Immunitet</span>' : ''}</span>
                   <span class="mu">${id === me.id ? '(Siz)' : (isMyChoice ? 'Siz shu o\'yinchiga ovoz berdingiz' : '')}</span>
                 </div>
                 <div class="v-right">
