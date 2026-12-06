@@ -32,15 +32,27 @@ button:disabled{opacity:.4}
 .bar{display:flex;justify-content:space-between;font-size:12px;color:var(--mu);margin-top:8px}
 details summary{cursor:pointer;padding:6px 0}
 </style>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script>
-firebase.initializeApp({
-  apiKey:"...", authDomain:"...", projectId:"...",
-  storageBucket:"...", messagingSenderId:"...", appId:"..."
-});
-</script>
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyDW0bSyd_hAo3j52UPXI6AbhLoUrwTyQc0",
+  authDomain: "bunker-game11.firebaseapp.com",
+  projectId: "bunker-game11",
+  storageBucket: "bunker-game11.firebasestorage.app",
+  messagingSenderId: "830721031617",
+  appId: "1:830721031617:web:cb66c36ed852a4f87f0340",
+  measurementId: "G-CD857KF5VM"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
 </head><body>
 <div class="haz"></div>
 <div class="w"><h1>☢ BUNKER</h1><div class="sub">OMON QOLISH O'YINI</div><div id="app"></div></div>
