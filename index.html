@@ -322,7 +322,7 @@ async function reveal(i){
 }
 
 async function allowExtraCard(){
-  playSfx('action');
+  playSfx('extra');
   await updateDoc(doc(db,'rooms',code),{extraAllowedRound: room.round});
   notice("Barcha o'yinchilarga yana 1 ta qo'shimcha karta ochishga ruxsat berildi!");
 }
