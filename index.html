@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="uz"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BUNKER PRO v3.0</title>
+<title>BUNKER PRO v3.1</title>
 <style>
 :root{--bg:#121518;--pn:#1b2025;--ln:#363e46;--tx:#e1e6eb;--mu:#8c969e;--am:#f2b705;--gd:#5cd65c;--bd:#e65050;--cy:#38bdf8;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font-family:'Courier New',ui-monospace,monospace;-webkit-tap-highlight-color:transparent}
@@ -14,7 +14,7 @@ h1{font-size:32px;letter-spacing:8px;text-align:center;margin:8px 0 2px;color:va
 .p{background:var(--pn);border:2px solid var(--ln);border-radius:6px;padding:12px;margin:10px 0;position:relative;box-shadow:inset 0 0 0 3px #00000040}
 .p:before,.p:after{content:"";position:absolute;top:5px;width:5px;height:5px;border-radius:50%;background:#4b545c}.p:before{left:5px}.p:after{right:5px}
 .p h2{margin:0 0 8px;font-size:12px;letter-spacing:2px;color:var(--am);text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
-.top-mission{position:sticky;top:6px;z-index:50;background:#161b20;border:2px solid var(--am);box-shadow:0 6px 24px #000000cc}
+.top-mission{background:#161b20;border:2px solid var(--am);box-shadow:0 6px 24px #000000aa}
 input{width:100%;background:#0d1012;border:2px solid var(--ln);color:var(--tx);padding:12px;font:inherit;font-size:15px;border-radius:4px;margin:5px 0}
 button{font:inherit;font-weight:700;letter-spacing:1px;background:var(--am);color:#111;border:0;padding:12px 14px;border-radius:4px;width:100%;margin:5px 0;font-size:14px;touch-action:manipulation;cursor:pointer;transition:transform .08s}
 button:active{transform:scale(0.98)}
@@ -54,7 +54,7 @@ details summary{cursor:pointer;padding:8px 2px;font-weight:700;display:flex;just
 <div class="haz"></div>
 <div class="w">
   <div class="top-bar">
-    <span class="mu" id="net-st">● BUNKER v3.0</span>
+    <span class="mu" id="net-st">● BUNKER v3.1</span>
     <button class="s g" id="snd-btn">🔊 OVOZ: YONIQ</button>
   </div>
   <h1>☢ BUNKER</h1>
@@ -79,11 +79,13 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-// --- WEB AUDIO BUNKER SIRENASI VA OVOZ EFFEKTLARI ---
+// --- OVOZ EFFEKTLARI ---
 let soundOn = true;
 
 const sounds = {
   siren:  new Audio('siren.mp3'),
+  round:  new Audio('round.mp3'),
+  win:    new Audio('win.mp3'),
   reveal: new Audio('reveal.mp3'),
   vote:   new Audio('vote.mp3'),
   kick:   new Audio('kick.mp3'),
@@ -100,8 +102,8 @@ function playSfx(type){
     audio.volume = 0.75;
     audio.play().catch(() => {});
 
-    // Agar ovoz fayli uzun bo'lsa, kerakli vaqtda avtomatik to'xtatamiz:
-    const maxTime = (type === 'siren') ? 3800 : (type === 'kick' ? 1800 : 1200);
+    // siren va win 5 soniya, round 2.5 soniya, kick 1.8 soniya, qolganlari 1.2 soniya
+    const maxTime = (type === 'siren' || type === 'win') ? 5000 : (type === 'round' ? 2500 : (type === 'kick' ? 1800 : 1200));
     clearTimeout(audio._timer);
     audio._timer = setTimeout(() => {
       audio.pause();
@@ -109,6 +111,7 @@ function playSfx(type){
     }, maxTime);
   }
 }
+
 const $=s=>document.querySelector(s);
 $('#snd-btn').onclick=()=>{
   soundOn=!soundOn;
@@ -120,7 +123,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}}
 
-let room=null,players={},code='',unsubs=[],err='',msg='',lastRound=0,lastOutLen=0;
+let room=null,players={},code='',unsubs=[],err='',msg='',lastRound=0,lastOutLen=0,lastPhase='';
 const me={id:ls('bk_id')||('p'+Math.random().toString(36).slice(2,9)),name:ls('bk_name')||''};ls('bk_id',me.id);
 
 // --- KENGAYTIRILGAN KARTALAR BAZASI ---
@@ -236,10 +239,17 @@ function watch(c){
   unsubs.push(onSnapshot(doc(db,'rooms',c), s=>{
     room = s.exists() ? s.data() : null;
     if(room){
-      if(room.round > lastRound && room.round > 0) playSfx('siren');
-      if(room.out && room.out.length > lastOutLen) playSfx('kick');
+      if(room.phase === 'end' && lastPhase !== 'end'){
+        playSfx('win');
+      } else if(room.round > lastRound){
+        if(room.round === 1) playSfx('siren');
+        else if(room.round > 1) playSfx('round');
+      } else if(room.out && room.out.length > lastOutLen){
+        playSfx('kick');
+      }
       lastRound = room.round;
       lastOutLen = room.out ? room.out.length : 0;
+      lastPhase = room.phase;
     }
     draw();
   }, e=>{err='Ulanish xatosi: '+e.message; draw()}));
@@ -289,12 +299,11 @@ async function join(){
 
 function say(m){err=m; draw()}
 function notice(m){msg=m; draw()}
-function leave(){playSfx('click'); unsubs.forEach(f=>f()); unsubs=[]; room=null; players={}; code=''; lastRound=0; lastOutLen=0; ls('bk_code',null); draw()}
+function leave(){playSfx('click'); unsubs.forEach(f=>f()); unsubs=[]; room=null; players={}; code=''; lastRound=0; lastOutLen=0; lastPhase=''; ls('bk_code',null); draw()}
 
 async function start(){
   const n=Object.keys(players).length;
   if(n<3) return say("O'yinni boshlash uchun kamida 3 o'yinchi kerak");
-  playSfx('siren');
   const dis = pick(DISASTERS);
   await updateDoc(doc(db,'rooms',code),{
     phase:'play', round:1, out:[], last:'', extraAllowedRound:0, runoff:[], voteRound:1,
@@ -457,7 +466,6 @@ async function tally(){
 
   const kickedId = pick(tied);
   const left = alive.length - 1;
-  playSfx('kick');
 
   await Promise.all(Object.keys(players).map(i=>updateDoc(doc(db,'rooms',code,'players',i),{vote:''})));
   await updateDoc(doc(db,'rooms',code),{
@@ -472,7 +480,6 @@ async function tally(){
 }
 
 async function nextRoundFromR1(){
-  playSfx('siren');
   await updateDoc(doc(db,'rooms',code),{
     round: 2,
     phase: 'play',
@@ -481,7 +488,7 @@ async function nextRoundFromR1(){
 }
 
 async function again(){
-  playSfx('siren');
+  playSfx('click');
   await Promise.all(Object.keys(players).map(i=>updateDoc(doc(db,'rooms',code,'players',i),{
     cards:genCards(), rev:[], vote:'', action:pick(ACTIONS), actUsed:false, immuneRound:0, doubleRound:0, silencedRound:0
   })));
@@ -542,7 +549,41 @@ function draw(){
     const end = room.phase === 'end';
     const vp = (room.phase === 'vote' && room.round > 1);
 
-    // TEPADA DOIMIY KO'RINIB TURADIGAN KATASTROFA VA TASODIFIY VAZIYAT PANELI
+    // O'YIN TUGAGANDA: OYNAlAR YOPILIB, FAQAT G'OLIBLAR VA ULARNING KARTALARI CHIQADI
+    if(end){
+      h += `
+        <div class="p" style="border-color:var(--gd);box-shadow:0 0 24px #5cd65c33">
+          <h2 style="color:var(--gd)">🔒 BUNKER ESHIKLARI YOPILDI · G'OLIBLAR</h2>
+          <div class="mu" style="margin-bottom:8px">
+            <b>${esc(room.disTitle || '')}</b> sharoitida quyidagi o'yinchilar bunkerdan joy oldi va omon qoldi:
+          </div>
+          ${alive.map(i => `
+            <div style="background:#0d1012;border:2px solid var(--gd);border-radius:6px;padding:10px;margin:10px 0">
+              <div class="big" style="color:var(--gd);text-align:left;margin:0 0 8px">🏆 ${nameOf(i)} ${i===room.host?'★':''}</div>
+              <div class="cards">
+                ${players[i].cards.map(c => cardHTML(c, true, true)).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>`;
+
+      if(room.out && room.out.length > 0){
+        h += `
+          <div class="p">
+            <h2>🚪 Tashqarida qolganlar (${room.out.length})</h2>
+            <div class="mu">${room.out.map(nameOf).join(', ')}</div>
+          </div>`;
+      }
+
+      if(host){
+        h += `<button data-a="again">🔄 YANGI O'YIN BOSHLASH (shu xonada)</button>`;
+      }
+      h += `<button class="g" data-a="leave">CHIQISH</button>`;
+      a.innerHTML = h;
+      return;
+    }
+
+    // TEPADA QOLADIGAN KATASTROFA VA TASODIFIY VAZIYAT PANELI (PASTGA TUSHGANDA QO'SHILIB TUSHMAYDI)
     h += `
       <div class="p top-mission">
         <h2>${esc(room.disTitle || '☢ KATASTROFA')} <span>#${esc(code)}</span></h2>
@@ -553,10 +594,10 @@ function draw(){
           <span class="tag gd">Joylar: ${room.cap}</span>
           <span class="tag cy">Tirik: ${alive.length}</span>
         </div>
-        ${!end && room.currentEvent ? `<div class="info"><b>⚠️ RAUND ${room.round} VAZIYATI:</b><br>${esc(room.currentEvent)}</div>` : ''}
+        ${room.currentEvent ? `<div class="info"><b>⚠️ RAUND ${room.round} VAZIYATI:</b><br>${esc(room.currentEvent)}</div>` : ''}
         <div class="bar">
           <span>RAUND ${room.round}</span>
-          <span>${end ? '🏁 O\'YIN TUGADI' : vp ? (room.voteRound===2 ? '⚖️ QAYTA OVOZ BERISH' : '🗳️ OVOZ BERISH') : '💬 MUHOKAMA'}</span>
+          <span>${vp ? (room.voteRound===2 ? '⚖️ QAYTA OVOZ BERISH' : '🗳️ OVOZ BERISH') : '💬 MUHOKAMA'}</span>
         </div>
       </div>`;
 
@@ -564,15 +605,11 @@ function draw(){
       h += `<div class="warn">🚪 Bunkerdan chiqarib yuborildi: <b>${nameOf(room.last)}</b></div>`;
     }
 
-    if(end){
-      h += `<div class="p"><h2>🏆 Bunkerdan omon qolganlar</h2><div class="big">${alive.map(nameOf).join(' · ')}</div></div>`;
-    }
-
     if(mp){
       const dead = room.out.includes(me.id);
       const maxAllowed = room.round + (room.extraAllowedRound === room.round ? 1 : 0);
 
-      if(mp.action && !end){
+      if(mp.action){
         h += `
           <div class="act-box">
             <div style="display:flex;justify-content:space-between;align-items:center">
@@ -591,11 +628,11 @@ function draw(){
           <div class="cards">
             ${mp.cards.map((c,i)=>{
               const r = mp.rev.includes(i);
-              const canOpen = !dead && !end && !r && (room.round === 1 ? i === 1 : true) && (mp.rev.length < maxAllowed);
+              const canOpen = !dead && !r && (room.round === 1 ? i === 1 : true) && (mp.rev.length < maxAllowed);
               let inner = `<div><b>${esc(c.k)}</b>${esc(c.t)}</div>`;
               if(r) inner += `<span class="tag gd" style="align-self:flex-start;margin-top:4px">Ochiq</span>`;
               else if(canOpen) inner += `<button class="s" data-a="rev" data-i="${i}" style="margin-top:4px">OCHISH</button>`;
-              else if(!dead && !end) inner += `<span class="mu" style="font-size:10px;margin-top:4px">Yopiq</span>`;
+              else if(!dead) inner += `<span class="mu" style="font-size:10px;margin-top:4px">Yopiq</span>`;
               return `<div class="c v${c.v} mine">${inner}</div>`;
             }).join('')}
           </div>
@@ -610,7 +647,6 @@ function draw(){
     ids.forEach(i => {
       const p = players[i];
       const o = room.out.includes(i);
-      const showAll = end || o;
       h += `
         <details>
           <summary class="${o ? 'out' : ''}">
@@ -618,7 +654,7 @@ function draw(){
             <span class="mu">${vp && !o ? (p.vote ? '✔ Ovoz berdi ' : '⏳ ') : ''}(${p.rev.length}/8)</span>
           </summary>
           <div class="cards" style="margin-top:6px">
-            ${p.cards.map((c,k)=>cardHTML(c, showAll || p.rev.includes(k), false)).join('')}
+            ${p.cards.map((c,k)=>cardHTML(c, o || p.rev.includes(k), false)).join('')}
           </div>
         </details>`;
     });
@@ -663,7 +699,7 @@ function draw(){
         </div>`;
     }
 
-    if(host && !end){
+    if(host){
       h += `<div class="p"><h2>★ Boshqaruvchi (Host) paneli</h2>`;
       if(room.round === 1){
         h += `<div class="mu" style="margin-bottom:6px">1-raundda ovoz berish bo'lmaydi. Hamma kasbini ochgach, 2-raundga o'ting:</div>
@@ -683,10 +719,6 @@ function draw(){
         }
       }
       h += `</div>`;
-    }
-
-    if(host && end){
-      h += `<button data-a="again">🔄 YANGI O'YIN BOSHLASH (shu xonada)</button>`;
     }
 
     h += `<button class="g" data-a="leave">CHIQISH</button>`;
