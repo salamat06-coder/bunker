@@ -330,7 +330,7 @@ async function start(){
   const dis = pick(DISASTERS);
   await updateDoc(doc(db,'rooms',code),{
     phase:'play', round:1, out:[], last:'', extraAllowedRound:0, runoff:[], voteRound:1,
-    cap:Math.max(1, Math.floor(n/2)),
+    cap: n >= 10 ? 4 : n >= 7 ? 3 : 2,
     disTitle: dis.title,
     disDesc: dis.desc,
     currentEvent: "1-raund: Bunker eshiklari muhrlandi. Hozircha hamma tizimlar tinch — faqat KASB kartangizni oching va tanishing.",
