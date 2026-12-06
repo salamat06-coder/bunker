@@ -1,19 +1,20 @@
 <!DOCTYPE html>
 <html lang="uz"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BUNKER PRO</title>
+<title>BUNKER PRO v3.0</title>
 <style>
 :root{--bg:#121518;--pn:#1b2025;--ln:#363e46;--tx:#e1e6eb;--mu:#8c969e;--am:#f2b705;--gd:#5cd65c;--bd:#e65050;--cy:#38bdf8;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font-family:'Courier New',ui-monospace,monospace;-webkit-tap-highlight-color:transparent}
-body{background-image:repeating-linear-gradient(0deg,#ffffff05 0 1px,transparent 1px 4px);min-height:100vh;padding-bottom:40px}
-.w{max-width:500px;margin:0 auto;padding:12px}
+body{background-image:repeating-linear-gradient(0deg,#ffffff05 0 1px,transparent 1px 4px);min-height:100vh;padding-bottom:45px}
+.w{max-width:520px;margin:0 auto;padding:12px}
 .haz{height:12px;background:repeating-linear-gradient(45deg,var(--am) 0 12px,#111 12px 24px);border-radius:2px}
 .top-bar{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
 h1{font-size:32px;letter-spacing:8px;text-align:center;margin:8px 0 2px;color:var(--am);text-shadow:0 0 14px #f2b70544}
-.sub{text-align:center;color:var(--mu);font-size:11px;letter-spacing:2px;margin-bottom:14px}
+.sub{text-align:center;color:var(--mu);font-size:11px;letter-spacing:2px;margin-bottom:12px}
 .p{background:var(--pn);border:2px solid var(--ln);border-radius:6px;padding:12px;margin:10px 0;position:relative;box-shadow:inset 0 0 0 3px #00000040}
 .p:before,.p:after{content:"";position:absolute;top:5px;width:5px;height:5px;border-radius:50%;background:#4b545c}.p:before{left:5px}.p:after{right:5px}
 .p h2{margin:0 0 8px;font-size:12px;letter-spacing:2px;color:var(--am);text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+.top-mission{position:sticky;top:6px;z-index:50;background:#161b20;border:2px solid var(--am);box-shadow:0 6px 24px #000000cc}
 input{width:100%;background:#0d1012;border:2px solid var(--ln);color:var(--tx);padding:12px;font:inherit;font-size:15px;border-radius:4px;margin:5px 0}
 button{font:inherit;font-weight:700;letter-spacing:1px;background:var(--am);color:#111;border:0;padding:12px 14px;border-radius:4px;width:100%;margin:5px 0;font-size:14px;touch-action:manipulation;cursor:pointer;transition:transform .08s}
 button:active{transform:scale(0.98)}
@@ -36,7 +37,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .tag.bd{border-color:var(--bd);color:var(--bd)}
 .big{text-align:center;font-size:18px;color:var(--am);margin:6px 0;font-weight:700}
 .warn{background:#3a1c1c;border:2px solid var(--bd);color:#ffb8b8;padding:10px;border-radius:4px;margin:10px 0;font-size:13px;line-height:1.4}
-.info{background:#162836;border:2px solid var(--cy);color:#bae6fd;padding:10px;border-radius:4px;margin:10px 0;font-size:13px;line-height:1.4}
+.info{background:#162836;border:2px solid var(--cy);color:#bae6fd;padding:10px;border-radius:4px;margin:8px 0 0;font-size:12.5px;line-height:1.4}
 .bar{display:flex;justify-content:space-between;font-size:11px;color:var(--mu);margin-top:8px;padding-top:6px;border-top:1px solid var(--ln)}
 details{border-bottom:1px dashed var(--ln);padding:4px 0}details:last-child{border:0}
 details summary{cursor:pointer;padding:8px 2px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
@@ -53,12 +54,12 @@ details summary{cursor:pointer;padding:8px 2px;font-weight:700;display:flex;just
 <div class="haz"></div>
 <div class="w">
   <div class="top-bar">
-    <span class="mu" id="net-st">● BUNKER v2.2</span>
+    <span class="mu" id="net-st">● BUNKER v3.0</span>
     <button class="s g" id="snd-btn">🔊 OVOZ: YONIQ</button>
   </div>
   <h1>☢ BUNKER</h1>
   <div class="sub">OMON QOLISH STRATEGIYASI</div>
-  <div id="app"><div class="p big">Yuklanmoqda…</div></div>
+  <div id="app"></div>
 </div>
 
 <script type="module">
@@ -78,7 +79,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-// --- XAVFSIZ WEB AUDIO OVOZ EFFEKTLARI ---
+// --- WEB AUDIO BUNKER SIRENASI VA OVOZ EFFEKTLARI ---
 let soundOn = true;
 let ctx = null;
 
@@ -154,6 +155,7 @@ function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);v===null?lo
 let room=null,players={},code='',unsubs=[],err='',msg='',lastRound=0,lastOutLen=0;
 const me={id:ls('bk_id')||('p'+Math.random().toString(36).slice(2,9)),name:ls('bk_name')||''};ls('bk_id',me.id);
 
+// --- KENGAYTIRILGAN KARTALAR BAZASI ---
 const D={
 "Kasb":[
   ["Jarroh shifokor",1],["Muhandis-mexanik",1],["Agronom-dehqon",1],["Harbiy qutqaruvchi",1],
@@ -199,48 +201,48 @@ const D={
   ["Oyparast (tunda yuradi)",-1],["Ko'p ovqat yeydi (2 kishilik)",-1],["Texnikani tez buzib qo'yadi",-1]
 ]};
 
+// --- 10 TA MAXSUS HARAKAT KARTALARI ---
 const ACTIONS = [
   {id:"immune", name:"🛡️ IMMUNITET", desc:"Bu raundda sizga berilgan barcha ovozlar bekor qilinadi!"},
   {id:"double", name:"⚖️ IKKITA OVOZ (2x)", desc:"Bu raunddagi ovozingiz 2 ta ovoz sifatida hisoblanadi!"},
   {id:"reroll_job", name:"🔄 KASBNI YANGILASH", desc:"O'z kasb kartangizni bazadan yangi tasodifiy kasbga almashtirasiz."},
   {id:"heal", name:"💉 SOG'LIQNI TIKLASH", desc:"Salomatlik kartangiz 'Mutlaqo sog'lom' holatiga o'zgaradi."},
-  {id:"force_rev", name:"🔍 MAJBURIY OCHISH", desc:"Boshqa o'yinchining tasodifiy 1 ta yopiq kartasini majburan ochtiradi."}
+  {id:"force_rev", name:"🔍 MAJBURIY OCHISH", desc:"Boshqa o'yinchining tasodifiy 1 ta yopiq kartasini majburan ochtiradi."},
+  {id:"new_bag", name:"🎒 BAGAJNI ALMASHTIRISH", desc:"O'z bagaj kartangizni bazadan yangi tasodifiy bagajga almashtirasiz."},
+  {id:"no_phobia", name:"🧠 FOBIYANI YENGISH", desc:"Fobiya kartangiz 'Fobiyasi yo'q (jasur)' holatiga o'zgaradi."},
+  {id:"silence", name:"🤐 OVOZDAN MAHRUM QILISH", desc:"Tasodifiy bir raqibning bu raunddagi ovoz berish huquqini bloklaydi."},
+  {id:"reroll_fact", name:"🎭 FAKTNI O'ZGARTIRISH", desc:"Maxsus fakt kartangizni bazadan yangisiga almashtirasiz."},
+  {id:"mass_rev", name:"📢 OMMAVIY TEKSHIRUV", desc:"Barcha tirik o'yinchilarning 1 tadan yopiq kartasini ochib yuboradi!"}
 ];
 
+// --- 8 TA KATASTROFA ---
 const DISASTERS = [
-  {
-    title: "☢ YADRO QISHI",
-    desc: "Yirik davlatlar o'rtasidagi yadro urushidan so'ng osmonni qora kul qopladi. Tashqarida harorat -55°C, radiatsiya darajasi halokatli.",
-    events: [
-      "1-raund: Bunker eshiklari muhrlandi. Hozircha hamma tizimlar me'yorda, faqat kasbingizni oching va tanishing.",
-      "2-raund: Tashqaridagi sovuq tufayli isitish tizimi ishdan chiqdi! Zudlik bilan texnikani tushunadigan odam kerak.",
-      "3-raund: Radiatsiya shamoli filtrlar orqali o'tdi. Ba'zi o'yinchilarda nurlanish alomatlari bor — shifokor va dorilar zarur.",
-      "4-raund: Oziq-ovqat zaxirasi kamaymoqda. Bunkerdagi issiqxonada ekin yetishtirish va ozuqani tejash kerak.",
-      "5-raund: Bunkerdagi ruhiy bosim kuchaydi. Jamoani birlashtiruvchi sovuqqon lider kerak."
-    ]
-  },
-  {
-    title: "🦠 'OMEGA' PANDEMIYASI",
-    desc: "Laboratoriyadan chiqqan noma'lum virus insoniyatning 98% qismini yo'q qildi. Tashqarida havo va suv zararlangan.",
-    events: [
-      "1-raund: Karantin boshlandi. Faqat kasblaringizni oching va kim bunker uchun foydali ekanini muhokama qiling.",
-      "2-raund: Bunkerga virusning yengil shtammi kirib qoldi! Immuniteti zaif va kasal odamlar katta xavf tug'dirmoqda.",
-      "3-raund: Suv tozalash tizimida bakteriyalar ko'paydi. Kimyo yoki suv tozalash vositalarisiz hamma zaharlanishi mumkin.",
-      "4-raund: Tashqaridan omon qolganlar guruhi bunkerga hujum qilishga urinyapti. Mudofaa va sovuqqonlik kerak.",
-      "5-raund: Vaksina yaratish uchun laboratoriya jihozlarini ishga tushirish vaqti keldi."
-    ]
-  },
-  {
-    title: "☄️ METEORIT YOMG'IRI",
-    desc: "Ulkan asteroid Yer bilan to'qnashdi. Tektonik plitalar siljib, shaharlar vayron bo'ldi. Tashqarida zaharli gazlar tarqalgan.",
-    events: [
-      "1-raund: Yer osti bunkeriga tushdingiz. Chiroqlar miltillamoqda. Kasbingizni e'lon qiling.",
-      "2-raund: Kuchli yer silkinishidan so'ng bunker devoridan suv siza boshladi. Qurilish va ta'mirlash ishlari zarur.",
-      "3-raund: Dizel generatorning yoqilg'isi tugayapti. Muqobil energiya manbaini ulash kerak.",
-      "4-raund: Havo almashtirish shaxtasini tosh bosib qoldi. Kislorod kamaymoqda, vahima qilmaslik kerak!",
-      "5-raund: Yer yuzasiga chiqish va yangi sivilizatsiya qurish uchun eng kuchli va foydali jamoani tanlang."
-    ]
-  }
+  {title:"☢ YADRO QISHI", desc:"Yadro urushidan so'ng osmonni qora kul qopladi. Tashqarida harorat -55°C, radiatsiya halokatli. 3 yil quyosh chiqmaydi."},
+  {title:"🦠 'OMEGA' PANDEMIYASI", desc:"Laboratoriyadan chiqqan noma'lum virus insoniyatning 98% qismini yo'q qildi. Tashqarida havo va suv zararlangan."},
+  {title:"☄️ METEORIT YOMG'IRI", desc:"Ulkan asteroid Yer bilan to'qnashdi. Tektonik plitalar siljib, shaharlar vayron bo'ldi. Zaharli gazlar tarqalgan."},
+  {title:"🌋 SUPERVULQON OTILISHI", desc:"Yelloustoun vulqoni uyg'ondi. Butun qit'ani 2 metrlik kul bosdi, kislotali yomg'irlar tinmayapti."},
+  {title:"🤖 SUN'IY INTELLEKT ISYONI", desc:"Harbiy neyrotarmoqlar boshqaruvni qo'lga oldi. Dronlar yer yuzidagi barcha tirik jonlarni ovlamoqda."},
+  {title:"☀️ QUYOSH MEGA-BO'RONI", desc:"Quyoshdagi ulkan portlash Yerning magnit maydonini yo'q qildi. Barcha elektronika yonib ketdi, kunduzi +75°C issiq."},
+  {title:"❄️ YANGI MUZLIK DAVRI", desc:"Golfstrim oqimi to'xtadi. Bir necha hafta ichida shaharlar qalin muzlik ostida qoldi, harorat -65°C."},
+  {title:"🌊 GLOBAL OKEAN TOSHQINI", desc:"Qutb muzliklari bir zumda erib, quruqlikning 85% qismini suv bosdi. Bunker suv ostida qolgan."}
+];
+
+// --- HAR BIR RAUND UCHUN TASODIFIY FAVQULODDA VAZIYATLAR ---
+const RANDOM_EVENTS = [
+  "🔧 Isitish tizimi ishdan chiqdi! Zudlik bilan texnika va muhandislikni tushunadigan odam kerak.",
+  "☣️ Havo filtrlaridan radiatsiya sizib kirdi! Shifokor va dorilar bo'lmasa ko'pchilik kasallanadi.",
+  "🐀 Oziq-ovqat omboriga kalamushlar tushdi! Zaxiraning 30% qismi zararlandi — agronom yoki ovchi kerak.",
+  "💧 Ichimlik suvi quvuri yorildi! Suvni tozalash va quvurni ta'mirlash uchun usta va kimyogar zarur.",
+  "⚡ Dizel generator qizib ketib to'xtadi! Elektrik yoki muqobil energiya manbaisiz qorong'uda qolasiz.",
+  "🧠 Bunkerdagi yopiq muhit tufayli janjal chiqdi! Jamoani tinchlantiradigan psixolog yoki lider kerak.",
+  "🚪 Tashqaridan qurollangan bosqinchilar bunker eshigini buzishga urinyapti! Harbiy tajriba va sovuqqonlik kerak.",
+  "🧫 Bunkerdagi bir nechta odamda noma'lum isitma boshlandi! Zudlik bilan tibbiy ko'rik va dori qutisi kerak.",
+  "📡 Radiostansiyadan 'Qutqaruv kemasi 1 yildan keyin keladi' degan signal keldi! Aloqani sozlash kerak.",
+  "🌱 Issiqxonadagi ekinlarga kasallik tushdi! Bog'bon yoki biolog yordamisiz hosil nobud bo'ladi.",
+  "🔥 Oshxonada qisqa tutashuv tufayli yong'in chiqdi! Uni o'chirish va oqibatlarini bartaraf etish kerak.",
+  "🧪 Bunkerdagi kislorod darajasi 16% ga tushib ketdi! Ventilyatsiya shaxtasini tozalash zarur.",
+  "📦 Bunkerning yashirin yerto'lasidan eski harbiy zaxira topildi, lekin qulfini buzish uchun asboblar kerak.",
+  "🔦 Asosiy chiroqlar o'chdi, faqat zaxira batareyalar ishlayapti. Qorong'ulikdan qo'rqadiganlar vahimada!"
 ];
 
 function genBio(){
@@ -289,10 +291,10 @@ async function create(){
   try{
     await setDoc(doc(db,'rooms',c),{
       host:me.id, phase:'lobby', round:0, out:[], last:'',
-      extraAllowedRound:0, runoff:[], voteRound:1, created:Date.now()
+      extraAllowedRound:0, runoff:[], voteRound:1, currentEvent:'', created:Date.now()
     });
     await setDoc(doc(db,'rooms',c,'players',me.id),{
-      name:n, cards:genCards(), rev:[], vote:'', action:pick(ACTIONS), actUsed:false, immuneRound:0, doubleRound:0
+      name:n, cards:genCards(), rev:[], vote:'', action:pick(ACTIONS), actUsed:false, immuneRound:0, doubleRound:0, silencedRound:0
     });
     watch(c);
   }catch(e){say('Xona yaratib bo\'lmadi: '+e.message)}
@@ -310,7 +312,7 @@ async function join(){
     if(!p.exists()){
       if(r.data().phase!=='lobby') return say("O'yin allaqachon boshlangan");
       await setDoc(doc(db,'rooms',c,'players',me.id),{
-        name:n, cards:genCards(), rev:[], vote:'', action:pick(ACTIONS), actUsed:false, immuneRound:0, doubleRound:0
+        name:n, cards:genCards(), rev:[], vote:'', action:pick(ACTIONS), actUsed:false, immuneRound:0, doubleRound:0, silencedRound:0
       });
     }
     watch(c);
@@ -331,7 +333,7 @@ async function start(){
     cap:Math.max(1, Math.floor(n/2)),
     disTitle: dis.title,
     disDesc: dis.desc,
-    disEvents: dis.events,
+    currentEvent: "1-raund: Bunker eshiklari muhrlandi. Hozircha hamma tizimlar tinch — faqat KASB kartangizni oching va tanishing.",
     area: pick([90,130,180])+' m²',
     food: pick(["1 yilga","1.5 yilga","2 yilga"])+' yetarli zaxira'
   });
@@ -362,6 +364,7 @@ async function useAction(){
   if(!p || p.actUsed || room.out.includes(me.id)) return;
   playSfx('action');
   const actId = p.action.id;
+
   if(actId === 'immune'){
     await updateDoc(doc(db,'rooms',code,'players',me.id),{actUsed:true, immuneRound: room.round});
     notice("🛡️ IMMUNITET faollashdi! Bu raundda sizga berilgan ovozlar hisoblanmaydi.");
@@ -379,6 +382,30 @@ async function useAction(){
     newCards[2] = {k:"Salomatlik", t:"Mutlaqo sog'lom", v:1};
     await updateDoc(doc(db,'rooms',code,'players',me.id),{actUsed:true, cards:newCards});
     notice("💉 Salomatligingiz to'liq tiklandi!");
+  } else if(actId === 'new_bag'){
+    const [n,v] = pick(D["Bagaj"]);
+    const newCards = [...p.cards];
+    newCards[5] = {k:"Bagaj", t:n, v};
+    await updateDoc(doc(db,'rooms',code,'players',me.id),{actUsed:true, cards:newCards});
+    notice(`🎒 Yangi bagaj olindi: ${n}!`);
+  } else if(actId === 'no_phobia'){
+    const newCards = [...p.cards];
+    newCards[6] = {k:"Fobiya", t:"Fobiyasi yo'q (jasur)", v:1};
+    await updateDoc(doc(db,'rooms',code,'players',me.id),{actUsed:true, cards:newCards});
+    notice("🧠 Fobiyangizni yengdingiz!");
+  } else if(actId === 'reroll_fact'){
+    const [n,v] = pick(D["Fakt"]);
+    const newCards = [...p.cards];
+    newCards[7] = {k:"Fakt", t:n, v};
+    await updateDoc(doc(db,'rooms',code,'players',me.id),{actUsed:true, cards:newCards});
+    notice(`🎭 Yangi fakt: ${n}!`);
+  } else if(actId === 'silence'){
+    const others = Object.keys(players).filter(id => id !== me.id && !room.out.includes(id));
+    if(!others.length) return say("Raqiblar topilmadi!");
+    const targetId = pick(others);
+    await updateDoc(doc(db,'rooms',code,'players',targetId),{silencedRound: room.round, vote:''});
+    await updateDoc(doc(db,'rooms',code,'players',me.id),{actUsed:true});
+    notice(`🤐 ${players[targetId].name} bu raundda ovoz berish huquqidan mahrum qilindi!`);
   } else if(actId === 'force_rev'){
     const others = Object.keys(players).filter(id => id !== me.id && !room.out.includes(id));
     let targetId = null, closedIdx = [];
@@ -391,6 +418,16 @@ async function useAction(){
     await updateDoc(doc(db,'rooms',code,'players',targetId),{rev:[...players[targetId].rev, chosen]});
     await updateDoc(doc(db,'rooms',code,'players',me.id),{actUsed:true});
     notice(`🔍 ${players[targetId].name}ning '${players[targetId].cards[chosen].k}' kartasi majburan ochildi!`);
+  } else if(actId === 'mass_rev'){
+    const alive = Object.keys(players).filter(id => !room.out.includes(id));
+    await Promise.all(alive.map(id => {
+      const cl = [0,1,2,3,4,5,6,7].filter(idx => !players[id].rev.includes(idx));
+      if(cl.length > 0){
+        return updateDoc(doc(db,'rooms',code,'players',id),{rev:[...players[id].rev, pick(cl)]});
+      }
+    }));
+    await updateDoc(doc(db,'rooms',code,'players',me.id),{actUsed:true});
+    notice("📢 OMMAVIY TEKSHIRUV! Barcha tirik o'yinchilarning 1 tadan kartasi ochildi!");
   }
 }
 
@@ -407,7 +444,9 @@ async function backToPlay(){
 }
 
 async function vote(id){
+  const mp = players[me.id];
   if(room.round <= 1 || room.out.includes(me.id) || id === me.id) return;
+  if(mp && mp.silencedRound === room.round) return say("🤐 Siz bu raundda ovoz berish huquqidan mahrum qilingansiz!");
   if(room.runoff && room.runoff.length > 0 && !room.runoff.includes(id)) return;
   playSfx('vote');
   await updateDoc(doc(db,'rooms',code,'players',me.id),{vote:id});
@@ -419,6 +458,7 @@ function getVoteCounts(){
   alive.forEach(i => counts[i] = 0);
   alive.forEach(voterId => {
     const vp = players[voterId];
+    if(vp.silencedRound === room.round) return;
     const targetId = vp.vote;
     if(targetId && alive.includes(targetId)){
       if(players[targetId].immuneRound === room.round) return;
@@ -456,6 +496,7 @@ async function tally(){
     out: [...room.out, kickedId],
     last: kickedId,
     round: room.round + 1,
+    currentEvent: pick(RANDOM_EVENTS),
     runoff: [],
     voteRound: 1,
     phase: left <= room.cap ? 'end' : 'play'
@@ -464,15 +505,19 @@ async function tally(){
 
 async function nextRoundFromR1(){
   playSfx('siren');
-  await updateDoc(doc(db,'rooms',code),{round: 2, phase: 'play'});
+  await updateDoc(doc(db,'rooms',code),{
+    round: 2,
+    phase: 'play',
+    currentEvent: pick(RANDOM_EVENTS)
+  });
 }
 
 async function again(){
   playSfx('siren');
   await Promise.all(Object.keys(players).map(i=>updateDoc(doc(db,'rooms',code,'players',i),{
-    cards:genCards(), rev:[], vote:'', action:pick(ACTIONS), actUsed:false, immuneRound:0, doubleRound:0
+    cards:genCards(), rev:[], vote:'', action:pick(ACTIONS), actUsed:false, immuneRound:0, doubleRound:0, silencedRound:0
   })));
-  await updateDoc(doc(db,'rooms',code),{phase:'lobby', round:0, out:[], last:'', extraAllowedRound:0, runoff:[], voteRound:1});
+  await updateDoc(doc(db,'rooms',code),{phase:'lobby', round:0, out:[], last:'', extraAllowedRound:0, runoff:[], voteRound:1, currentEvent:''});
 }
 
 function cardHTML(c, show, mine){
@@ -500,7 +545,7 @@ function draw(){
         <button class="g" data-a="join">QO'SHILISH</button>
       </div>
       <div class="p mu">
-        <b>Qoidalar:</b> 1-raundda hamma (xona egasi ham) faqat <b>Kasb</b>ini ochadi va hech kim haydalmaydi. 2-raunddan boshlab muhokama va ovoz berish boshlanadi.
+        <b>Qoidalar:</b> 1-raundda hamma (xona egasi ham) faqat <b>Kasb</b>ini ochadi va hech kim haydalmaydi. 2-raunddan boshlab har raundda tasodifiy vaziyatlar va ovoz berish boshlanadi.
       </div>`;
     return;
   }
@@ -528,11 +573,10 @@ function draw(){
     const alive = ids.filter(i=>!room.out.includes(i));
     const end = room.phase === 'end';
     const vp = (room.phase === 'vote' && room.round > 1);
-    const evIdx = Math.min((room.round - 1), (room.disEvents ? room.disEvents.length - 1 : 0));
-    const currentEvent = room.disEvents ? room.disEvents[evIdx] : '';
 
+    // TEPADA DOIMIY KO'RINIB TURADIGAN KATASTROFA VA TASODIFIY VAZIYAT PANELI
     h += `
-      <div class="p">
+      <div class="p top-mission">
         <h2>${esc(room.disTitle || '☢ KATASTROFA')} <span>#${esc(code)}</span></h2>
         <div class="mu" style="margin-bottom:6px">${esc(room.disDesc || '')}</div>
         <div>
@@ -541,7 +585,7 @@ function draw(){
           <span class="tag gd">Joylar: ${room.cap}</span>
           <span class="tag cy">Tirik: ${alive.length}</span>
         </div>
-        ${!end ? `<div class="info" style="margin:8px 0 0"><b>📢 RAUND ${room.round} HOLATI:</b><br>${esc(currentEvent)}</div>` : ''}
+        ${!end && room.currentEvent ? `<div class="info"><b>⚠️ RAUND ${room.round} VAZIYATI:</b><br>${esc(room.currentEvent)}</div>` : ''}
         <div class="bar">
           <span>RAUND ${room.round}</span>
           <span>${end ? '🏁 O\'YIN TUGADI' : vp ? (room.voteRound===2 ? '⚖️ QAYTA OVOZ BERISH' : '🗳️ OVOZ BERISH') : '💬 MUHOKAMA'}</span>
@@ -602,7 +646,7 @@ function draw(){
       h += `
         <details>
           <summary class="${o ? 'out' : ''}">
-            <span>${nameOf(i)}${i===room.host?' ★':''}${p.immuneRound===room.round?' 🛡️':''}</span>
+            <span>${nameOf(i)}${i===room.host?' ★':''}${p.immuneRound===room.round?' 🛡️':''}${p.silencedRound===room.round?' 🤐':''}</span>
             <span class="mu">${vp && !o ? (p.vote ? '✔ Ovoz berdi ' : '⏳ ') : ''}(${p.rev.length}/8)</span>
           </summary>
           <div class="cards" style="margin-top:6px">
@@ -618,19 +662,20 @@ function draw(){
       const sorted = [...targetList].sort((x,y) => (counts[y]||0) - (counts[x]||0));
       const topScore = sorted.length ? (counts[sorted[0]]||0) : 0;
       const amIAlive = mp && !room.out.includes(me.id);
+      const amISilenced = mp && mp.silencedRound === room.round;
 
       h += `
         <div class="vote-panel">
           <h2>${room.voteRound === 2 ? '⚖️ QAYTA OVOZ BERISH (2-TUR)' : '🗳️ OVOZ BERISH VA REYTING'}</h2>
           <div class="mu" style="margin-bottom:8px">
-            ${room.voteRound === 2 ? 'Ovozlar teng keldi! Faqat quyidagi nomzodlardan biriga ovoz bering:' : 'Kimni bunkerdan chiqaramiz? O\'yinchi yonidagi tugmani bosing:'}
+            ${amISilenced ? '<b style="color:var(--bd)">🤐 Siz bu raundda ovoz berish huquqidan mahrum qilingansiz!</b>' : (room.voteRound === 2 ? 'Ovozlar teng keldi! Faqat quyidagi nomzodlardan biriga ovoz bering:' : 'Kimni bunkerdan chiqaramiz? O\'yinchi yonidagi tugmani bosing:')}
           </div>
           ${sorted.map((id, idx) => {
             const sc = counts[id] || 0;
             const isTop = sc > 0 && sc === topScore;
             const hasImm = players[id].immuneRound === room.round;
             const isMyChoice = mp && mp.vote === id;
-            const canVoteThis = amIAlive && id !== me.id;
+            const canVoteThis = amIAlive && !amISilenced && id !== me.id;
 
             return `
               <div class="v-item ${isTop ? 'top' : ''}">
@@ -707,7 +752,6 @@ document.addEventListener('click', e => {
   if(map[act]) map[act]();
 });
 
-// Darhol ekranni chizamiz, keyin avvalgi xonani tekshiramiz
 draw();
 (async()=>{
   const c = ls('bk_code');
