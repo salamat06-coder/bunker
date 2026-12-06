@@ -33,16 +33,13 @@ button:disabled{opacity:.4}
 details summary{cursor:pointer;padding:6px 0}
 </style>
 <script type="module">
-  // Import the functions you need from the SDKs you need
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
   import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
+  // 1. Firestore bazasi uchun quyidagi qatorni qo'shing:
+  import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-  // Your web app's Firebase configuration
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
   const firebaseConfig = {
-    apiKey: "AIzaSyDW0bSyd_hAo3j52UPXI6AbhLoUrwTyQc0",
+    apiKey: "AIzaSyDW0bSyd_hAo3j52UPXI6AbhLOurwTyQc0",
     authDomain: "bunker-game11.firebaseapp.com",
     projectId: "bunker-game11",
     storageBucket: "bunker-game11.firebasestorage.app",
@@ -51,11 +48,13 @@ details summary{cursor:pointer;padding:6px 0}
     measurementId: "G-CD857KF5VM"
   };
 
-  // Initialize Firebase
   const app = initializeApp(firebaseConfig);
   const analytics = getAnalytics(app);
-</script>
-</head><body>
+  
+  // 2. Bazani ishga tushiramiz va o'yin kodi ko'rishi uchun window ga biriktiramiz:
+  window.db = getFirestore(app);
+  window.firestoreTools = { doc, setDoc, getDoc, onSnapshot };
+</script></head><body>
 <div class="haz"></div>
 <div class="w"><h1>☢ BUNKER</h1><div class="sub">OMON QOLISH O'YINI</div><div id="app"></div></div>
 <script>
