@@ -1,1131 +1,1307 @@
 <!DOCTYPE html>
-<html lang="uz"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BUNKER PRO v3.6</title>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>BUNKER 18+ // PAZOR BAZMI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#121518;--pn:#1b2025;--ln:#363e46;--tx:#e1e6eb;--mu:#8c969e;--am:#f2b705;--gd:#5cd65c;--bd:#e65050;--cy:#38bdf8;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font-family:'Courier New',ui-monospace,monospace;-webkit-tap-highlight-color:transparent}
-body{background-image:repeating-linear-gradient(0deg,#ffffff05 0 1px,transparent 1px 4px);min-height:100vh;padding-bottom:45px}
-.w{max-width:520px;margin:0 auto;padding:12px}
-.haz{height:12px;background:repeating-linear-gradient(45deg,var(--am) 0 12px,#111 12px 24px);border-radius:2px}
-.top-bar{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
-h1{font-size:32px;letter-spacing:8px;text-align:center;margin:8px 0 2px;color:var(--am);text-shadow:0 0 14px #f2b70544}
-.sub{text-align:center;color:var(--mu);font-size:11px;letter-spacing:2px;margin-bottom:12px}
-.p{background:var(--pn);border:2px solid var(--ln);border-radius:6px;padding:12px;margin:10px 0;position:relative;box-shadow:inset 0 0 0 3px #00000040}
-.p:before,.p:after{content:"";position:absolute;top:5px;width:5px;height:5px;border-radius:50%;background:#4b545c}.p:before{left:5px}.p:after{right:5px}
-.p h2{margin:0 0 8px;font-size:12px;letter-spacing:2px;color:var(--am);text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
-.top-mission{background:#161b20;border:2px solid var(--am);box-shadow:0 6px 24px #000000aa}
-input{width:100%;background:#0d1012;border:2px solid var(--ln);color:var(--tx);padding:12px;font:inherit;font-size:15px;border-radius:4px;margin:5px 0}
-button{font:inherit;font-weight:700;letter-spacing:1px;background:var(--am);color:#111;border:0;padding:12px 14px;border-radius:4px;width:100%;margin:5px 0;font-size:14px;touch-action:manipulation;cursor:pointer;transition:transform .08s}
-button:active{transform:scale(0.98)}
-button.g{background:transparent;color:var(--am);border:2px solid var(--am)}
-button.cy{background:transparent;color:var(--cy);border:2px solid var(--cy)}
-button.bd{background:var(--bd);color:#fff}
-button.s{width:auto;padding:7px 11px;margin:0;font-size:11px}
-button:disabled{opacity:.35;cursor:not-allowed}
-.code{font-size:42px;letter-spacing:12px;text-align:center;color:var(--am);padding:6px 0 6px 12px;font-weight:700}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--ln)}.row:last-child{border:0}
-.mu{color:var(--mu);font-size:12px;line-height:1.4}.out{opacity:.45;text-decoration:line-through}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.c{background:#0d1012;border:2px solid var(--ln);border-radius:4px;padding:8px;min-height:68px;font-size:12.5px;display:flex;flex-direction:column;justify-content:space-between}
-.c b{display:block;font-size:10px;letter-spacing:1.5px;color:var(--mu);margin-bottom:3px;text-transform:uppercase}
-.c.v1{border-color:#3a7a3a}.c.v-1{border-color:#8a3838}.c.v0{border-color:#8a7828}
-.c.h{color:var(--mu);text-align:center;border-style:dashed;justify-content:center}.c.mine{background:#151a1f}
-.tag{display:inline-block;border:1px solid var(--am);color:var(--am);font-size:11px;padding:2px 6px;border-radius:3px;margin:2px 3px 2px 0}
-.tag.cy{border-color:var(--cy);color:var(--cy)}
-.tag.gd{border-color:var(--gd);color:var(--gd)}
-.tag.bd{border-color:var(--bd);color:var(--bd)}
-.big{text-align:center;font-size:18px;color:var(--am);margin:6px 0;font-weight:700}
-.warn{background:#3a1c1c;border:2px solid var(--bd);color:#ffb8b8;padding:10px;border-radius:4px;margin:10px 0;font-size:13px;line-height:1.4}
-.info{background:#162836;border:2px solid var(--cy);color:#bae6fd;padding:10px;border-radius:4px;margin:8px 0 0;font-size:12.5px;line-height:1.4}
-.bar{display:flex;justify-content:space-between;font-size:11px;color:var(--mu);margin-top:8px;padding-top:6px;border-top:1px solid var(--ln)}
-details{border-bottom:1px dashed var(--ln);padding:4px 0}details:last-child{border:0}
-details summary{cursor:pointer;padding:8px 2px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
-.act-box{background:linear-gradient(135deg,#19232c,#11161b);border:2px solid var(--cy);border-radius:6px;padding:10px;margin:10px 0}
-.vote-panel{border:2px solid var(--am);background:#16191d;border-radius:6px;padding:12px;margin:14px 0;box-shadow:0 0 24px #f2b70528}
-.v-item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#0d1012;border:1px solid var(--ln);padding:9px 10px;border-radius:4px;margin:7px 0}
-.v-item.top{border-color:var(--bd);background:#261414}
-.v-left{display:flex;flex-direction:column;gap:3px}
-.v-right{display:flex;align-items:center;gap:8px}
-.v-badge{background:var(--am);color:#111;font-weight:700;padding:4px 9px;border-radius:4px;font-size:12px;white-space:nowrap}
-.v-item.top .v-badge{background:var(--bd);color:#fff}
-.sim-box{background:linear-gradient(180deg,#141a21,#0d1012);border:2px solid var(--cy);border-radius:6px;padding:12px;margin:12px 0;box-shadow:0 0 24px #38bdf822}
-.meter{height:12px;background:#090b0d;border:1px solid var(--ln);border-radius:6px;overflow:hidden;margin:8px 0}
-.meter-fill{height:100%;transition:width .6s ease}
-.chronicle{border-left:2px solid var(--am);padding-left:10px;margin:10px 0 4px}
-.ch-step{margin-bottom:10px;font-size:12.5px;line-height:1.45}
-.ch-step b{color:var(--am);display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:2px}
-.title-badge{display:inline-block;background:#1e293b;border:1px solid var(--am);color:var(--am);font-size:11px;padding:3px 7px;border-radius:4px;margin:0 0 8px;font-weight:700}
-.av{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:50%;background:#0d1012;border:1.5px solid var(--am);font-size:14px;margin-right:6px;vertical-align:middle;flex-shrink:0}
-.av.hidden-job{border-color:var(--ln);opacity:.8}
-.rx-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:8px 0}
-.rx-btn{background:#0d1012;border:1px solid var(--ln);color:var(--tx);padding:7px 4px;border-radius:5px;font-size:11px;font-weight:700;margin:0;letter-spacing:0;text-align:center;white-space:nowrap}
-.rx-btn:active{background:var(--am);color:#111;border-color:var(--am)}
-.rx-toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:999;background:#161b20;border:2px solid var(--am);color:#fff;padding:10px 16px;border-radius:99px;font-size:13px;font-weight:700;box-shadow:0 8px 28px #000000dd;white-space:nowrap;animation:popIn .25s ease;pointer-events:none}
-@keyframes popIn{from{opacity:0;transform:translate(-50%,-14px) scale(.9)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+  :root{--bg:#08080a;--surface:#121216;--card-border:#2c2c38;--accent:#ff2a55;--accent-glow:rgba(255,42,85,.35);--amber:#ffaa00;--green:#00e676;--purple:#a855f7;--cyan:#00e5ff;--text:#f4f4f6;--muted:#8e8e9e;}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  body{font-family:'Inter',sans-serif;background-color:var(--bg);background-image:radial-gradient(circle at 50% 0%,rgba(255,42,85,.14),transparent 55%),linear-gradient(to bottom,#08080a,#0e0e13);color:var(--text);min-height:100dvh;display:flex;flex-direction:column;align-items:center;overflow-x:hidden;padding-bottom:84px;}
+  .app-shell{width:100%;max-width:480px;padding:12px 14px;display:flex;flex-direction:column;gap:12px;}
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:rgba(18,18,22,.92);border:1px solid var(--card-border);border-radius:14px;backdrop-filter:blur(10px);position:sticky;top:8px;z-index:40;}
+  .brand{display:flex;align-items:center;gap:8px;}
+  .brand-badge{background:var(--accent);color:#fff;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:11px;padding:2px 6px;border-radius:5px;}
+  .brand-title{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:17px;letter-spacing:.8px;text-transform:uppercase;}
+  .top-actions{display:flex;gap:6px;align-items:center;}
+  .status-pill{font-family:'JetBrains Mono',monospace;font-size:10px;padding:4px 8px;border-radius:99px;background:#1d1d24;border:1px solid var(--card-border);display:flex;align-items:center;gap:5px;}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);}
+  .dot.online{background:var(--green);box-shadow:0 0 8px var(--green);}
+  .dot.local{background:var(--cyan);box-shadow:0 0 8px var(--cyan);}
+  .icon-btn{background:#1d1d24;border:1px solid var(--card-border);color:var(--text);width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;}
+  .panel{background:var(--surface);border:1px solid var(--card-border);border-radius:16px;padding:15px;display:flex;flex-direction:column;gap:12px;}
+  .panel-title{font-family:'Chakra Petch',sans-serif;font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--amber);display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  label{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px;display:block;}
+  input{width:100%;background:#0d0d11;border:1px solid var(--card-border);color:var(--text);padding:12px 13px;border-radius:12px;font-size:15px;font-family:'Inter',sans-serif;outline:none;}
+  input:focus{border-color:var(--accent);}
+  .btn{width:100%;padding:13px 16px;border-radius:12px;border:none;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:15px;letter-spacing:.6px;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s,opacity .15s;}
+  .btn:active{transform:scale(.97);}
+  .btn:disabled{opacity:.45;pointer-events:none;}
+  .btn-primary{background:linear-gradient(135deg,#ff2a55,#d4143c);color:#fff;box-shadow:0 4px 18px var(--accent-glow);}
+  .btn-amber{background:linear-gradient(135deg,#ffaa00,#e07b00);color:#09090b;}
+  .btn-secondary{background:#202029;color:var(--text);border:1px solid var(--card-border);}
+  .btn-purple{background:linear-gradient(135deg,#a855f7,#7e22ce);color:#fff;}
+  .btn-sm{padding:8px 12px;font-size:12px;border-radius:9px;width:auto;}
+  .divider{display:flex;align-items:center;text-align:center;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:1px;}
+  .divider::before,.divider::after{content:'';flex:1;border-bottom:1px solid var(--card-border);}
+  .divider span{padding:0 10px;}
+  .room-banner{background:linear-gradient(135deg,#1b1522,#14141b);border:1px dashed var(--accent);border-radius:14px;padding:12px;display:flex;align-items:center;justify-content:space-between;}
+  .room-code-val{font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:700;letter-spacing:4px;color:var(--accent);}
+  .scenario-card{background:linear-gradient(145deg,#1b1418,#131318);border:1px solid rgba(255,42,85,.35);border-radius:14px;padding:13px;}
+  .scenario-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;}
+  .scenario-name{font-family:'Chakra Petch',sans-serif;font-size:16px;font-weight:700;color:#ff5c7c;}
+  .scenario-desc{font-size:12.5px;line-height:1.45;color:#d4d4dc;}
+  .bunker-meta{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap;}
+  .meta-chip{font-size:11px;font-weight:700;background:rgba(255,255,255,.06);padding:4px 8px;border-radius:7px;color:var(--amber);}
+  .event-box{background:linear-gradient(135deg,rgba(255,170,0,.16),rgba(255,42,85,.16));border:1px solid rgba(255,170,0,.55);border-radius:11px;padding:9px 11px;font-size:12.5px;line-height:1.45;color:#ffe8b3;}
+  .event-box b{color:var(--amber);text-transform:uppercase;}
+  .event-box .sub{font-size:11px;color:#ffd28a;margin-top:5px;opacity:.9;}
+  .chal-box{background:linear-gradient(135deg,rgba(0,229,255,.1),rgba(168,85,247,.14));border:1px solid rgba(0,229,255,.45);border-radius:11px;padding:9px 11px;font-size:12.5px;line-height:1.45;color:#d6f8ff;}
+  .chal-box b{color:var(--cyan);}
+  .chal-box .sub{font-size:11px;color:#9ee9f7;margin-top:5px;}
+  .stage-box{background:linear-gradient(135deg,rgba(255,42,85,.28),rgba(168,85,247,.28));border:2px solid var(--accent);border-radius:14px;padding:12px;text-align:center;display:flex;flex-direction:column;gap:6px;}
+  .stage-who{font-family:'Chakra Petch',sans-serif;font-size:20px;font-weight:700;color:#fff;}
+  .stage-task{font-size:13px;line-height:1.45;color:#ffe4ea;}
+  .stage-timer{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;color:var(--amber);}
+  .curse-banner{background:rgba(168,85,247,.18);border:1px solid var(--purple);border-radius:11px;padding:9px 11px;font-size:12.5px;color:#f1deff;font-weight:700;}
+  .mission-box{background:rgba(0,229,255,.07);border:1px dashed var(--cyan);border-radius:13px;padding:12px;display:flex;flex-direction:column;gap:7px;}
+  .mission-title{font-family:'Chakra Petch',sans-serif;font-size:14px;font-weight:700;color:var(--cyan);}
+  .mission-text{font-size:12.5px;line-height:1.45;color:#d6f8ff;}
+  .player-chip-list{display:flex;flex-direction:column;gap:7px;}
+  .player-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#1a1a22;border:1px solid var(--card-border);padding:9px 12px;border-radius:11px;}
+  .player-row.me{border-color:var(--green);}
+  .p-name{font-weight:700;font-size:14px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+  .badge-host{font-size:10px;background:var(--amber);color:#000;padding:2px 6px;border-radius:5px;font-weight:800;}
+  .badge-me{font-size:10px;background:var(--green);color:#000;padding:2px 6px;border-radius:5px;font-weight:800;}
+  .badge-shame{font-size:10px;background:var(--accent);color:#fff;padding:2px 7px;border-radius:5px;font-weight:800;text-transform:uppercase;}
+  .dossier-grid{display:flex;flex-direction:column;gap:8px;}
+  .trait-item{background:#17171e;border:1px solid var(--card-border);border-radius:12px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+  .trait-item.revealed{border-color:rgba(0,230,118,.45);background:rgba(0,230,118,.05);}
+  .trait-item.trolled{border-color:rgba(255,42,85,.65);background:rgba(255,42,85,.09);}
+  .trait-label{font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:700;margin-bottom:2px;}
+  .trait-val{font-size:13.5px;font-weight:700;line-height:1.35;}
+  .reveal-btn{background:var(--accent);color:#fff;border:none;padding:7px 11px;border-radius:8px;font-size:11px;font-weight:800;text-transform:uppercase;cursor:pointer;white-space:nowrap;}
+  .reveal-btn:disabled{opacity:.35;cursor:not-allowed;}
+  .revealed-tag{font-size:10px;font-weight:800;color:var(--green);text-transform:uppercase;white-space:nowrap;}
+  .special-box{background:linear-gradient(135deg,rgba(168,85,247,.16),rgba(255,42,85,.12));border:1px solid rgba(168,85,247,.5);border-radius:13px;padding:12px;display:flex;flex-direction:column;gap:7px;}
+  .special-title{font-family:'Chakra Petch',sans-serif;font-size:14px;font-weight:700;color:#d8b4fe;}
+  .special-desc{font-size:12.5px;color:#e9d5ff;line-height:1.4;}
+  .board-player{background:#16161d;border:1px solid var(--card-border);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;}
+  .board-player.kicked{opacity:.6;border-color:#3f1820;background:#120c0e;}
+  .board-header{display:flex;justify-content:space-between;align-items:center;gap:6px;}
+  .board-traits{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+  .mini-trait{background:#0f0f14;border:1px solid #24242f;border-radius:8px;padding:6px 8px;font-size:11.5px;}
+  .mini-trait.open{border-color:rgba(255,170,0,.35);}
+  .mini-trait.trolled-trait{border-color:rgba(255,42,85,.7);background:rgba(255,42,85,.1);}
+  .mini-k{font-size:9px;color:var(--muted);text-transform:uppercase;font-weight:700;}
+  .mini-v{font-weight:600;margin-top:2px;word-break:break-word;}
+  .mini-v.hidden-v{color:#525263;font-style:italic;}
+  .troll-bar{display:flex;gap:5px;flex-wrap:wrap;}
+  .troll-chip{background:#221922;border:1px solid rgba(255,42,85,.35);color:#ff9eb2;font-size:11px;font-weight:700;padding:5px 8px;border-radius:8px;cursor:pointer;}
+  .troll-chip:active{transform:scale(.93);background:var(--accent);color:#fff;}
+  .troll-chip.green{background:#1c2b22;border-color:var(--green);color:var(--green);}
+  .feed-box{background:#0d0d11;border:1px solid var(--card-border);border-radius:12px;padding:10px 12px;max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;font-size:12px;}
+  .feed-item{border-left:2px solid var(--accent);padding-left:8px;color:#d4d4dc;line-height:1.35;}
+  .bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:rgba(14,14,18,.96);border-top:1px solid var(--card-border);display:flex;padding:8px 10px;gap:8px;z-index:45;backdrop-filter:blur(12px);}
+  .nav-tab{flex:1;background:#1a1a22;border:1px solid var(--card-border);color:var(--muted);padding:9px 6px;border-radius:11px;font-size:12px;font-weight:700;text-align:center;cursor:pointer;}
+  .nav-tab.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:60;display:none;align-items:flex-end;justify-content:center;padding:12px;}
+  .modal-backdrop.open{display:flex;}
+  .modal-sheet{width:100%;max-width:480px;background:#15151b;border:1px solid var(--card-border);border-radius:18px;padding:16px;max-height:85dvh;overflow-y:auto;display:flex;flex-direction:column;gap:12px;}
+  .glass-kicked-overlay,.ann-overlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);}
+  .glass-kicked-overlay{z-index:75;background:rgba(10,6,10,.58);}
+  .ann-overlay{z-index:90;background:rgba(0,0,0,.78);}
+  .glass-kicked-overlay.open,.ann-overlay.open{display:flex;}
+  .glass-kicked-card,.ann-card{width:100%;max-width:430px;border-radius:24px;padding:24px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:13px;max-height:90dvh;overflow-y:auto;animation:pop .22s cubic-bezier(.2,1.4,.4,1);}
+  .glass-kicked-card{background:linear-gradient(145deg,rgba(35,14,22,.78),rgba(16,12,18,.84));border:1.5px solid rgba(255,42,85,.65);box-shadow:0 20px 55px rgba(0,0,0,.85),inset 0 0 32px rgba(255,42,85,.22);}
+  .ann-card{background:linear-gradient(145deg,#2a1020,#14101a);border:1.5px solid rgba(255,170,0,.7);box-shadow:0 20px 60px rgba(0,0,0,.8),inset 0 0 30px rgba(255,42,85,.18);}
+  @keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+  .ann-icon{font-size:46px;}
+  .ann-title{font-family:'Chakra Petch',sans-serif;font-size:22px;font-weight:700;color:var(--amber);text-transform:uppercase;}
+  .ann-text{font-size:15px;line-height:1.5;white-space:pre-line;}
+  .kicked-giant-title{font-family:'Chakra Petch',sans-serif;font-size:42px;font-weight:900;line-height:1.05;color:#ff1e42;text-transform:uppercase;text-shadow:0 0 24px rgba(255,30,66,.75);}
+  .kicked-shame-pill{background:rgba(255,42,85,.22);border:1px solid #ff2a55;color:#ffd1dc;font-size:13px;font-weight:800;padding:6px 14px;border-radius:99px;text-transform:uppercase;}
+  .toast{position:fixed;top:58px;left:50%;transform:translateX(-50%);background:#ff2a55;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:800;z-index:95;box-shadow:0 8px 25px rgba(0,0,0,.65);display:none;text-align:center;max-width:92%;white-space:pre-line;}
+  .story-line{font-size:13px;line-height:1.55;padding:9px 11px;background:#0d0d11;border:1px solid #2b2b38;border-radius:11px;}
+  .story-tag{display:inline-block;font-size:10px;font-weight:800;background:var(--amber);color:#000;padding:1px 7px;border-radius:5px;margin-right:6px;}
+  .award-row{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;background:#17171e;border:1px solid var(--card-border);padding:9px 11px;border-radius:11px;}
+  details{font-size:12.5px;color:#d4d4dc;line-height:1.5;}
+  summary{cursor:pointer;color:var(--amber);font-weight:700;}
+  details li{margin-left:18px;margin-top:4px;}
+  .screen{display:flex;flex-direction:column;gap:12px;}
+  .tab{display:flex;flex-direction:column;gap:10px;}
+  .hidden{display:none !important;}
 </style>
-</head><body>
-<div class="haz"></div>
-<div id="rx-layer"></div>
-<div class="w">
-  <div class="top-bar">
-    <span class="mu" id="net-st">● BUNKER v3.6</span>
-    <button class="s g" id="snd-btn">🔊 OVOZ: YONIQ</button>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+
+<div class="ann-overlay" id="annOverlay">
+  <div class="ann-card">
+    <div class="ann-icon" id="annIcon">📢</div>
+    <div class="ann-title" id="annTitle"></div>
+    <div class="ann-text" id="annText"></div>
+    <button class="btn btn-amber" id="btnAnnOk">Tushundim 😈</button>
   </div>
-  <h1>☢ BUNKER</h1>
-  <div class="sub">OMON QOLISH STRATEGIYASI</div>
-  <div id="app"></div>
+</div>
+
+<div class="glass-kicked-overlay" id="glassKickedOverlay">
+  <div class="glass-kicked-card">
+    <div style="font-size:46px;">🥾💀</div>
+    <div class="kicked-shame-pill" id="kickedGlassRole">SHARMANDALI UNVON</div>
+    <div class="kicked-giant-title">PASHOL NAXUY!</div>
+    <p id="kickedGlassDesc" style="font-size:13.5px;line-height:1.45;"></p>
+    <button class="btn btn-secondary" id="btnDismissGlass">👀 Chetda tomosha qilish</button>
+  </div>
+</div>
+
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand"><span class="brand-badge">18+</span><span class="brand-title">BUNKER: PAZOR</span></div>
+    <div class="top-actions">
+      <div class="status-pill"><span class="dot" id="connDot"></span><span id="connText">Ulanmoqda</span></div>
+      <button class="icon-btn hidden" id="btnLeave" title="Chiqish">🚪</button>
+      <button class="icon-btn" id="soundToggle" title="Ovoz">🔊</button>
+    </div>
+  </header>
+
+  <section id="screenHome" class="panel">
+    <div class="panel-title"><span>☢️ Jo'ralar Bunkeri</span></div>
+    <p style="font-size:12.5px;color:var(--muted);line-height:1.45;">Hamma o'z telefonidan kiradi. Bu yerda hech kim ayanmaydi: kartalar, tungi voqealar, sahna va ovoz berish — hammasi bir-biringni pazor qilish uchun.</p>
+    <div><label>Sening laqabing / isming</label><input type="text" id="playerNameInput" maxlength="16" placeholder="Masalan: Anvar / Jasur"></div>
+    <button class="btn btn-primary" id="btnCreateRoom">🔥 Yangi xona ochish</button>
+    <div class="divider"><span>YOKI XONAGA KIRISH</span></div>
+    <div style="display:flex;gap:8px;">
+      <input type="text" id="joinCodeInput" maxlength="4" placeholder="KOD" style="text-transform:uppercase;font-family:'JetBrains Mono',monospace;font-weight:700;letter-spacing:3px;text-align:center;">
+      <button class="btn btn-amber" id="btnJoinRoom" style="width:auto;padding:0 20px;">Kirish</button>
+    </div>
+    <details>
+      <summary>📖 Qisqacha qoidalar</summary>
+      <ul>
+        <li>Har kim yashirin dosye (6 karta), 1 ta maxsus karta va 1 ta maxfiy missiya oladi.</li>
+        <li>1-raundda faqat KASB ochiladi. Keyin har raundda yangi karta ochish kerak, aks holda +1 qarshi ovoz olasan.</li>
+        <li>Har raundda «Tungi voqea» (odamlar ismi bilan) va «Raund o'yini» chiqadi — hamma birga bajaradi.</li>
+        <li>Ovoz berasan, eng ko'p ovoz olgan haydaladi. Kim kimga ovoz bergani hammaga ko'rinadi.</li>
+        <li>Admin istalgan payt tasodifiy odamni 🎤 sahnaga chiqaradi.</li>
+        <li>Oxirida «Bunker Xronikasi» va mukofotlar ochiladi.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section id="screenLobby" class="screen hidden">
+    <div class="room-banner">
+      <div><div style="font-size:11px;color:var(--muted);font-weight:700;">XONA KODI</div><div class="room-code-val" id="lobbyRoomCode">----</div></div>
+      <button class="btn btn-secondary btn-sm" id="btnCopyInvite">📋 Nusxa</button>
+    </div>
+    <div class="scenario-card">
+      <div class="scenario-head"><span class="scenario-name" id="lobbyScenarioTitle"></span><button class="btn btn-secondary btn-sm hidden" id="btnRerollScenario">🔄</button></div>
+      <p class="scenario-desc" id="lobbyScenarioDesc"></p>
+      <div class="bunker-meta"><span class="meta-chip" id="lobbySpotsChip"></span><span class="meta-chip" id="lobbyTimeChip"></span></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title"><span>👥 Davra (<span id="lobbyCount">0</span>)</span><span style="font-size:11px;color:var(--muted);">Min: 3 kishi</span></div>
+      <div class="player-chip-list" id="lobbyPlayersList"></div>
+      <button class="btn btn-primary hidden" id="btnStartGame">🚀 O'yinni boshlash</button>
+      <div id="waitingHostMsg" style="text-align:center;font-size:12px;color:var(--muted);">Admin o'yinni boshlashini kutyapmiz...</div>
+    </div>
+  </section>
+
+  <section id="screenGame" class="screen hidden">
+    <div class="panel" style="padding:11px 13px;gap:8px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+        <span style="font-family:'Chakra Petch',sans-serif;font-weight:700;color:var(--amber);font-size:14px;">RAUND #<span id="gameRoundNum">1</span></span>
+        <span class="meta-chip" id="gameAliveChip"></span>
+      </div>
+      <div class="event-box hidden" id="roundEventBox"></div>
+      <div class="chal-box hidden" id="roundChalBox"></div>
+      <div style="font-size:12px;color:#d4d4dc;background:#0d0d11;padding:8px 10px;border-radius:9px;border:1px solid #24242f;" id="gameRuleHint"></div>
+    </div>
+    <div class="stage-box hidden" id="stageBox">
+      <div style="font-size:11px;font-weight:800;color:#ffb3c2;">🎤 SAHNADA</div>
+      <div class="stage-who" id="stageWho"></div>
+      <div class="stage-task" id="stageTask"></div>
+      <div class="stage-timer" id="stageTimer"></div>
+      <button class="btn btn-secondary btn-sm hidden" id="btnStageClear" style="align-self:center;">✅ Sahna tugadi</button>
+    </div>
+    <div class="curse-banner hidden" id="curseBanner"></div>
+
+    <div id="tabMyCards" class="tab">
+      <div class="panel">
+        <div class="panel-title"><span>🪪 Sening dosyeing</span><span style="font-size:11px;color:var(--green);" id="myStatusBadge"></span></div>
+        <div style="font-size:11.5px;color:var(--amber);" id="myOpenQuotaText"></div>
+        <div class="dossier-grid" id="myTraitsList"></div>
+      </div>
+      <div class="special-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><span class="special-title" id="mySpecialTitle"></span><span style="font-size:10px;font-weight:800;color:#e9d5ff;background:rgba(0,0,0,.35);padding:2px 7px;border-radius:6px;" id="mySpecialState"></span></div>
+        <p class="special-desc" id="mySpecialDesc"></p>
+        <button class="btn btn-purple btn-sm" id="btnUseSpecial" style="width:100%;">⚡ Kartani ishlatish</button>
+      </div>
+      <div class="mission-box">
+        <div class="mission-title">🕵️ MAXFIY MISSIYA (hech kimga ko'rsatma!)</div>
+        <div class="mission-text" id="myMissionText"></div>
+        <button class="btn btn-secondary btn-sm" id="btnMissionDone" style="width:100%;"></button>
+      </div>
+    </div>
+
+    <div id="tabTable" class="tab hidden"><div id="tablePlayersContainer" class="tab"></div></div>
+
+    <div id="tabInfo" class="tab hidden">
+      <div class="scenario-card">
+        <div class="scenario-head"><span class="scenario-name" id="gameScenarioTitle"></span></div>
+        <p class="scenario-desc" id="gameScenarioDesc"></p>
+        <div class="bunker-meta" id="gameBunkerExtras"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title"><span>📢 Pazor lentasi</span></div>
+        <div class="feed-box" id="gameFeedList"></div>
+      </div>
+    </div>
+
+    <div class="panel" style="gap:8px;">
+      <button class="btn btn-primary" id="btnOpenVoteModal">🗳️ Kimni haydaymiz?</button>
+      <div id="hostGameActions" class="hidden" style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn btn-purple btn-sm" id="btnStage" style="flex:1 1 100%;">🎤 Tasodifiy odamni sahnaga chiqarish</button>
+        <button class="btn btn-secondary btn-sm" id="btnNextRound" style="flex:1;">⏭️ Keyingi raund</button>
+        <button class="btn btn-amber btn-sm" id="btnFinishGame" style="flex:1;">🏁 Final</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenFinal" class="screen hidden">
+    <div class="panel" style="border-color:var(--green);">
+      <div class="panel-title" style="color:var(--green);"><span>🏆 Bunkerga kirganlar</span></div>
+      <div id="finalSurvivorsList" class="tab"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title"><span>🔮 Bunker xronikasi</span></div>
+      <div id="finalStory" class="tab"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title"><span>🏅 Mukofotlar</span></div>
+      <div id="finalAwards" class="tab"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title" style="color:var(--accent);"><span>💀 Tashqarida qolganlar</span></div>
+      <div id="finalKickedList" class="tab"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title" style="color:var(--cyan);"><span>🕵️ Maxfiy missiyalar fosh bo'ldi</span></div>
+      <div id="finalMissions" class="tab"></div>
+    </div>
+    <button class="btn btn-primary hidden" id="btnRestartRoom">🔄 Yangi o'yin</button>
+  </section>
+</div>
+
+<nav class="bottom-nav hidden" id="gameBottomNav">
+  <div class="nav-tab active" data-tab="tabMyCards">🪪 Kartalarim</div>
+  <div class="nav-tab" data-tab="tabTable">👥 Davra</div>
+  <div class="nav-tab" data-tab="tabInfo">☢️ Falokat</div>
+</nav>
+
+<div class="modal-backdrop" id="actionModal">
+  <div class="modal-sheet">
+    <div class="panel-title"><span id="modalTitle"></span><button class="icon-btn" id="btnCloseModal" style="width:28px;height:28px;font-size:13px;">✕</button></div>
+    <p id="modalDesc" style="font-size:12.5px;color:var(--muted);"></p>
+    <div id="modalOptionsList" style="display:flex;flex-direction:column;gap:8px;"></div>
+  </div>
 </div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getFirestore, doc, setDoc, getDoc, updateDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc, onSnapshot, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyDW0bSyd_hAo3j52UPXI6AbhLOurwTyQc0",
-  authDomain: "bunker-game11.firebaseapp.com",
-  projectId: "bunker-game11",
-  storageBucket: "bunker-game11.firebasestorage.app",
-  messagingSenderId: "830721031617",
-  appId: "1:830721031617:web:cb66c36ed852a4f87f0340",
-  measurementId: "G-CD857KF5VM"
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDvscOkRqvSOwuCE3oG1DbEisAE6I3Cwgk",
+  authDomain: "bunker-plus.firebaseapp.com",
+  projectId: "bunker-plus",
+  storageBucket: "bunker-plus.firebasestorage.app",
+  messagingSenderId: "974101118142",
+  appId: "1:974101118142:web:f1b099cea7a7e42d7972ef",
+  measurementId: "G-S2HK4E9MBS"
 };
 
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
+// ============================ MA'LUMOTLAR (hammasini shu yerda tahrirlash mumkin) ============================
+const SCENARIOS = [
+  { title: "📵 Internet Butunlay O'chdi", desc: "Wi-Fi, Telegram, TikTok — hammasi o'chdi. Odamlar 3 kunda aqldan ozdi: ko'chada hamma bir-biridan «nega ko'rib turib javob bermading?» deb hisob so'rayapti.", time: "1 yil oflayn", extras: "Bunkerda 1 ta Nokia 3310, 2 ta krovat (odam ko'p) va devorda oldingi egasining «Men bu yerda 4 yil yolg'iz qoldim» degan yozuvi bor." },
+  { title: "💊 Viagra Zavodi Portladi", desc: "Shahar markazidagi zavod portlab, ko'k chang tarqaldi. Tashqarida hamma erkak 4 kundan beri «tik turib» qolgan, yurish ham og'riqli. Ko'chaga chiqish faqat uyatsizlar uchun.", time: "6 oy", extras: "Bunkerda 3 ta qalin ishton, muzlatgich va «Faqat favqulodda holat uchun» yozilgan sirli quti bor." },
+  { title: "💩 Kanalizatsiya Tsunami", desc: "Butun shaharning kanalizatsiyasi bir vaqtda ko'chaga otildi. Tashqarida jigarrang to'lqin, hid shunchalik kuchliki, zombilar ham qusib qochmoqda.", time: "8 oy", extras: "Bunkerda yagona unitaz, 50 rulon qog'oz va devorda: «Navbat bilan! Birovning orqasidan kirma!» degan yozuv bor." },
+  { title: "☢️ 3-Jahon Urushi", desc: "Hamma davlat bir-biriga tugmani bosdi. Tashqarida radiatsiya shunchalik kuchliki, ko'chada yurgan tuxum 3 soniyada pishib ketadi.", time: "2 yil", extras: "Bunkerda tushonka zaxirasi va bitta g'ijirlaydigan krovat bor — g'ijirlashi 3 xonagacha eshitiladi." },
+  { title: "🤖 Neyrotarmoq Isyoni", desc: "Sun'iy intellekt odamlarni «asosan bekorchi biologik chiqindi» deb baholadi va dronlarini yubordi. Telefon ishlatgan odam 10 soniyada topiladi.", time: "1.5 yil", extras: "Bunkerda generator, 200 ta krossvord va «Faqat o'zim uchun» deb yozilgan flesh-disk bor. Hech kim ochishga jur'at etmayapti." },
+  { title: "🧟 Zombi Epidemiyasi", desc: "Zombilar ovozga, hidga va... ingrashga ham javob beradi. Ya'ni bunkerda hamma jimgina yashashi kerak. Hamma. Kechasi ham.", time: "1 yil", extras: "Bunkerda 30 ta quloq tiqin, yostiqlar va devorlarga yopishtirilgan tovush o'tkazmaydigan karton bor." },
+  { title: "🍺 Barcha Ichimlik Bug'lanib Ketdi", desc: "Ertalab turib qarasak — aroq, pivo, vino yo'q. Odamlar abstinensiyadan asabiylashib bir-birini qirmoqda.", time: "9 oy", extras: "Bunkerda 1 shisha «Samogon-1987» bor. Uning kimga tegishligi haqida janjal allaqachon boshlangan." },
+  { title: "🛸 Reptiloidlar Tekshiruvi", desc: "O'zga sayyoraliklar odamlarni «tibbiy tekshiruv» uchun o'g'irlayapti. Qaytib kelganlar «hech narsa bo'lmagan» deb o'tira olmayapti.", time: "1 yil", extras: "Bunkerda 20 rulon folga, eski radio va «Tekshiruvga qarshi» yozilgan bitta yostiq bor." },
+  { title: "🐔 Tovuqlar Isyoni", desc: "Mutatsiya tovuqlarni 2 metrli yirtqichga aylantirdi. Ular odamlarni «don» deb cho'qiyapti. Dunyo endi tovuq qo'lida.", time: "1 yil", extras: "Bunkerda 3 qop don va devorda «Kokoreko deb ovoz chiqarma» yozuvi bor." },
+  { title: "❄️ Yangi Muz Davri", desc: "-70 daraja. Tashqarida nafas olsang o'pkang muzlaydi. Isinishning yagona yo'li — bir-biringning yonida yotish.", time: "2.5 yil", extras: "Bunkerda 1 ta ko'mir pechka, 3 ta adyol (odam ko'p) va 40 litr aroq bor." },
+  { title: "🦠 Qo'tir Epidemiyasi", desc: "Tuproqdan chiqqan mikrob hammani qichitib qo'ydi. Butun dunyo tinmay qashinyapti, ba'zilar esa qashinadigan joyini jamoat joyida ham qashiydi.", time: "8 oy", extras: "Bunkerda 40 banka malham va devorda «Jamoat joyida qashima» yozuvi bor." }
+];
 
-// --- OVOZ EFFEKTLARI ---
-let soundOn = true;
+const TRAIT_LABELS = { job: "💼 Kasbi", bio: "🧬 Yoshi/Tabiati", health: "🏥 Sog'lig'i", hobby: "🎯 Yashirin qiziqishi", fact: "🤫 Sir / Fakt", baggage: "🎒 Bagaji" };
 
-const sounds = {
-  siren:  new Audio('siren.mp3'),
-  round:  new Audio('round.mp3'),
-  win:    new Audio('win.mp3'),
-  reveal: new Audio('reveal.mp3'),
-  vote:   new Audio('vote.mp3'),
-  kick:   new Audio('kick.mp3'),
-  action: new Audio('action.mp3'),
-  extra:  new Audio('extra.mp3'),
-  click:  new Audio('vote.mp3')
+const TRAIT_POOL = {
+  job: [
+    "OnlyFans modeli (obunachilari: onasi, xolasi va xato bosgan bitta bobo)",
+    "Poraxo'r GAI xodimi (zombini ham «shtraf» bilan to'xtatadi)",
+    "Tungi klub oxranasi (mastlarni ko'tidan ushlab chiqaradi)",
+    "Proktolog (qo'li doim sovuq va «og'riqsiz» deb yolg'on gapiradi)",
+    "Taksist («Uyga ketyapsizmi?» deb 2 soat aylantiradi)",
+    "Qassob (kim «qaysi go'sht?» deb so'rasa, jim bo'lib qoladi)",
+    "Stomatolog (og'riq qoldiruvchisiz tish sug'uradi va jonlanib kuladi)",
+    "Kripto «ekspert» (hammaning pulini yo'qotgan, o'zinikidan boshlab)",
+    "Pranker-TikToker (har hazilidan keyin kimdir yuzini tirnaydi)",
+    "Sobiq zek (7 yil o'tirgan, ko'zi qo'rqinchli, «ponyatiya»larni sevadi)",
+    "Qalbaki dori sotuvchi (viagra deb sotgan narsasi aslida tuz)",
+    "Qalbaki Tinder profil yaratuvchi (o'zinikida ham 3 xil yosh yozilgan)",
+    "Massajchi («Hammasi shu yerda tugaydi» degan baxtli oxir bilan)",
+    "Santexnik (aroq bersang istalgan trubani yamaydi, bermasang — sening ham)",
+    "Voenkomat xodimi (hammani «xizmatga» yuborishga tayyor)",
+    "Dasturchi (hamma narsa «mening kompyuterimda ishlaydi»)",
+    "Reketchi (bunker ichida ham «dolya» so'raydi)",
+    "Astrolog (hamma narsani «Merkuriy retrograd» bilan tushuntiradi)",
+    "Psixolog (o'zining tomi ketgan, bemorlari «tuzalgan» deb qochib ketgan)",
+    "Sartarosh (soch olishdan ko'ra g'iybat qilishni yaxshi biladi)",
+    "Veterinar (odamni ham itdek ukol qilib davolaydi)",
+    "Qabriston qorovuli (murdadan qo'rqmaydi, tirikdan qo'rqadi)",
+    "Bozor sotuvchisi («Opa, o'zim uchun olganman» deb 3 baravar narxga sotadi)",
+    "Farrosh (hammaning sirini biladi — axlat savatida hamma narsa bor)",
+    "Elektrik (tok urganidan beri sochi tikka va fikri chalkash)",
+    "To'y tamadasi (hamma narsaga «Qani, olqishlaylik!» deydi)",
+    "Advokat (qonunni yaxshi biladi, shuning uchun yaxshi buzadi)",
+    "Bog'bon (hamma narsani «urug'lantirish» haqida gapirib xijolat qiladi)",
+    "Folbin (har kimning kelajagida faqat qarz va ajrashish ko'radi)",
+    "Maktab direktori (har gapni «Men sizlarga ko'p marta aytganman!» deb boshlaydi)"
+  ],
+  bio: [
+    "24 yosh (hali ham onasidan cho'ntak puli so'raydi)",
+    "47 yosh (3-ajrashishidan keyin «endi o'zimni sevaman» deb yuribdi)",
+    "19 yosh (faqat energetik va nikotin bilan yashaydi)",
+    "62 yosh (kuchi 20 yoshlikdek, tilidan esa zahar tomadi)",
+    "31 yosh (hamma narsani «Instagram uchun» qiladi, jumladan yig'laydi)",
+    "38 yosh (4 ta sobiq sevgilining raqamini «har ehtimolga qarshi» saqlaydi)",
+    "27 yosh (hammaga «Men faqat do'stlik izlayman» deydi, lekin ko'zi boshqa narsa deydi)",
+    "52 yosh (qorni pivo bochkasi, lekin «25 dek ko'rinaman» deydi)",
+    "22 yosh (3 ta sevgilisi bor — hammasi bir-birini tanimaydi, hozircha)",
+    "35 yosh (bo'yi 155, lekin o'zini katta ayg'ir deb hisoblaydi)",
+    "44 yosh (ichida 16 yoshli bola, tashqarida esa suyaklar g'ijirlaydi)",
+    "29 yosh (3 kun jim yuradi, keyin 3 soat gapirib hammani charchatadi)",
+    "33 yosh (hamma narsani «psixolog aytdi» deb oqlaydi)",
+    "58 yosh («Bizning davrimizda...» deb boshlaydi va hech qachon tugatmaydi)",
+    "21 yosh (uyqusiz, kayfsiz, lekin kuniga 18 ta story qo'yadi)",
+    "40 yosh (hammani «jonim» deb chaqiradi, hatto o'zini hibsga olganlarni ham)",
+    "26 yosh (ovozi ASMR kabi — 5 daqiqada hamma uxlab qoladi)",
+    "36 yosh (juda «ochiq fikrli» — hamma narsani sinab ko'rgan va hammasini hikoya qiladi)",
+    "30 yosh (juda xushbo'y — ketganidan 3 soat keyin ham hidi turadi)",
+    "28 yosh (hamma narsada ikki ma'noni ko'radi, hatto «non» desa ham kuladi)",
+    "55 yosh («Sening yoshingda men...» deb 4 soatlik hikoya boshlaydi)",
+    "34 yosh (4 marta uylangan, 5-sini bunkerdan qidirmoqchi)",
+    "25 yosh (ko'rinishi qora ko'zoynakli sirli, aqli esa WiFi darajasida)",
+    "41 yosh (har kecha «faqat bir stakan» deydi, ertalab «Menga nima bo'ldi?» deydi)",
+    "32 yosh (hammaga sevgi haqida maslahat beradi, o'zi 5 yildan beri yolg'iz)",
+    "45 yosh (hammaga «ukam/singlim» deydi, birovning ismini eslay olmaydi)",
+    "37 yosh (hamma narsada «biznes imkoniyat» ko'radi, hatto o'z do'stining to'yida ham)",
+    "50 yosh (tug'ilgan kunini har yili 29-fevralda nishonlaydi — «yosh ko'rinish» uchun)",
+    "26 yosh (diplom yo'q, tajriba yo'q, lekin ishonch — 200%)"
+  ],
+  health: [
+    "Surunkali gemorroy (tik turib so'kinadi, o'tirsa ingraydi)",
+    "Kuchli xurrak (devorlar zirillaydi, qo'shni bunker uyg'onadi)",
+    "Hamma narsada «erta tugaydi» (ovqatda, gapda, boshqa narsada ham)",
+    "Klaustrofobiya (yopiq joyda «chiqaring!» deb devorni tirnaydi)",
+    "Meteorizm (har soatda bitta «ovozli e'lon», hidi 3 daqiqada tarqaladi)",
+    "Uyquda yuradi (kechasi hammaning boshida jim turib qaraydi)",
+    "Kleptomaniya (qo'liga ilingan hamma narsani, hatto qo'shnining paypog'ini ham oladi)",
+    "Ter sassiqligi (ter oqsa pashsha ham hushidan ketadi)",
+    "Allergiya (chang, mushuk va «bo'lmagan gaplar»ga)",
+    "Qo'li qaltiraydi (soqol olsa o'zini 3 marta kesadi, boshqa ishda — kimdir)",
+    "Tanlab eshitadi (hamma gapga «Nima?» deydi, lekin g'iybatni 100 metrdan eshitadi)",
+    "Tez-tez ichi ketadi (stress bo'lsa eng yaqin «kuzatuv punkti»ga yuguradi)",
+    "Mutlaqo sog'lom (lekin «o'lib qolaman» deb kuniga 5 marta ingraydi)",
+    "Ko'zi -8 (ko'zoynagi sinsa hamma narsani va hammani quchoqlab chiqadi)",
+    "Uyquda gapiradi (har kecha sobiq sevgilisining ismini aytadi — hozirgisiniki emas)",
+    "Viagraga qaram (kuniga 3 ta, «doktor aytdi» deydi, doktor esa — o'zi)",
+    "Qichima (tinmay badanini qashiydi: «Nima, hamma shunday qiladi!»)",
+    "Sassiq nafas (og'zini ochsa uchib ketayotgan qush qaytib ketadi)",
+    "Qo'rqsa darrov hushidan ketadi (uyg'onsa: «Nima bo'ldi?»)",
+    "Oyoqlari terlaydi (paypog'i yechilsa havo filtri «tushunmaydi»)",
+    "Kechasi tish g'ijirlatadi (bunker beton tegirmondek ishlaydi)",
+    "Bitta buyragi yo'q (ikkinchisini iPhone uchun sotgan, iPhone esa o'g'irlangan)",
+    "Doimiy hiqichoq (har gapdan keyin; jiddiy gaplashishni imkonsiz qiladi)",
+    "Tungi jazava (soat 3 da «Men bunkerning egasiman!» deb baqiradi)",
+    "Immuniteti temir (zombi tishlasa ham «xo'sh?» deydi, zombi esa kasal bo'lib qoladi)",
+    "Bukchaygan (o'tirsa ham, tursa ham «savol belgisi» kabi)",
+    "Har ertalab qusadi («hammasi yaxshi» deydi va yana ovqat so'raydi)",
+    "Sovuqqa o'ta sezgir (30 darajada ham 3 ta sviter, boshqalarning adyolini «qarzga» oladi)",
+    "Ovozi chiyillaydi (uyalsa oynalar yorilmaydi, lekin asablar yoriladi)"
+  ],
+  hobby: [
+    "Tunda telefonda yopiq tablarni ko'rish (brauzer tarixi — jinoyat ishi darajasida)",
+    "Samogon haydash (sifati — «ko'zni ochadi, lekin oxirgi marta»)",
+    "G'iybat va sir tarqatish (har sirni 2 soatda hamma biladi)",
+    "Gitarada 3 ta akkord chalish (hamma qo'shiq bitta eshitiladi)",
+    "Pichoq uloqtirish (ko'pincha devorga, ba'zan «xato qilib» jo'rasiga)",
+    "Karta va narda (g'irromlik bilan; sezilsa «qo'lim o'zi...» deydi)",
+    "Oynaga qarab o'zini maqtash (mushak tortish bilan)",
+    "ASMR yozib begonalarga yuborish (hech kim buyurtma bermagan)",
+    "Boshqalarning telefonini kovlash (parol topish bo'yicha mutaxassis)",
+    "Qimor (oxirgi paypog'ini ham tikadi, yutqazsa «qarzga» deydi)",
+    "Bachkana hazillar (hech kim kulmaydi, u esa 5 marta aytadi)",
+    "Hammaga laqab qo'yish (eng yaxshisi: «Qo'shiqchi Ko'tbosh»)",
+    "Dating ilovalarida yolg'on rasm qo'yish (bunkerda ham profili ochiq)",
+    "Soatlab hojatxonada «hayotni o'ylash» (chiqqanda hamma tashvishda)",
+    "Boshqalarning ovqatini yashirincha yeyish («Menga o'xshab qolgan edi» deydi)",
+    "Mast bo'lib qo'shiq aytish (ovozi zombi darajasida)",
+    "O'lik hazillar («Ha-ha, hammamiz o'lamiz» deydi)",
+    "Tunda bunkerning hamma xonasida yolg'iz sayr qilish — sababini hech kim bilmaydi",
+    "Eski sevgilisiga SMS yozib, yubormay saqlash (bunkerda 4300 ta)",
+    "Sekin musiqa tanlash (har kecha «romantik kayfiyat» uchun — kimga?)",
+    "Parfyum aralashtirish («Bu zombi qochiruvchi hid!» deydi)",
+    "Pornografiya viktorinasida yetakchi (hech kim so'ramagan, u esa baribir bilaman deydi)",
+    "Tarot yoyib hammaga yomon kelajak aytish (har doim «sevgilingdan ajrashasan»)",
+    "Yog'ochdan «maxsus buyumlar» o'yish (shakli «tushunarli», hamma uyalib qaraydi)",
+    "Boshqalarning uyqusini videoga olish («Ertaga hamma uyalib qoladi»)",
+    "Hammaning yoshlikdagi rasmlarini topib hammaga ko'rsatish",
+    "Uyqusida boshqalarning yonboshiga o'tib yotib olish (sababi: «sovuq»)",
+    "Hammaga «Men sendan yaxshiman» deb raqobatga chorlash (uxlayotganda ham)",
+    "Hojatxonada baland ovozda qo'shiq aytish"
+  ],
+  fact: [
+    "Sobiq sevgilisining ismini tatuirovka qilgan (hozir «bu mushukning ismi» deb tushuntiradi)",
+    "Do'stining sevgilisini 3 yil yashirincha kuzatib kelgan",
+    "3 marta alimentdan qochgan (hozirgi ismi — soxta)",
+    "Qorong'udan o'lgudek qo'rqadi — chiroq o'chsa eng yaqin odamga yopishib oladi",
+    "Telefonida hamma jo'ralarining eng uyatli rasmlari bor (shantaj uchun... yoki shunchaki)",
+    "Ichganda hammani sevib qoladi — hatto zombini ham (bir marta o'pgan)",
+    "Do'stining to'yida kuyovga «sen yaxshi emassan» demoqchi bo'lgan, aslida kelinni yaxshi ko'rgan",
+    "Bir vaqtda 2 kishi bilan uchrashgan va hech qachon sezdirmagan",
+    "Muddati o'tgan prezervativlar yig'ish bo'yicha «kollektsioner»",
+    "Mast bo'lsa yostiq ustiga siyib qo'yish odati bor (buni «tabiiy» deydi)",
+    "Hojatxonada telefon ushlab o'tiradi, keyin yuvmay hammaga beradi",
+    "Ota-onasiga sevgilisini «shifokor» deb tanishtirgan (aslida taksist va 2 ta jarima bilan)",
+    "Mast holda «Senga uylanaman!» deb ertasiga boshqa odamni «kelin» deb tanishtirgan",
+    "O'zining sevgi tajribasi haqida yolg'on gapirib maqtanadi (hamma ishonadi, faqat o'zi ishonmaydi)",
+    "Yolg'on gapirsa burni qizaradi («sovuq» deb tushuntiradi)",
+    "O'zini «bunker boshlig'i» deb saylagan, hech kim qarshi emas — chunki hech kim eshitmagan",
+    "Kechasi hammaning bagajini titkilaydi (topgani — hamma uchun uyat)",
+    "Birinchi bo'lib boshqalarning ovqatini yeydi va «bu mening ulushim» deydi",
+    "Telefonda «Yoqimsiz sevgilim» nomi bilan aslida onasi saqlangan",
+    "Bunker qurilishida ishlagan — yashirin g'uvaklarda sevgilisi bilan «dam olgan»",
+    "Mast bo'lib 4 kishiga bir xil matnli «Kechirasiz» deb yozgan",
+    "Vazn tashlashga pul to'lagan, 6 oyda 14 kg ortgan",
+    "«Men hech narsa demadim» deb 3 marta qasam ichib do'stlarini sotgan",
+    "Sobiq sevgilisining onasi hali ham unga «Salom, o'g'lim/qizim» deb yozadi",
+    "Qo'shnisining WiFi parolini 3 yildan beri ishlatadi va hech qachon to'lamagan",
+    "Eski sevgilisiga 13 ta yangi raqamdan yozgan — hammasi bloklangan",
+    "Hech kim bilmagan holda o'z-o'ziga «Seni sevaman» deb ovozli xabar yozadi",
+    "Birovning to'yida ichib «Men ham shuni xohlardim» deb yig'lab yuborgan",
+    "Bunker kodini biladigan yagona odam (lekin «unutib qo'ygan»)",
+    "Uyalmay jamoat transportida boshqaning telefoniga qarab ketadi"
+  ],
+  baggage: [
+    "Muddati o'tgan 1 quti prezervativ (2019) va «umidim» degan yozuv",
+    "Puflanadigan «do'st» (nasosi bilan; ismi — Zuhra)",
+    "1 litr tibbiy spirt va 2 ta nosvoy (tushuntirish shart emas)",
+    "To'liq aptechka + 40 dona «qalbaki Viagra»",
+    "Zanglagan bolta va 10 metr arqon (nega arqon? — hamma uyalib so'ramaydi)",
+    "Elektroshoker va juft kishan («shunchaki hazil uchun»)",
+    "5 kg grechka va 10 banka tushonka (hammaning yagona haqiqiy do'sti)",
+    "Vazelin banka (tibbiy maqsadda, albatta, ishoning)",
+    "Eski pornografik jurnallar (1998-yil, «tarixiy qiymati bor»)",
+    "Batareykali «massajyor» (3 ta zaxira batareyka bilan; «bu bel uchun»)",
+    "Tishlab ko'rilgan non va xotira uchun sobiq sevgilining paypog'i",
+    "Gitara (3 ta akkord) va faqat shuning uchun u hali tirik",
+    "Ov miltig'i 6 ta patron bilan (5 tasi «xato qilib» do'stining ustiga)",
+    "30 ta selfi saqlangan flesh (hammasi bir xil, faqat burchak farqli)",
+    "Yostiq-qo'g'irchoq (sobiq sevgilining ismi yozilgan; «bu shunchaki yostiq» deydi)",
+    "1 blok sigaret va gugurt (hamma undan so'raydi, u «yo'q» deydi)",
+    "3 litr qo'lbola samogon (sifati noma'lum, kim ichsa — keyin ko'rinadi)",
+    "24 rulon hojatxona qog'ozi (bunkerdagi eng qimmat valyuta)",
+    "Ichki kiyim to'plami (hammasi turli o'lchamda — savol bermang)",
+    "Pichoqlar to'plami va jurnal (maqsadi — hech kim so'ramaydi)",
+    "Soxta dollarlar va qimor kartalari (bunkerda inflyatsiya boshlanadi)",
+    "20 litr suv va sirli ko'k tabletkalar («Bu shunchaki vitamin, ishoning!»)",
+    "Parfyum shishasi (kuniga 4 marta sepiladi, hamma undan qochadi)",
+    "G'ijirlaydigan akkordeon (kechasi «dam olish» uchun)",
+    "Eski telefon — batareyasi 2%, galereyada «maxfiy» papka, parol: 1234",
+    "5 banka sgushyonka (o'zi yeb qo'yadi, «zaxira» deydi)",
+    "Bo'sh ryukzak va bitta teshik paypoq (hammasi shu)",
+    "Faqat bittasi uchun protivogaz («kechirasizlar»)",
+    "Mushuk (g'alati, hech kim so'ramagan — hammaning asabiga tegadi)",
+    "Eski kitob: «Sevgi san'ati» (1989), sahifalari yopishgan"
+  ]
 };
 
-function playSfx(type){
-  if(!soundOn) return;
-  const audio = sounds[type];
-  if(audio){
-    audio.currentTime = 0;
-    audio.volume = 0.75;
-    audio.play().catch(() => {});
+// {A},{B},{C} = tasodifiy tirik o'yinchilar; {A:ga} = -ga/-ka/-qa qo'shimchasi bilan
+const RAW_EVENTS = [
+  "🌙 Kechasi {A} uyqusida «Zuhra, qaytib kel!» deb baqirib yubordi. Bunkerda hech kimning ismi Zuhra emas. Hamma hayron: Zuhra kim?!",
+  "🛏️ Ertalab {A} {B}ning krovatida uyg'ondi. Ikkalasi ham «hech narsa bo'lmagan» deb qasam ichmoqda — lekin ikkalasi ham jilmayib yuribdi.",
+  "🚽 {A} hojatxonada 47 daqiqa o'tirdi. Chiqqanda hamma qarab turdi. {A} faqat: «Menga hech kim hech narsa demasin» dedi.",
+  "📱 {A}ning telefoni jimjitlikda baland ovozda «Aziz, tezroq kel, men sensiz yolg'izman 😈» degan ovozli xabarni o'ynab yubordi. Xabar {B}dan kelgan edi.",
+  "🧴 {A} {B}ning shaxsiy kremini «qo'l krem» deb ishlatdi. {B} bu krem nima uchun ekanini aytmadi — faqat qizarib ketdi.",
+  "💨 Bunkerni zaharli gaz bosdi. {A} «bu men emas» deydi, {B} «albatta sen» deydi. Haqiqatni faqat hid biladi.",
+  "📸 {A} uxlab yotgan {B}ning og'zi ochiq, yostig'i ho'l holatini suratga oldi. Surat bunker galereyasiga osildi.",
+  "🕯️ Kimdir zaxira shamlarni «romantik kayfiyat» uchun yoqibdi. {A} {B}ga ko'z qisyapti, {B} esa hech narsa tushunmayotgandek turibdi.",
+  "🍷 {A} yashirin samogonni topib mast bo'ldi va {B:ga} «Seni sevaman, lekin qarzimni qaytarmayman» dedi. Hamma guvoh.",
+  "🧦 {A}ning paypog'i devorga yopishib qoldi. {B} uni hidlab ko'rib «bu zahar!» dedi va hozir burchakda yotibdi.",
+  "🛁 {A} bunkerdagi yagona suv bochkasida cho'milib oldi. {B} esa o'sha suvdan allaqachon choy damlab bo'lgan edi.",
+  "📜 {A}ning kundaligi topildi! Birinchi sahifa: «{B}ni birinchi marta ko'rganimda...» — {A} ovoz chiqarib o'qib berishi shart!",
+  "🥵 Bunkerda 38 daraja. {A} kiyimlarini bittalab yecha boshladi. {B}: «Yetarli!» deb baqirdi, lekin ko'zini yummadi.",
+  "👻 Tunda {A} {B}ning tepasida 15 daqiqa turib uni kuzatib turgan. Sababi: «uyqusida nima deb gapirishini bilmoqchi edim».",
+  "🧻 Hojatxona qog'ozi tugadi! {A} {B}ning yostiq jildini «ishlatdi». Endi {B}ning yostig'i avvalgidek emas.",
+  "😳 {A}ning telefonidan yopiq papka topildi. Parol — {B}ning tug'ilgan kuni. Hamma {B}ga qaradi, {B} esa yerga.",
+  "🎤 {A} mast bo'lib karaoke boshladi. {B} «to'xta!» desa ham 3 soat to'xtamadi. Hamma quloqlariga paxta tiqdi.",
+  "🐕 Eshikni tirnagan «zombi» — aslida {A}ning sobiq sevgilisi ekan. U qarzini ham, «ozgina kechirim»ni ham talab qilmoqda.",
+  "🔊 Devor ortidan tunlari g'ichir-g'ichir ovoz eshitilyapti. {A} «bu eski krovat» deydi — lekin {A}ning krovati yangi. {B}ning ko'zlari esa yarqirab turibdi.",
+  "🍆 {A}ning bagajidan «faqat tibbiy maqsadlarda» deb yozilgan quti ochilib ketdi. {B}: «Tibbiyotga bunchalik mehr — hayratda qoldim» dedi.",
+  "🪞 {A} kechasi ko'zguga qarab 20 daqiqa «Men eng zo'rman!» deb o'zini maqtadi. {B} hammasini eshitgan va ertalab hammaga aytdi.",
+  "🍞 Oxirgi non bo'lagi yo'qoldi. {A} «men olmadim» deydi, lekin yoqasida ushoq turibdi. {B} buni «dalil» deb e'lon qildi.",
+  "🤝 {A} va {B} kechasi «faqat gaplashish uchun» hojatxona orqasiga o'tib ketishdi. 40 daqiqadan keyin ikkalasi ham qizarib chiqdi. {C} hammasini eshitgan.",
+  "💌 {A} {B:ga} «Bunkerdan chiqqanimizdan keyin ham seni unutmayman» deb xat qoldirdi. {C} xatni topib, hammaning oldida ovoz chiqarib o'qib berdi.",
+  "🍺 {A} yashirin ichimlik zaxirasini topdi va {B} bilan hammasini bo'lishdi — hatto yostiqni ham. Ertalab hech kim yostiq kimniki ekanini bilmaydi.",
+  "💤 {A} uyqusida {B}ning ustiga chiqib yotib oldi. {B} og'irlikdan shikoyat qilmadi — bu shubhali.",
+  "🥶 Sovuq tun. {A} {B}ning adyoli ostiga «faqat isinish uchun» kirib oldi. Ertalab ikkalasi «hech narsa bo'lmagan» deydi, adyol esa ertalabgacha «tebranib» turdi. {C} guvoh.",
+  "🥫 Zaxiradagi tushonka g'oyib bo'ldi. Kimdir tunda yashirincha yeb qo'ygan — hamma bir-biriga «Nafasingdan go'sht hidi kelyapti» deb tikilmoqda.",
+  "🔌 Chiroq o'chdi. Qorong'uda 10 soniya davomida kimdir kimningdir «nimasi»gadir qo'l tekkizdi. Chiroq yonganda hamma «men emasman» deb qasam ichdi.",
+  "🚪 Eshikdan yarim-zombi tirnayapti: «Meni kiriting, men yaxshi odamman, menda hamma narsa bor!» Hamma «kimdir kirgizsin» deb qaradi.",
+  "💩 Unitaz tiqildi. Hamma bir-biriga qarab: «Kimning ishi?» deb so'radi. Hech kim jim emas, hamma gapirmoqda."
+];
+const EVENTS = RAW_EVENTS.map(t => ({ t, n: /\{C/.test(t) ? 3 : /\{B/.test(t) ? 2 : 1 }));
 
-    const maxTime = (type === 'siren' || type === 'win') ? 5000 : (type === 'round' ? 2500 : (type === 'kick' ? 1800 : 1200));
-    clearTimeout(audio._timer);
-    audio._timer = setTimeout(() => {
-      audio.pause();
-      audio.currentTime = 0;
-    }, maxTime);
-  }
-}
+const CHALLENGE_TYPES = {
+  point:   { label: "👉 1-2-3 KO'RSAT!", hint: "Hamma 3 gacha sanaydi va bir vaqtda barmog'i bilan ko'rsatadi. Eng ko'p ko'rsatilgan — tan oladi yoki oqlanadi!" },
+  confess: { label: "🎤 TAN OL!", hint: "Hamma navbat bilan ochiq javob beradi. Yolg'on gapirganga hamma «Yolg'on!» deb baqiradi." },
+  act:     { label: "🎭 KO'RSAT!", hint: "Navbat bilan ijro et. Eng kulgisizi raund oxirigacha hammaning shubhasi ostida qoladi!" }
+};
+const CHALLENGES = [
+  { type: "point", text: "Kim bunkerda birinchi bo'lib yolg'izlikdan devor bilan gaplasha boshlaydi?" },
+  { type: "point", text: "Kim bunkerda eng birinchi «ko'ngil ochish» uchun qorong'u burchakka yashirincha ketadi?" },
+  { type: "point", text: "Kim eng baland xurrak otadi va hamma uni jim qilolmaydi?" },
+  { type: "point", text: "Kim zombi hujumida birinchi bo'lib hammani tashlab qochadi?" },
+  { type: "point", text: "Kim «bir kechalik» ishqda eng tajribali?" },
+  { type: "point", text: "Kim kechasi birinchi bo'lib boshqaning krovatiga «adashib» o'tib qoladi?" },
+  { type: "point", text: "Kim ovqat tugasa birinchi bo'lib boshqani yeyishni taklif qiladi?" },
+  { type: "point", text: "Kim eng uyatsiz — hamma oldida yechinib yuvinadi?" },
+  { type: "point", text: "Kim hozir ham yolg'on gapirib turibdi?" },
+  { type: "point", text: "Kim bunkerdagi ishqiy janjalning sababchisi bo'ladi?" },
+  { type: "point", text: "Kim tungi ovozlari bilan hammani uyg'otadi?" },
+  { type: "point", text: "Kim «sir saqlayman» deb va'da berib, birinchi bo'lib aytib yuboradi?" },
+  { type: "confess", text: "Hayotingdagi eng uyatli «kechasi bo'lgan» voqeani 20 soniyada ayt." },
+  { type: "confess", text: "Telefoningdagi eng uyatli qidiruv nima edi? Ayt yoki bir ho'plam ichimlik ich." },
+  { type: "confess", text: "Shu davradan kim bilan bunkerda yolg'iz qolishni xohlardingiz? Ism ayt (hazil, albatta)." },
+  { type: "confess", text: "Eng yomon uchrashuv voqeangni hammasini bilan ayt." },
+  { type: "confess", text: "Eng g'alati joyda qilgan «shaxsiy ishing»ni ayt (hojatxonadan boshqa)." },
+  { type: "confess", text: "Hech kim bilmaydigan odating nima? Hamma kulishi kerak." },
+  { type: "confess", text: "Sobiq sevgilingga yozgan eng uyatli xabaringni ayt." },
+  { type: "confess", text: "Hayotingda hech qachon qilmagan, lekin bunkerda qilishga tayyor narsani ayt." },
+  { type: "act", text: "Navbat bilan «qizishgan zombi» bo'lib 10 soniya ingrab yurib ko'rsat." },
+  { type: "act", text: "Navbat bilan o'zingni «yolg'iz bunkerda 3-oy» holatida ko'rsat (10 soniyalik monolog)." },
+  { type: "act", text: "Navbat bilan chap tomondagi odamga «Bu bunkerda sen mening yagona umidimsan» de — jiddiy yuz bilan!" },
+  { type: "act", text: "Navbat bilan o'ng tomondagi odamning xurragini taqlid qil." },
+  { type: "act", text: "O'ng tomondagi odamning ovozini taqlid qilib, 10 soniya nutq so'zla." },
+  { type: "act", text: "Navbat bilan zombiga ishqiy so'z ayt: «Men sendan qo'rqmayman, aksincha...»" },
+  { type: "act", text: "10 soniya ichida «Bunkerda qanday baxtli bo'lish mumkin» deb ASMR ovozida pichirla." },
+  { type: "act", text: "Navbat bilan o'zingni eng sassiq odam qilib tasvirla: yuz ifodasi va tovush bilan." }
+];
 
-const $=s=>document.querySelector(s);
-$('#snd-btn').onclick=()=>{
-  soundOn=!soundOn;
-  $('#snd-btn').textContent=soundOn?'🔊 OVOZ: YONIQ':'🔇 OVOZ: O\'CHIQ';
-  if(soundOn) playSfx('click');
+const STAGE_TASKS = [
+  "Bunkerda qolishga haqliligingni isbotla — lekin har 3-so'zdan keyin ingrab qo'y 😩",
+  "Eng yaqin do'stingni bunkerga kiritishni taklif qil, lekin nega u eng yomon variant ekanini batafsil ayt.",
+  "O'zingning eng yomon odatingni bunker uchun eng kerakli narsa sifatida sot.",
+  "Bunkerdagilarga «oxirgi sevgi maktubi»ni ovoz chiqarib o'qi — har jumla bittasiga qaratilgan bo'lsin.",
+  "Hammaning ko'ziga qarab jiddiy nutq so'zla: «Men sizlarni sevaman, lekin bittangizni yeyishga to'g'ri keladi».",
+  "Pichirlab (o'zing xohlagan) qo'shiqni «sevgi qo'shig'i» tarzida ijro et.",
+  "O'zingni «eng yaxshi sevishgan» deb tanishtir. Dalil — yo'q, lekin ishonch — bor!",
+  "Davradagi har biriga bittadan kompliment ayt — lekin oxirgi qismi haqorat bo'lsin.",
+  "Ko'zingni yumib, o'ng tomondagi odamning yuzini tasvirlab ber.",
+  "Bunker uchun yangi bayroq va madhiya o'ylab top (15 soniya).",
+  "Hamma «Nega seni yeyish kerak?» deb so'raydi — sen nega yeyish KERAK EMAS ekanini ayt.",
+  "Eng g'alati tushingni ayt va hamma nima ekanini taxmin qilsin.",
+  "Chap tomondagi odamga «Sen menga qarzingni qaytarmading» deb jiddiy ayblov qo'y (10 soniya).",
+  "Eng yomon xususiyatingni «mahsulot» sifatida reklama qil, xuddi teleshopdagidek.",
+  "Telefon qo'ng'irog'i: «Allo, 103? Bunkerda men juda yolg'izman...» — dramatik monolog (15 soniya)."
+];
+
+const PENALTIES = [
+  "Har gapingni «azizim» deb boshlaysan",
+  "Faqat pichirlab gapirasan",
+  "Har jumladan keyin «afsuski...» deb ingrab qo'yasan",
+  "O'zingni uchinchi shaxsda atab gapirasan (masalan: «Jasur bunga qarshi»)",
+  "Har gapning oxirida «Men sizni sevaman» deb qo'shasan",
+  "Har gapni «Dadam aytar edi...» deb boshlaysan",
+  "Faqat savol bilan gapirasan (javobing ham savol bo'lsin)",
+  "Gapirganingda doim bir ko'zingni qisib turasan",
+  "Har so'zni sekin va «qizishgan» ohangda aytasan",
+  "Har jumla oxirida «xo'sh?» deb qo'shasan",
+  "Hammani «jonim» deb chaqirasan (ismlarni aytma)"
+];
+
+const MISSIONS = [
+  "O'yin davomida kamida 3 marta gapni «Aytgancha...» deb boshlab, mavzuni butunlay boshqa joyga burib yubor.",
+  "Bir kishining ismini kamida 4 marta atayin xato ayt (masalan: «Zuhra») — tuzatsa ham davom et.",
+  "Ovoz berishdan oldin bir kishiga «Birga bo'lamiz» deb pichirla, keyin unga qarshi ovoz ber.",
+  "Har raundda hech bo'lmasa bir marta kimgadir ko'z qisib qo'y (aniq ko'rsin).",
+  "Kamida 2 kishiga «Sendan g'alati hid kelyapti» de (jiddiy).",
+  "Bir kishining har gapiga «Dadam ham shunday derdi» deb javob ber (3 marta).",
+  "Gapirayotganingda tinimsiz «tushundingmi?» deb so'ra — kamida 5 marta.",
+  "O'yin davomida kimgadir «Sen mening turimdan emassan» de (xuddi sevgi rad javobi kabi).",
+  "Bir marta «qo'rqmang, bu mening hayotimda ham bo'lgan» deb jiddiy uyatli voqea to'qib chiqar.",
+  "Kimdir «Rahmat» desa — «Arzimaydi, jonim» deb javob ber (kamida 3 marta).",
+  "Kimdir kulib yuborsa «Nega kulyapsan? Bu jiddiy!» deb ayblab yubor — 3 marta.",
+  "Senga qarshi ovoz bergan odamni «Xoin!» deb qichqir (hazil, lekin jiddiy ovozda).",
+  "Kamida 3 marta «Men buni yaxshi bilaman» deb, bilmagan narsangni da'vo qil.",
+  "Raund oxirida bir kishining yelkasiga qo'l qo'yib «Sen yaxshi odamsan» de.",
+  "Biror gapdan keyin «Bu sir, hech kimga aytmanglar» deb, hammaga eshitiladigan qilib pichirla — 3 marta."
+];
+
+const SPECIAL_CARDS = [
+  { id: "expose_random", title: "🔓 Pardani Yirtish", desc: "Tanlangan jo'rangning tasodifiy yopiq kartasini hammaga ochib tashlaysan!", needsTarget: true },
+  { id: "steal_baggage", title: "🦝 Shmon", desc: "Tanlanganning bagajini tortib olasan, unga «Bo'sh cho'ntak va sassiq paypoq» qoladi!", needsTarget: true },
+  { id: "infect_health", title: "💉 Maxfiy Ukol", desc: "Tanlanganga ichburug' va eshak qichimasini yuqtirasan!", needsTarget: true },
+  { id: "slander_fact", title: "🗣️ Tuhmat Qilish", desc: "Tanlanganning sirini hammaning oldida jirkanch tuhmatga almashtirasan!", needsTarget: true },
+  { id: "reroll_my_health", title: "💊 Mo'jizaviy Dori", desc: "O'zingning kasalligingni davolab, hammaga ochib ko'rsatasan.", needsTarget: false },
+  { id: "swap_jobs", title: "🔄 Diplom Almashtirish", desc: "Tanlangan o'yinchi bilan kasbingni majburan almashtirasan!", needsTarget: true },
+  { id: "bunker_spot_plus", title: "🧱 Yashirin Xona", desc: "Devor ortidan xona topildi! Bunkerdagi joylar +1.", needsTarget: false },
+  { id: "bunker_spot_minus", title: "💥 Shift Qulashi", desc: "Bunkerning bir qismi qulab tushdi! Joylar -1 (kamida 1 ta qoladi).", needsTarget: false },
+  { id: "mute_player", title: "🤐 Og'ziga Skotch", desc: "Tanlangan o'yinchi raund oxirigacha umuman gapira olmaydi!", needsTarget: true },
+  { id: "curse_random", title: "🎭 Qarg'ish", desc: "Tanlangan o'yinchiga raund oxirigacha tasodifiy sharmandali jazo beriladi!", needsTarget: true },
+  { id: "double_vote_trap", title: "🎯 Qora Belgi", desc: "Tanlangan o'yinchiga +1 qarshi ovoz yoziladi!", needsTarget: true },
+  { id: "poop_pillow_frame", title: "💩 Sassiq Podstava", desc: "Tanlangan o'yinchini «yostiqqa chichib ketgan chort» deb fosh qilasan va +1 qarshi ovoz qo'shasan!", needsTarget: true },
+  { id: "swap_baggage", title: "🎒 Sumka Almashtirish", desc: "Tanlangan o'yinchi bilan bagajingni almashtirasan!", needsTarget: true },
+  { id: "expose_health", title: "🩺 Majburiy Ko'rik", desc: "Tanlanganning Sog'liq kartasini hammaga ochib tashlaysan!", needsTarget: true },
+  { id: "expose_fact", title: "🔍 Tintuv", desc: "Tanlanganning Sir kartasini hammaga ochib yuborasan!", needsTarget: true },
+  { id: "reroll_my_job", title: "📜 Yangi Kasb", desc: "O'zingning kasbingni tasodifiy yangisiga almashtirasan.", needsTarget: false },
+  { id: "clear_my_votes", title: "🛡️ O'zini Oqlash", desc: "O'zingga tushgan qarshi ovozlardan 1 tasini bekor qilasan!", needsTarget: false },
+  { id: "call_stage", title: "🔔 Sudga Chaqirish", desc: "Tanlangan o'yinchini darhol sahnaga chiqarasan — hamma oldida vazifa bajaradi!", needsTarget: true }
+];
+
+const STAMPS = [
+  { id: "roast", label: "🔥 Pazor" },
+  { id: "liar", label: "🤥 Yolg'onchi!" },
+  { id: "kick", label: "🥾 Haydang!" },
+  { id: "flirt", label: "😈 Ko'z qisish" }
+];
+const STAMP_TEXT = {
+  liar: "🤥 {M} {T}ni hammaning oldida YOLG'ONCHI deb e'lon qildi!",
+  kick: "🥾 {M}: «{T}ni haydanglar, bunkerda hid chiqaryapti!»",
+  flirt: "😈 {M} {T:ga} ko'z qisib: «Bunkerda yolg'iz qolsak, hech kimga aytmayman...» dedi. Hamma guvoh!"
 };
 
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pick=a=>a[Math.floor(Math.random()*a.length)];
-function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}}
-
-let room=null,players={},code='',unsubs=[],err='',msg='',lastRound=0,lastOutLen=0,lastPhase='',lastRxId=0,rxTimer=null;
-const me={id:ls('bk_id')||('p'+Math.random().toString(36).slice(2,9)),name:ls('bk_name')||''};ls('bk_id',me.id);
-
-// --- 8 TA TEZKOR REAKSIYA STIKERLARI ---
-const REACTIONS = [
-  "🚨 Yolg'on!",
-  "🤔 Shubhali",
-  "👏 Zo'r!",
-  "😂 Haha",
-  "😱 Vay!",
-  "💀 Tamom",
-  "🤝 Qo'shilaman",
-  "🎯 Aniq!"
+const ROASTS = [
+  { req: ["job"], t: "🔥 {M}: {T} «{job}» bo'lsa, bunkerda birinchi bo'lib shu kasb o'chib ketadi. Baxtimizga." },
+  { req: ["job"], t: "🔥 {M}: «{job}» {T}ni bunkerga kiritsak, 2-oyda hamma uning «xizmatlaridan» foydalanadi, 3-oyda uni qozonga soladi." },
+  { req: ["job"], t: "🔥 {M}: {T}, sen «{job}» ekansan — shuning uchun hech kim sendan hech narsa so'ramaydi, faqat uzoqroq turishni so'raydi." },
+  { req: ["health"], t: "🔥 {M}: {T}ning «{health}» bilan bunkerda yashash — hamma uchun yangi turdagi qiynoq." },
+  { req: ["health"], t: "🔥 {M}: «{health}» bilan {T} birinchi bo'lib havo filtrini ishdan chiqaradi, keyin hammamizni." },
+  { req: ["baggage"], t: "🔥 {M}: {T} bunkerga «{baggage}» bilan kirdi. Qolganimiz nima uchun yashayotganimizni endi tushunmayapmiz." },
+  { req: ["baggage"], t: "🔥 {M}: {T}ning «{baggage}»ini ko'rgan zombi ham «yo'q, rahmat» deb ketib qoldi." },
+  { req: ["fact"], t: "🔥 {M}: {T}ning siri — «{fact}». Endi nega u bunchalik jim yurishi tushunarli." },
+  { req: ["hobby"], t: "🔥 {M}: {T}ning yashirin qiziqishi «{hobby}» ekan. Buni bunkerda qilsa, hamma boshqa xonaga ko'chib o'tadi." },
+  { req: ["bio"], t: "🔥 {M}: {T} haqida eng yaxshi narsa — «{bio}». Qolgani — qorong'u." },
+  { req: [], t: "🔥 {M}: {T}ga qarab turib tushundim — dunyo oxiri aslida uning yuzidan boshlangan." },
+  { req: [], t: "🔥 {M}: {T}ni bunkerga kiritish — yarali oshqozonga qizil qalampir qo'shish bilan barobar." },
+  { req: [], t: "🔥 {M}: {T}ning ovozini eshitgan zombilar «biz hali tirikmiz» deb afsuslanishadi." },
+  { req: [], t: "🔥 {M}: {T}, sen shunchalik foydasizsan-ki, zombilar ham seni yeyishga erinadi." },
+  { req: [], t: "🔥 {M}: {T}ning bunkerdagi yagona vazifasi — oxirgi non bo'lagi uchun ayblanuvchi bo'lish." },
+  { req: [], t: "🔥 {M}: {T}ni ko'rgan har kim birinchi navbatda «xayriyat, bu men emasman» deb o'ylaydi." },
+  { req: [], t: "🔥 {M}: {T} bunkerda yolg'iz qolsa, hatto o'zining soyasi ham undan ajrashadi." },
+  { req: [], t: "🔥 {M}: {T}ning «tajribasi» haqida eshitdim — 12 soniya ham ko'p degan edi birov." },
+  { req: [], t: "🔥 {M}: {T}ning eng katta yutug'i — hamma undan «yo'q» eshitgan, lekin u hali ham «balki» deb umid qiladi." },
+  { req: [], t: "🔥 {M}: {T} bilan bir bunkerda yashash — tungi klub ustidagi kvartirada yashashdek: tinchlik yo'q, pushaymon bor." }
 ];
 
-function showReactionToast(sender, text){
-  const layer = $('#rx-layer');
-  if(!layer) return;
-  layer.innerHTML = `<div class="rx-toast">${esc(text)} · <span style="color:var(--am)">${esc(sender)}</span></div>`;
-  clearTimeout(rxTimer);
-  rxTimer = setTimeout(() => { layer.innerHTML = ''; }, 3400);
-}
+const SHAME_RULES = [
+  [/onlyfans|massajchi|tinder/, "💋 Tungi Biznes Direktori"],
+  [/xurrak/, "🐗 Xurrak Generali"],
+  [/gemorroy/, "🔥 Ko'ti Kuygan Qorovul"],
+  [/meteorizm/, "💨 Gaz Kamerasi Boshlig'i"],
+  [/ichi ketadi|ichburug/, "🚽 Hojatxona Qiroli"],
+  [/samogon|spirt|aroq/, "🍾 Mast Prezident"],
+  [/qassob|yeyish|yeb/, "🥩 Shashlik Ustasi"],
+  [/kleptomaniya|titkilaydi|reketchi/, "🦝 Tungi O'g'ri-Kalamush"],
+  [/prezervativ|vazelin|massajyor|viagra/, "🍆 Bunker Dori-Darmon Ustasi"],
+  [/sobiq sevgil|ajrash|sevgilisi/, "💔 Sobiqlar Qo'riqchisi"],
+  [/kovlash|parol|yopiq tab|papka/, "📱 Maxfiy Papka Egasi"],
+  [/yolg'on|sotgan|aldab/, "🐍 Ikki Yuzli Ilon"],
+  [/psixolog|jazava|uyquda yuradi/, "🌙 Tungi Jinni"],
+  [/qimor|karta/, "🃏 Qimorboz Dalbayob"]
+];
+const SHAME_GENERIC = ["🤡 G'irt Chort", "🧦 Sassiq Paypoq Qiroli", "🐑 Bunker Qo'yi", "🪳 Bunker Tarakani", "🦆 Uyatsiz O'rdak", "🧻 Qog'ozsiz Qolgan"];
 
-async function sendReaction(idx){
-  if(!code || !room || !players[me.id]) return;
-  const text = REACTIONS[idx];
-  if(!text) return;
-  playSfx('click');
-  const rxId = Date.now() + Math.random();
-  showReactionToast(players[me.id].name, text);
-  lastRxId = rxId;
-  await updateDoc(doc(db,'rooms',code),{
-    rx: {id: rxId, sender: players[me.id].name, text}
-  });
-}
-
-// --- KENGAYTIRILGAN KARTALAR BAZASI ---
-const D={
-"Kasb":[
-  ["Jarroh shifokor",1],["Muhandis-mexanik",1],["Agronom-dehqon",1],["Harbiy qutqaruvchi",1],
-  ["Energetik-elektrik",1],["Kimyogar-biolog",1],["Quruvchi-usta",1],["Oshpaz-texnolog",1],
-  ["Veterinar",1],["Psixolog",0],["O'qituvchi",0],["Yuk mashina haydovchisi",0],
-  ["Dasturchi-xaker",0],["Sartarosh",0],["Ovchi-o'rmonchi",1],["Tikuvchi",0],
-  ["TikTok bloger",-1],["Kriptovalyuta treyderi",-1],["Ko'cha musiqachisi",-1],["Zargar",-1],
-  ["Siyosatchi",-1],["Astrolog-folbin",-1],["Stand-up komik",-1],["Model",-1]
-],
-"Salomatlik":[
-  ["Mutlaqo sog'lom",1],["Temir immunitet",1],["Sportchi (chidamli)",1],["O'tkir ko'rish qobiliyati",1],
-  ["Allergiya (gul changiga)",0],["Yengil miopiya (ko'zoynak)",0],["Yassioyoqlik",0],["Tez-tez bosh og'rig'i",0],
-  ["Astma (ingalyator kerak)",-1],["Qandli diabet",-1],["Yurak yetishmovchiligi",-1],["Surunkali uyqusizlik",-1],
-  ["Bel churrasi (og'ir ko'tarolmaydi)",-1],["Epilepsiya",-1],["Klaustrofobiya xurujlari",-1]
-],
-"Hobbi":[
-  ["Baliq ovlash va ovchilik",1],["Issiqxona bog'dorchiligi",1],["Duradgorlik",1],["Radioelektronika yig'ish",1],
-  ["Dorivor o'simliklar yig'ish",1],["Shaxmat va mantiq",0],["Gitara chalish",0],["Rasm chizish",0],
-  ["Kitob o'qish",0],["Pazandachilik",1],["Karta o'yinlari",0],["Yugurish",0],
-  ["Video o'yinlar",-1],["Tungi klublar",-1],["Qimor o'yinlari",-1],["Kun bo'yi uxlash",-1],["Xarid qilish (shopogolik)",-1]
-],
-"Xarakter":[
-  ["Sovuqqon va vazmin",1],["Tashabbuskor lider",1],["Mehnatkash",1],["Hazilkash (ruhiyatni ko'taradi)",1],
-  ["Rahmdil va g'amxo'r",1],["Kamgap",0],["Qiziquvchan",0],["Ehtiyotkor",0],
-  ["Perfeksionist",0],["Jahldor va tajovuzkor",-1],["Vahimachi (panikyor)",-1],["Xudbin (egoist)",-1],
-  ["Yolg'onchi",-1],["Dangasa",-1],["Hasadgo'y",-1]
-],
-"Bagaj":[
-  ["Katta harbiy dori qutisi",1],["Universal asboblar jamlanmasi",1],["100 xil sabzavot urug'lari",1],["Suv tozalash filtri",1],
-  ["Quyosh batareyasi paneli",1],["O't oldirgich va 5 ta pichoq",1],["Tibbiy ensiklopediya",0],["Shaxmat va stol o'yinlari",0],
-  ["Akustik gitara",0],["Issiq jun adyollar",0],["Chiroq va batareykalar",1],["5 litr spirt (antiseptik)",1],
-  ["Selfi tayoq va ring-lampa",-1],["Qimmatbaho brend soat",-1],["Katta devor ko'zgusi",-1],["Bo'sh chamadon",-1],["PlayStation 5 (televizorsiz)",-1]
-],
-"Fobiya":[
-  ["Fobiyasi yo'q (jasur)",1],["Fobiyasi yo'q",1],["Balandlikdan qo'rqadi",0],["Ochiq dengizdan qo'rqadi",0],
-  ["Ilonlardan qo'rqadi",0],["Yopiq tor joydan (klaustrofobiya)",-1],["Qorong'ulikdan qo'rqadi",-1],
-  ["Qon ko'rsa hushidan ketadi",-1],["Hasharot va kalamushlardan qo'rqadi",-1],["Bakteriya va kirdan qo'rqadi",-1]
-],
-"Fakt":[
-  ["Birinchi tibbiy yordam kursini tugatgan",1],["Harbiy xizmatni o'tagan",1],["5 ta xorijiy tilni biladi",0],
-  ["Bunker qurilishida ishlagan",1],["O'qotar quroldan yaxshi otadi",1],["Uzoq vaqt ovqatsiz chiday oladi",1],
-  ["Qorong'uda yaxshi ko'radi",1],["Juda qattiq xurrak otadi",-1],["Sir saqlay olmaydi",-1],
-  ["Oyparast (tunda yuradi)",-1],["Ko'p ovqat yeydi (2 kishilik)",-1],["Texnikani tez buzib qo'yadi",-1]
-]};
-
-// --- KASBGA MOS AVATAR / STIKERLAR ---
-const JOB_ICONS = {
-  "Jarroh shifokor":"🩺",
-  "Muhandis-mexanik":"🔧",
-  "Agronom-dehqon":"🌾",
-  "Harbiy qutqaruvchi":"🪖",
-  "Energetik-elektrik":"⚡",
-  "Kimyogar-biolog":"🧪",
-  "Quruvchi-usta":"🧱",
-  "Oshpaz-texnolog":"👨‍🍳",
-  "Veterinar":"🐾",
-  "Psixolog":"🧠",
-  "O'qituvchi":"📚",
-  "Yuk mashina haydovchisi":"🚛",
-  "Dasturchi-xaker":"💻",
-  "Sartarosh":"✂️",
-  "Ovchi-o'rmonchi":"🏹",
-  "Tikuvchi":"🧵",
-  "TikTok bloger":"📱",
-  "Kriptovalyuta treyderi":"📈",
-  "Ko'cha musiqachisi":"🎸",
-  "Zargar":"💎",
-  "Siyosatchi":"👔",
-  "Astrolog-folbin":"🔮",
-  "Stand-up komik":"🎤",
-  "Model":"📸"
-};
-
-function avatarOf(id, forceShow=false){
-  const p = players[id];
-  if(!p || !p.cards || !p.cards[1]) return `<span class="av hidden-job">👤</span>`;
-  const jobOpened = forceShow || (p.rev && p.rev.includes(1)) || (room && (room.phase === 'end' || room.out.includes(id)));
-  if(jobOpened){
-    const jobName = p.cards[1].t;
-    const icon = JOB_ICONS[jobName] || "👷";
-    return `<span class="av" title="${esc(jobName)}">${icon}</span>`;
-  }
-  return `<span class="av hidden-job" title="Kasbi hali ochilmagan">🕵️</span>`;
-}
-
-// --- 14 TA MAXSUS HARAKAT KARTALARI ---
-const ACTIONS = [
-  {id:"immune", name:"🛡️ IMMUNITET", desc:"Bu raundda sizga berilgan barcha ovozlar bekor qilinadi!"},
-  {id:"double", name:"⚖️ IKKITA OVOZ (2x)", desc:"Bu raunddagi ovozingiz 2 ta ovoz sifatida hisoblanadi!"},
-  {id:"reroll_job", name:"🔄 KASBNI YANGILASH", desc:"O'z kasb kartangizni bazadan yangi tasodifiy kasbga almashtirasiz."},
-  {id:"swap_job", name:"🔀 KASB ALMASHISH", desc:"O'z kasb kartangizni tasodifiy bir raqibning kasbi bilan almashtirib olasiz!"},
-  {id:"heal", name:"💉 SOG'LIQNI TIKLASH", desc:"Salomatlik kartangiz 'Mutlaqo sog'lom' holatiga o'zgaradi."},
-  {id:"force_rev", name:"🔍 MAJBURIY OCHISH", desc:"Boshqa o'yinchining tasodifiy 1 ta yopiq kartasini majburan ochtiradi."},
-  {id:"new_bag", name:"🎒 BAGAJNI ALMASHTIRISH", desc:"O'z bagaj kartangizni bazadan yangi tasodifiy bagajga almashtirasiz."},
-  {id:"steal_bag", name:"🤝 BAGAJ O'G'IRLASH", desc:"O'z bagajingizni tasodifiy bir raqibning bagaji bilan majburan almashtirasiz!"},
-  {id:"no_phobia", name:"🧠 FOBIYANI YENGISH", desc:"Fobiya kartangiz 'Fobiyasi yo'q (jasur)' holatiga o'zgaradi."},
-  {id:"silence", name:"🤐 OVOZDAN MAHRUM QILISH", desc:"Tasodifiy bir raqibning bu raunddagi ovoz berish huquqini bloklaydi."},
-  {id:"reroll_fact", name:"🎭 FAKTNI O'ZGARTIRISH", desc:"Maxsus fakt kartangizni bazadan yangisiga almashtirasiz."},
-  {id:"mass_rev", name:"📢 OMMAVIY TEKSHIRUV", desc:"Barcha tirik o'yinchilarning 1 tadan yopiq kartasini ochib yuboradi!"},
-  {id:"rev_char", name:"🕵️ SIRLI XARAKTER OCHISH", desc:"Barcha tirik o'yinchilarning XARAKTER kartasini birdaniga ochib tashlaydi!"},
-  {id:"reincarnate", name:"🎲 TO'LIQ REINKARNATSIYA", desc:"Barcha 8 ta kartangizni noldan yangitdan tarqatib beradi (ochilganlari yopiladi)!"}
+const AWARDS = [
+  "🏆 Eng Uyatsiz Jo'ra", "💨 Bunkerning Eng «Hidli» Odami", "😈 Eng Yomon Niyatli", "🍆 «Eng Tajribali» (o'zi aytishicha)",
+  "🤥 Eng Katta Yolg'onchi", "😴 Eng Baland Xurrak", "🐍 Eng Ko'p Sotgan", "💔 Sevgidan Ko'ra Ko'proq Aldagan",
+  "🧻 Hojatxonada Eng Ko'p Vaqt Sarflagan", "🍷 Eng Birinchi Mast Bo'lgan"
 ];
 
-// --- 8 TA KATASTROFA ---
-const DISASTERS = [
-  {title:"☢ YADRO QISHI", desc:"Yadro urushidan so'ng osmonni qora kul qopladi. Tashqarida harorat -55°C, radiatsiya halokatli. 3 yil quyosh chiqmaydi."},
-  {title:"🦠 'OMEGA' PANDEMIYASI", desc:"Laboratoriyadan chiqqan noma'lum virus insoniyatning 98% qismini yo'q qildi. Tashqarida havo va suv zararlangan."},
-  {title:"☄️ METEORIT YOMG'IRI", desc:"Ulkan asteroid Yer bilan to'qnashdi. Tektonik plitalar siljib, shaharlar vayron bo'ldi. Zaharli gazlar tarqalgan."},
-  {title:"🌋 SUPERVULQON OTILISHI", desc:"Yelloustoun vulqoni uyg'ondi. Butun qit'ani 2 metrlik kul bosdi, kislotali yomg'irlar tinmayapti."},
-  {title:"🤖 SUN'IY INTELLEKT ISYONI", desc:"Harbiy neyrotarmoqlar boshqaruvni qo'lga oldi. Dronlar yer yuzidagi barcha tirik jonlarni ovlamoqda."},
-  {title:"☀️ QUYOSH MEGA-BO'RONI", desc:"Quyoshdagi ulkan portlash Yerning magnit maydonini yo'q qildi. Barcha elektronika yonib ketdi, kunduzi +75°C issiq."},
-  {title:"❄️ YANGI MUZLIK DAVRI", desc:"Golfstrim oqimi to'xtadi. Bir necha hafta ichida shaharlar qalin muzlik ostida qoldi, harorat -65°C."},
-  {title:"🌊 GLOBAL OKEAN TOSHQINI", desc:"Qutb muzliklari bir zumda erib, quruqlikning 85% qismini suv bosdi. Bunker suv ostida qolgan."}
-];
-
-// --- HAR BIR RAUND UCHUN TASODIFIY FAVQULODDA VAZIYATLAR ---
-const RANDOM_EVENTS = [
-  "🔧 Isitish tizimi ishdan chiqdi! Zudlik bilan texnika va muhandislikni tushunadigan odam kerak.",
-  "☣️ Havo filtrlaridan radiatsiya sizib kirdi! Shifokor va dorilar bo'lmasa ko'pchilik kasallanadi.",
-  "🐀 Oziq-ovqat omboriga kalamushlar tushdi! Zaxiraning 30% qismi zararlandi — agronom yoki ovchi kerak.",
-  "💧 Ichimlik suvi quvuri yorildi! Suvni tozalash va quvurni ta'mirlash uchun usta va kimyogar zarur.",
-  "⚡ Dizel generator qizib ketib to'xtadi! Elektrik yoki muqobil energiya manbaisiz qorong'uda qolasiz.",
-  "🧠 Bunkerdagi yopiq muhit tufayli janjal chiqdi! Jamoani tinchlantiradigan psixolog yoki lider kerak.",
-  "🚪 Tashqaridan qurollangan bosqinchilar bunker eshigini buzishga urinyapti! Harbiy tajriba va sovuqqonlik kerak.",
-  "🧫 Bunkerdagi bir nechta odamda noma'lum isitma boshlandi! Zudlik bilan tibbiy ko'rik va dori qutisi kerak.",
-  "📡 Radiostansiyadan 'Qutqaruv kemasi 1 yildan keyin keladi' degan signal keldi! Aloqani sozlash kerak.",
-  "🌱 Issiqxonadagi ekinlarga kasallik tushdi! Bog'bon yoki biolog yordamisiz hosil nobud bo'ladi.",
-  "🔥 Oshxonada qisqa tutashuv tufayli yong'in chiqdi! Uni o'chirish va oqibatlarini bartaraf etish kerak.",
-  "🧪 Bunkerdagi kislorod darajasi 16% ga tushib ketdi! Ventilyatsiya shaxtasini tozalash zarur.",
-  "📦 Bunkerning yashirin yerto'lasidan eski harbiy zaxira topildi, lekin qulfini buzish uchun asboblar kerak.",
-  "🔦 Asosiy chiroqlar o'chdi, faqat zaxira batareyalar ishlayapti. Qorong'ulikdan qo'rqadiganlar vahimada!"
-];
-
-function genBio(){
-  const male = Math.random() < 0.5;
-  const age = 18 + Math.floor(Math.random()*54);
-  const fertile = age <= 52 ? (Math.random() < 0.85) : (male && Math.random() < 0.4);
-  const txt = `${male?'Erkak':'Ayol'}, ${age} yosh (${fertile?'nasl qoldira oladi':'bepusht'})`;
-  const val = (age<=45 && fertile) ? 1 : (age>58 && !fertile) ? -1 : 0;
-  return {k:"Biologiya", t:txt, v:val};
+// ============================ YORDAMCHILAR ============================
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const short = (s) => String(s || "").replace(/\s*\(.*$/, "").trim();
+const pickRandom = (arr) => arr[Math.floor(Math.random() * arr.length)];
+function shuffle(arr) { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function dat(name) { const l = String(name).trim().slice(-1).toLowerCase(); return name + (l === "k" ? "ka" : l === "q" ? "qa" : "ga"); }
+function fill(tpl, map) {
+  return tpl.replace(/\{([A-Z])(?::(ga))?\}/g, (m, k, sfx) => { const n = map[k] ?? ""; return sfx ? dat(n) : n; });
+}
+function pickUnique(pool, usedNow, usedPrev) {
+  const fresh = pool.filter(x => !usedNow.has(x) && !usedPrev.has(x));
+  const rest = pool.filter(x => !usedNow.has(x));
+  const c = fresh.length ? pickRandom(fresh) : (rest.length ? pickRandom(rest) : pickRandom(pool));
+  usedNow.add(c); return c;
+}
+function genCode() { const ch = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let r = ""; for (let i = 0; i < 4; i++) r += ch[Math.floor(Math.random() * ch.length)]; return r; }
+const calcSpots = (n) => Math.max(2, Math.ceil(n / 2));
+const byId = (room, id) => (room.players || []).find(p => p.id === id);
+const revealedCount = (p) => Object.values(p.revealed || {}).filter(Boolean).length;
+const baseAllowed = (round) => round === 1 ? 1 : round;
+const allowedReveals = (p, round) => baseAllowed(round) + (p.bonusReveals || 0);
+const getCard = (id) => SPECIAL_CARDS.find(c => c.id === id);
+function pushFeed(room, text) { room.feed = [text, ...(room.feed || [])].slice(0, 60); }
+function setAnn(room, o) { room.ann = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), kind: o.kind || "big", icon: o.icon || "📢", title: o.title || "", text: o.text || "", skip: o.skip || [] }; }
+function newPlayer(id, name) {
+  return { id, name, alive: true, traits: null, revealed: {}, trolled: {}, special: null, specialUsed: false, extraVotes: 0, bonusReveals: 0, curse: null, mission: null, missionDone: false, votesReceived: 0 };
 }
 
-function genCards(){
-  const cs = [genBio()];
-  for(const k in D){
-    const [n,v] = pick(D[k]);
-    cs.push({k, t:n, v});
+// ============================ STATE / BACKEND ============================
+let db = null, useLocal = false, unsubscribeRoom = null;
+let myId = localStorage.getItem("bunker_uid");
+if (!myId) { myId = "u_" + Math.random().toString(36).slice(2, 10); localStorage.setItem("bunker_uid", myId); }
+let currentRoomCode = null, roomData = null, soundEnabled = true;
+let glassDismissed = false, lastKicked = false, lastAnnId = null, annInit = false, stageBeepFor = null;
+
+async function initBackend() {
+  try {
+    const app = initializeApp(FIREBASE_CONFIG);
+    await signInAnonymously(getAuth(app));
+    db = getFirestore(app);
+    $("connDot").classList.add("online"); $("connText").textContent = "Online";
+  } catch (e) {
+    console.warn("Firebase ulanmadi, lokal rejim:", e);
+    useLocal = true; $("connDot").classList.add("local"); $("connText").textContent = "Lokal/Test";
   }
-  return cs;
 }
 
-// --- O'YINCHINING SHU RAUNDDAGI KARTA OCHISH LIMITINI HISOBLASH ---
-function getRoundRevealInfo(p){
-  if(!p || !room) return {openedThisRound: 0, limitThisRound: 1};
-  const openedThisRound = (p.openedRound === room.round) ? (p.openedCount || 0) : 0;
-  const extraBonus = (room.extraAllowedRound === room.round) ? (room.extraCount || 1) : 0;
-  const limitThisRound = 1 + extraBonus;
-  return {openedThisRound, limitThisRound};
+let audioCtx = null;
+function playTone(freq = 440, type = "sine", dur = 0.12) {
+  if (!soundEnabled) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    g.gain.setValueAtTime(0.08, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+}
+$("soundToggle").onclick = () => { soundEnabled = !soundEnabled; $("soundToggle").textContent = soundEnabled ? "🔊" : "🔇"; };
+function showToast(msg, ms = 2800) {
+  const t = $("toast"); t.textContent = msg; t.style.display = "block"; playTone(520, "triangle", 0.14);
+  clearTimeout(window._tt); window._tt = setTimeout(() => { t.style.display = "none"; }, ms);
 }
 
-// --- HAR BIR G'OLIB UCHUN MAXSUS UNVON (TITUL) ---
-function getPlayerTitle(p){
-  const c = p.cards;
-  const totalV = c.reduce((s, x) => s + x.v, 0);
-  const job = c[1].t, hp = c[2].t, char = c[4].t, phob = c[6].t, fact = c[7].t;
-
-  if(/shifokor|veterinar/i.test(job)) return "🩺 HAYOT SAQLOVCHISI";
-  if(/muhandis|energetik|quruvchi|kimyogar/i.test(job)) return "⚙️ BUNKER ME'MORI";
-  if(/agronom|ovchi|oshpaz/i.test(job)) return "🌾 OZUQA TA'MINOTCHISI";
-  if(/harbiy/i.test(job) || /quroldan/i.test(fact)) return "🛡️ TEMIR QALQON";
-  if(/lider/i.test(char)) return "👑 BUNKER SARDORI";
-  if(/hazilkash/i.test(char)) return "🎭 RUHIYAT USTASI";
-  if(/jahldor|yolg'onchi|xudbin/i.test(char) && totalV <= -2) return "🧨 ICHKI XAVF MANBAI";
-  if(/2 kishilik/i.test(fact)) return "🍔 ZAXIRA KUSHANDASI";
-  if(/xurrak/i.test(fact)) return "🔊 TUNGI SIRENA";
-  if(/klaustrofobiya/i.test(phob + ' ' + hp)) return "😱 TOR JOY ASIRI";
-  if(totalV >= 4) return "⭐ JAMOA TAYANCHI";
-  if(totalV <= -3) return "🛋️ BEHUDA JOY EGALLAGAN";
-  return "🧭 OMON QOLGAN ISHTIROKCHI";
+const roomKey = (code) => "bunker_room_" + code;
+async function loadRoomOnce(code) {
+  if (!useLocal && db) { const s = await getDoc(doc(db, "bunker_rooms", code)); return s.exists() ? s.data() : null; }
+  const raw = localStorage.getItem(roomKey(code)); return raw ? JSON.parse(raw) : null;
 }
-
-// --- KREATIV BASHORAT VA POST-APOKALIPSIS SIMULYATORI ---
-function buildProphecy(aliveIds){
-  const team = aliveIds.map(id => {
-    const p = players[id];
-    const c = p.cards;
-    return {
-      name: p.name,
-      bio: c[0].t,
-      job: c[1].t, jobV: c[1].v,
-      hp: c[2].t, hpV: c[2].v,
-      hobby: c[3].t, hobbyV: c[3].v,
-      char: c[4].t, charV: c[4].v,
-      bag: c[5].t, bagV: c[5].v,
-      phob: c[6].t, phobV: c[6].v,
-      fact: c[7].t, factV: c[7].v,
-      totalV: c.reduce((s, x) => s + x.v, 0)
-    };
-  });
-
-  const rawScore = team.reduce((s, m) => s + m.totalV, 0);
-  const maxPossible = team.length * 6;
-  let pct = Math.round(52 + (rawScore / Math.max(1, maxPossible)) * 48);
-
-  const fertileMen = team.filter(m => m.bio.startsWith('Erkak') && m.bio.includes('nasl qoldira oladi'));
-  const fertileWomen = team.filter(m => m.bio.startsWith('Ayol') && m.bio.includes('nasl qoldira oladi'));
-  const canReproduce = fertileMen.length > 0 && fertileWomen.length > 0;
-
-  const medics = team.filter(m => /shifokor|veterinar|tibbiy|dori qutisi|spirt/i.test(m.job + ' ' + m.bag + ' ' + m.fact));
-  const builders = team.filter(m => /muhandis|energetik|quruvchi|kimyogar|asboblar|quyosh|bunker qurilishi/i.test(m.job + ' ' + m.bag + ' ' + m.fact));
-  const foodPros = team.filter(m => /agronom|oshpaz|ovchi|baliq|bog'dorchilik|urug'lari|filtr/i.test(m.job + ' ' + m.hobby + ' ' + m.bag));
-  const sickOnes = team.filter(m => m.hpV === -1);
-  const toxicOnes = team.filter(m => m.charV === -1);
-  const glutton = team.find(m => /2 kishilik/i.test(m.fact));
-  const snorer = team.find(m => /xurrak/i.test(m.fact));
-  const mvp = [...team].sort((a,b) => b.totalV - a.totalV)[0];
-  const weakLink = [...team].sort((a,b) => a.totalV - b.totalV)[0];
-
-  const claustro = team.find(m => /klaustrofobiya/i.test(m.phob + ' ' + m.hp));
-  const darkPhob = team.find(m => /qorong'ulikdan/i.test(m.phob));
-  const bloodPhob = team.find(m => /qon ko'rsa/i.test(m.phob));
-  const ratPhob = team.find(m => /kalamushlardan/i.test(m.phob));
-  const techBreaker = team.find(m => /tez buzib/i.test(m.fact));
-  const sleepWalker = team.find(m => /oyparast/i.test(m.fact));
-  const secretLeaker = team.find(m => /sir saqlay/i.test(m.fact));
-  const ps5Owner = team.find(m => /PlayStation/i.test(m.bag));
-  const musician = team.find(m => /gitara|musiqachisi/i.test(m.job + ' ' + m.hobby + ' ' + m.bag));
-
-  if(canReproduce) pct += 8; else pct -= 10;
-  if(medics.length > 0) pct += 7; else if(sickOnes.length > 0) pct -= 14;
-  if(builders.length > 0) pct += 6; else pct -= 8;
-  if(foodPros.length > 0) pct += 6; else pct -= 9;
-  if(toxicOnes.length >= 2) pct -= 10;
-  if(techBreaker && builders.length === 0) pct -= 7;
-  pct = Math.max(7, Math.min(98, pct));
-
-  const dis = room.disTitle || '';
-  let disasterNote = '';
-  if(dis.includes('YADRO') || dis.includes('MUZLIK')){
-    disasterNote = builders.length > 0
-      ? `Tashqaridagi qahraton sovuqda ${esc(builders[0].name)} (${esc(builders[0].job)}) isitish va energiya tizimini to'xtovsiz ishlatib turdi.`
-      : `Tashqaridagi ekstremal sovuqda muhandis va muqobil energiya yo'qligi sababli jamoa chiroqlarni o'chirib, adyol ostida jon saqlashga majbur bo'ldi.`;
-  } else if(dis.includes('PANDEMIYA')){
-    disasterNote = medics.length > 0
-      ? `Virus xavfi avj olgan paytda ${esc(medics[0].name)} qat'iy karantin va antiseptik qoidalarini o'rnatib, jamoani o'limdan saqlab qoldi.`
-      : `Tibbiy mutaxassis va dorilar yetishmagani bois oddiy shamollash ham bunkerdagilar orasida katta vahima uyg'otdi.`;
-  } else if(dis.includes('INTELLEKT')){
-    const hacker = team.find(m => /dasturchi|radioelektronika/i.test(m.job + ' ' + m.hobby));
-    disasterNote = hacker
-      ? `${esc(hacker.name)} bunkerning barcha tashqi signallarini bloklab, qidiruv dronlaridan jamoani yashirib qoldi.`
-      : `Dronlar bunker ustidan uchib o'tganda hamma nafasini ichiga yutib, bir necha kun sukut saqladi.`;
-  } else {
-    disasterNote = foodPros.length > 0
-      ? `${esc(foodPros[0].name)} oziq-ovqat va suv zaxirasini tejamkor taqsimlab, resurslarni rejadagidan 2 barobar ko'pga yetkazdi.`
-      : `Resurslarni boshqarish tajribasi yo'qligi tufayli zaxiralar tez kamayib, jamoa qattiq ochlik yoqasiga kelib qoldi.`;
-  }
-
-  let innerLife = '';
-  if(toxicOnes.length > 0){
-    innerLife += `${esc(toxicOnes[0].name)}ning "${esc(toxicOnes[0].char)}" xarakteri tufayli 4-oyda jiddiy nizo kelib chiqdi`;
-    if(mvp && mvp.name !== toxicOnes[0].name){
-      innerLife += `, biroq ${esc(mvp.name)} vaziyatni qo'lga olib jamoani parokandalikdan asradi. `;
-    } else {
-      innerLife += ` va jamoa ichidagi ishonchga darz ketdi. `;
-    }
-  } else {
-    innerLife += `Jamoada tajovuzkor odamlar bo'lmagani uchun bunker ichida temir intizom va hamjihatlik hukm surdi. `;
-  }
-
-  if(sickOnes.length > 0){
-    innerLife += medics.length > 0
-      ? `${esc(sickOnes[0].name)}dagi "${esc(sickOnes[0].hp)}" muammosi ${esc(medics[0].name)}ning tezkor yordami bilan nazoratga olindi. `
-      : `${esc(sickOnes[0].name)}ning "${esc(sickOnes[0].hp)}" kasalligi zaxira dorilar tugagach og'irlashdi. `;
-  }
-
-  let funnyEvents = [];
-  if(claustro) funnyEvents.push(`Bunker eshiklari yopilgan ilk haftadayoq ${esc(claustro.name)} klaustrofobiya tufayli baqirib, eshikni tirnay boshladi.`);
-  if(darkPhob) funnyEvents.push(`Generator bir zum o'chganida qorong'ulikdan qo'rqadigan ${esc(darkPhob.name)} butun bunkerni boshiga ko'tardi.`);
-  if(bloodPhob && medics.length > 0) funnyEvents.push(`Jarrohlik amaliyoti paytida ${esc(bloodPhob.name)} qon ko'rib hushidan ketdi va shifokorlar birinchi bo'lib uning o'zini o'ziga keltirishdi.`);
-  if(ratPhob) funnyEvents.push(`Omborda bitta kalamush paydo bo'lganida ${esc(ratPhob.name)} stul ustiga chiqib olib, 3 kun pastga tushmadi.`);
-  if(techBreaker) funnyEvents.push(`${esc(techBreaker.name)} suv filtrini "yaxshilayman" deb buzib qo'ydi — muhandislar uni 2 kun tuzatishdi.`);
-  if(sleepWalker) funnyEvents.push(`Oyparast ${esc(sleepWalker.name)} kechasi uyqusida asosiy lyukni ochishga uringani uchun uni tunda bog'lab qo'yishga to'g'ri keldi.`);
-  if(ps5Owner) funnyEvents.push(`${esc(ps5Owner.name)} olib kirgan PlayStation 5 televizor yo'qligi sababli shunchaki qimmatbaho stul vazifasini o'tadi.`);
-  if(glutton) funnyEvents.push(`${esc(glutton.name)} yashirincha 2 kishilik ovqat yegani uchun zaxira 3 oy ertaroq tugadi.`);
-  if(snorer) funnyEvents.push(`${esc(snorer.name)}ning traktornikidek xurragi tufayli qolganlar haftalab uxlay olmadi.`);
-  if(musician) funnyEvents.push(`Kechqurunlari ${esc(musician.name)}ning kuy-qo'shiqlari jamoaga katta ruhiy dalda berib turdi.`);
-  if(secretLeaker && funnyEvents.length === 0) funnyEvents.push(`${esc(secretLeaker.name)} hammaning sirini bir-biriga aytib qo'ygani uchun bunkerdagi hayot haqiqiy serialga aylandi.`);
-
-  const funnyHTML = funnyEvents.length > 0
-    ? `<div class="ch-step"><b>3-BOSQICH · KUTILMAGAN VOQEALAR</b>${funnyEvents.slice(0, 3).join(' ')}</div>`
-    : '';
-
-  let endingTitle = '', endingColor = 'var(--gd)', endingDesc = '';
-  if(pct >= 75 && canReproduce){
-    endingTitle = "🌟 YANGI SIVILIZATSIYA ASOSCHILARI";
-    endingColor = "var(--gd)";
-    endingDesc = `Bunker eshiklari ochilganda jamoa sog'lom va kuchga to'la edi. ${esc(fertileMen[0].name)} va ${esc(fertileWomen[0].name)} boshchiligida yangi avlod dunyoga keldi. ${esc(mvp.name)} esa jamoaning haqiqiy qahramoniga aylandi!`;
-  } else if(pct >= 55 && !canReproduce){
-    endingTitle = "⏳ SO'NGGI AVLOD QAHRAMONLARI";
-    endingColor = "var(--am)";
-    endingDesc = `Jamoa barcha qiyinchiliklarni yengib, tirik holda tashqariga chiqdi va o'zlaridan keyin boshpana barpo etdi. Ammo jamoada nasl qoldiruvchi juftlik bo'lmagani sababli ular insoniyatning oxirgi avlodiga aylanishdi.`;
-  } else if(pct >= 45){
-    endingTitle = "⚖️ OG'IR SINOVDAN O'TGANLAR";
-    endingColor = "var(--am)";
-    endingDesc = `Bunkerdan chiqish oson kechmadi — resurslar tugab, jamoa holdan toygan edi. Shunga qaramay, ${esc(mvp.name)}ning sa'y-harakatlari evaziga omon qolganlar tashqi dunyoda boshqa tirik guruhlarni izlab yo'lga chiqishdi.`;
-  } else {
-    endingTitle = "💀 FOJIALI YAKUN";
-    endingColor = "var(--bd)";
-    endingDesc = `Afsuski, noto'g'ri tanlangan tarkib va kerakli mutaxassislar yo'qligi o'z so'zini aytdi. Ayniqsa ${esc(weakLink.name)}ning zaif tomonlari jamoani og'ir ahvolga soldi va bunker eshiklari ochilishiga sanoqli oylar qolganda aloqa uzildi...`;
-  }
-
-  return `
-    <div class="sim-box" style="border-color:${endingColor}">
-      <h2 style="color:${endingColor};margin-bottom:4px">🔮 BUNKER BASHORATI VA KELAJAK XRONIKASI</h2>
-      <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-top:6px">
-        <span>Omon qolish ehtimoli:</span>
-        <b style="color:${endingColor};font-size:16px">${pct}%</b>
-      </div>
-      <div class="meter">
-        <div class="meter-fill" style="width:${pct}%;background:${endingColor}"></div>
-      </div>
-      <div style="margin:6px 0">
-        <span class="tag ${canReproduce?'gd':'bd'}">${canReproduce?'🧬 Nasl davom etadi':'⚠️ Nasl qoldirish imkonsiz'}</span>
-        <span class="tag ${medics.length?'gd':'bd'}">${medics.length?'🩺 Tibbiyot bor':'🩺 Shifokor yo\'q'}</span>
-        <span class="tag ${foodPros.length?'gd':'bd'}">${foodPros.length?'🌾 Oziq-ovqat nazoratda':'🌾 Zaxira xavf ostida'}</span>
-      </div>
-      <div class="chronicle">
-        <div class="ch-step">
-          <b>1-BOSQICH · TASHQI OFATGA QARSHILIK</b>
-          ${disasterNote}
-        </div>
-        <div class="ch-step">
-          <b>2-BOSQICH · BUNKER ICHIDAGI HAYOT</b>
-          ${innerLife}
-        </div>
-        ${funnyHTML}
-        <div class="ch-step" style="margin-bottom:0">
-          <b style="color:${endingColor}">YAKUN · ${endingTitle}</b>
-          ${endingDesc}
-        </div>
-      </div>
-    </div>`;
+async function saveNewRoom(code, data) {
+  if (!useLocal && db) await setDoc(doc(db, "bunker_rooms", code), JSON.parse(JSON.stringify(data)));
+  else localStorage.setItem(roomKey(code), JSON.stringify(data));
 }
-
-function watch(c){
-  code=c; ls('bk_code',c); unsubs.forEach(f=>f()); unsubs=[];
-  unsubs.push(onSnapshot(doc(db,'rooms',c), s=>{
-    room = s.exists() ? s.data() : null;
-    if(room){
-      if(room.phase === 'end' && lastPhase !== 'end'){
-        playSfx('win');
-      } else if(room.round > lastRound){
-        if(room.round === 1) playSfx('siren');
-        else if(room.round > 1) playSfx('round');
-      } else if(room.out && room.out.length > lastOutLen){
-        playSfx('kick');
-      }
-      if(room.rx && room.rx.id && room.rx.id !== lastRxId){
-        lastRxId = room.rx.id;
-        showReactionToast(room.rx.sender, room.rx.text);
-      }
-      lastRound = room.round;
-      lastOutLen = room.out ? room.out.length : 0;
-      lastPhase = room.phase;
-    }
-    draw();
-  }, e=>{err='Ulanish xatosi: '+e.message; draw()}));
-
-  unsubs.push(onSnapshot(collection(db,'rooms',c,'players'), q=>{
-    players={};
-    q.docs.forEach(d=>players[d.id]=d.data());
-    draw();
-  }, e=>{err='Ulanish xatosi: '+e.message; draw()}));
-}
-
-async function create(){
-  playSfx('click');
-  const n=$('#nm').value.trim(); if(!n) return say('Ismingizni yozing');
-  me.name=n; ls('bk_name',n);
-  const c=Array.from({length:4},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ"[Math.floor(Math.random()*24)]).join('');
-  try{
-    await setDoc(doc(db,'rooms',c),{
-      host:me.id, phase:'lobby', round:0, out:[], last:'',
-      extraAllowedRound:0, extraCount:0, runoff:[], voteRound:1, currentEvent:'', rx:null, created:Date.now()
-    });
-    await setDoc(doc(db,'rooms',c,'players',me.id),{
-      name:n, cards:genCards(), rev:[], openedRound:0, openedCount:0, vote:'', action:pick(ACTIONS), actUsed:false, immuneRound:0, doubleRound:0, silencedRound:0
-    });
-    watch(c);
-  }catch(e){say('Xona yaratib bo\'lmadi: '+e.message)}
-}
-
-async function join(){
-  playSfx('click');
-  const n=$('#nm').value.trim(), c=$('#cd').value.trim().toUpperCase();
-  if(!n||c.length!==4) return say('Ism va 4 harfli kodni yozing');
-  me.name=n; ls('bk_name',n);
-  try{
-    const r=await getDoc(doc(db,'rooms',c));
-    if(!r.exists()) return say('Bunday xona topilmadi');
-    const p=await getDoc(doc(db,'rooms',c,'players',me.id));
-    if(!p.exists()){
-      if(r.data().phase!=='lobby') return say("O'yin allaqachon boshlangan");
-      await setDoc(doc(db,'rooms',c,'players',me.id),{
-        name:n, cards:genCards(), rev:[], openedRound:0, openedCount:0, vote:'', action:pick(ACTIONS), actUsed:false, immuneRound:0, doubleRound:0, silencedRound:0
+// Atomik o'zgartirish: hamma o'yinchi bir vaqtda bossa ham hech qaysi harakat yo'qolmaydi
+async function mutate(fn) {
+  const code = currentRoomCode; if (!code) return false;
+  try {
+    if (!useLocal && db) {
+      const ref = doc(db, "bunker_rooms", code); let wrote = false;
+      await runTransaction(db, async (tx) => {
+        wrote = false;
+        const snap = await tx.get(ref); if (!snap.exists()) return;
+        const data = snap.data(); if (fn(data) === false) return;
+        tx.set(ref, JSON.parse(JSON.stringify(data))); wrote = true;
       });
+      return wrote;
     }
-    watch(c);
-  }catch(e){say('Ulanib bo\'lmadi: '+e.message)}
+    const raw = localStorage.getItem(roomKey(code)); if (!raw) return false;
+    const data = JSON.parse(raw); if (fn(data) === false) return false;
+    localStorage.setItem(roomKey(code), JSON.stringify(data)); handleIncoming(data); return true;
+  } catch (e) { console.error(e); showToast("Xatolik: " + (e.code || e.message)); return false; }
 }
-
-function say(m){err=m; draw()}
-function notice(m){msg=m; draw()}
-function leave(){playSfx('click'); unsubs.forEach(f=>f()); unsubs=[]; room=null; players={}; code=''; lastRound=0; lastOutLen=0; lastPhase=''; lastRxId=0; ls('bk_code',null); draw()}
-
-async function start(){
-  const n=Object.keys(players).length;
-  if(n<3) return say("O'yinni boshlash uchun kamida 3 o'yinchi kerak");
-  const dis = pick(DISASTERS);
-  await updateDoc(doc(db,'rooms',code),{
-    phase:'play', round:1, out:[], last:'', extraAllowedRound:0, extraCount:0, runoff:[], voteRound:1, rx:null,
-    cap: n >= 10 ? 4 : n >= 7 ? 3 : 2,
-    disTitle: dis.title,
-    disDesc: dis.desc,
-    currentEvent: "1-raund: Bunker eshiklari muhrlandi. Hozircha hamma tizimlar tinch — faqat KASB kartangizni oching va tanishing.",
-    area: pick([90,130,180])+' m²',
-    food: pick(["1 yilga","1.5 yilga","2 yilga"])+' yetarli zaxira'
-  });
+function handleIncoming(data) {
+  roomData = data;
+  if (!annInit) { lastAnnId = data.ann ? data.ann.id : null; annInit = true; }
+  else if (data.ann && data.ann.id !== lastAnnId) { lastAnnId = data.ann.id; showAnnouncement(data.ann); }
+  renderRoom();
 }
-
-async function reveal(i){
-  const p=players[me.id];
-  if(!p || room.out.includes(me.id) || p.rev.includes(i)) return;
-  if(room.round === 1 && i !== 1){
-    return say("1-raundda faqat 'KASB' kartasini ochish mumkin!");
-  }
-  const {openedThisRound, limitThisRound} = getRoundRevealInfo(p);
-  if(openedThisRound >= limitThisRound){
-    return say(`Bu raundda karta ochish limiti (${limitThisRound} ta) tugadi!`);
-  }
-  playSfx('reveal');
-  await updateDoc(doc(db,'rooms',code,'players',me.id),{
-    rev:[...p.rev,i],
-    openedRound: room.round,
-    openedCount: openedThisRound + 1
-  });
+function showAnnouncement(a) {
+  if ((a.skip || []).includes(myId)) return;
+  if (a.kind === "small") { showToast(a.text, 4500); return; }
+  $("annIcon").textContent = a.icon; $("annTitle").textContent = a.title; $("annText").textContent = a.text;
+  $("annOverlay").classList.add("open"); playTone(660, "square", 0.15);
+  try { navigator.vibrate && navigator.vibrate([60, 40, 60]); } catch (e) {}
 }
+$("btnAnnOk").onclick = () => $("annOverlay").classList.remove("open");
 
-async function allowExtraCard(){
-  playSfx('extra');
-  const currentBonus = (room.extraAllowedRound === room.round) ? (room.extraCount || 1) : 0;
-  await updateDoc(doc(db,'rooms',code),{
-    extraAllowedRound: room.round,
-    extraCount: currentBonus + 1
-  });
-  notice("Barcha o'yinchilarga yana +1 ta qo'shimcha karta ochishga ruxsat berildi!");
-}
-
-async function useAction(){
-  const p = players[me.id];
-  if(!p || p.actUsed || room.out.includes(me.id)) return;
-  const actId = p.action.id;
-
-  if(actId === 'immune'){
-    playSfx('action');
-    await updateDoc(doc(db,'rooms',code,'players',me.id),{actUsed:true, immuneRound: room.round});
-    notice("🛡️ IMMUNITET faollashdi! Bu raundda sizga berilgan ovozlar hisoblanmaydi.");
-  } else if(actId === 'double'){
-    playSfx('action');
-    await updateDoc(doc(db,'rooms',code,'players',me.id),{actUsed:true, doubleRound: room.round});
-    notice("⚖️ IKKITA OVOZ faollashdi! Bu raunddagi ovozingiz 2x hisoblanadi.");
-  } else if(actId === 'reroll_job'){
-    playSfx('action');
-    const [n,v] = pick(D["Kasb"]);
-    const newCards = [...p.cards];
-    newCards[1] = {k:"Kasb", t:n, v};
-    await updateDoc(doc(db,'rooms',code,'players',me.id),{actUsed:true, cards:newCards});
-    notice(`🔄 Kasbingiz yangilandi: ${n}!`);
-  } else if(actId === 'swap_job'){
-    const others = Object.keys(players).filter(id => id !== me.id && !room.out.includes(id));
-    if(!others.length) return say("Almashish uchun tirik raqib topilmadi!");
-    playSfx('action');
-    const targetId = pick(others);
-    const tp = players[targetId];
-    const myNewCards = [...p.cards];
-    const targetNewCards = [...tp.cards];
-    const myOldJob = myNewCards[1];
-    const targetOldJob = targetNewCards[1];
-    myNewCards[1] = targetOldJob;
-    targetNewCards[1] = myOldJob;
-    await updateDoc(doc(db,'rooms',code,'players',me.id),{actUsed:true, cards:myNewCards});
-    await updateDoc(doc(db,'rooms',code,'players',targetId),{cards:targetNewCards});
-    notice(`🔀 Siz ${tp.name} bilan kasbingizni almashtirdingiz! Yangi kasbingiz: ${targetOldJob.t}`);
-  } else if(actId === 'heal'){
-    playSfx('action');
-    const newCards = [...p.cards];
-    newCards[2] = {k:"Salomatlik", t:"Mutlaqo sog'lom", v:1};
-    await updateDoc(doc(db,'rooms',code,'players',me.id),{actUsed:true, cards:newCards});
-    notice("💉 Salomatligingiz to'liq tiklandi!");
-  } else if(actId === 'new_bag'){
-    playSfx('action');
-    const [n,v] = pick(D["Bagaj"]);
-    const newCards = [...p.cards];
-    newCards[5] = {k:"Bagaj", t:n, v};
-    await updateDoc(doc(db,'rooms',code,'players',me.id),{actUsed:true, cards:newCards});
-    notice(`🎒 Yangi bagaj olindi: ${n}!`);
-  } else if(actId === 'steal_bag'){
-    const others = Object.keys(players).filter(id => id !== me.id && !room.out.includes(id));
-    if(!others.length) return say("Bagaj almashtirish uchun tirik raqib topilmadi!");
-    playSfx('action');
-    const targetId = pick(others);
-    const tp = players[targetId];
-    const myNewCards = [...p.cards];
-    const targetNewCards = [...tp.cards];
-    const myOldBag = myNewCards[5];
-    const targetOldBag = targetNewCards[5];
-    myNewCards[5] = targetOldBag;
-    targetNewCards[5] = myOldBag;
-    await updateDoc(doc(db,'rooms',code,'players',me.id),{actUsed:true, cards:myNewCards});
-    await updateDoc(doc(db,'rooms',code,'players',targetId),{cards:targetNewCards});
-    notice(`🤝 Siz ${tp.name}ning bagajini tortib oldingiz! Yangi bagajingiz: ${targetOldBag.t}`);
-  } else if(actId === 'no_phobia'){
-    playSfx('action');
-    const newCards = [...p.cards];
-    newCards[6] = {k:"Fobiya", t:"Fobiyasi yo'q (jasur)", v:1};
-    await updateDoc(doc(db,'rooms',code,'players',me.id),{actUsed:true, cards:newCards});
-    notice("🧠 Fobiyangizni yengdingiz!");
-  } else if(actId === 'reroll_fact'){
-    playSfx('action');
-    const [n,v] = pick(D["Fakt"]);
-    const newCards = [...p.cards];
-    newCards[7] = {k:"Fakt", t:n, v};
-    await updateDoc(doc(db,'rooms',code,'players',me.id),{actUsed:true, cards:newCards});
-    notice(`🎭 Yangi fakt: ${n}!`);
-  } else if(actId === 'silence'){
-    const others = Object.keys(players).filter(id => id !== me.id && !room.out.includes(id));
-    if(!others.length) return say("Raqiblar topilmadi!");
-    playSfx('action');
-    const targetId = pick(others);
-    await updateDoc(doc(db,'rooms',code,'players',targetId),{silencedRound: room.round, vote:''});
-    await updateDoc(doc(db,'rooms',code,'players',me.id),{actUsed:true});
-    notice(`🤐 ${players[targetId].name} bu raundda ovoz berish huquqidan mahrum qilindi!`);
-  } else if(actId === 'force_rev'){
-    const others = Object.keys(players).filter(id => id !== me.id && !room.out.includes(id));
-    let targetId = null, closedIdx = [];
-    for(const oid of others){
-      const cl = [0,1,2,3,4,5,6,7].filter(idx => !players[oid].rev.includes(idx));
-      if(cl.length > 0){ targetId = oid; closedIdx = cl; break; }
-    }
-    if(!targetId) return say("Boshqa o'yinchilarda yopiq karta qolmagan!");
-    playSfx('action');
-    const chosen = pick(closedIdx);
-    await updateDoc(doc(db,'rooms',code,'players',targetId),{rev:[...players[targetId].rev, chosen]});
-    await updateDoc(doc(db,'rooms',code,'players',me.id),{actUsed:true});
-    notice(`🔍 ${players[targetId].name}ning '${players[targetId].cards[chosen].k}' kartasi majburan ochildi!`);
-  } else if(actId === 'mass_rev'){
-    playSfx('action');
-    const alive = Object.keys(players).filter(id => !room.out.includes(id));
-    await Promise.all(alive.map(id => {
-      const cl = [0,1,2,3,4,5,6,7].filter(idx => !players[id].rev.includes(idx));
-      if(cl.length > 0){
-        return updateDoc(doc(db,'rooms',code,'players',id),{rev:[...players[id].rev, pick(cl)]});
-      }
-    }));
-    await updateDoc(doc(db,'rooms',code,'players',me.id),{actUsed:true});
-    notice("📢 OMMAVIY TEKSHIRUV! Barcha tirik o'yinchilarning 1 tadan kartasi ochildi!");
-  } else if(actId === 'rev_char'){
-    playSfx('action');
-    const alive = Object.keys(players).filter(id => !room.out.includes(id));
-    await Promise.all(alive.map(id => {
-      if(!players[id].rev.includes(4)){
-        return updateDoc(doc(db,'rooms',code,'players',id),{rev:[...players[id].rev, 4]});
-      }
-    }));
-    await updateDoc(doc(db,'rooms',code,'players',me.id),{actUsed:true});
-    notice("🕵️ SIRLI XARAKTER OCHISH! Barcha tirik o'yinchilarning Xarakter kartasi ochildi!");
-  } else if(actId === 'reincarnate'){
-    playSfx('action');
-    await updateDoc(doc(db,'rooms',code,'players',me.id),{
-      actUsed:true, cards:genCards(), rev:[], openedRound:0, openedCount:0
-    });
-    notice("🎲 TO'LIQ REINKARNATSIYA! Barcha 8 ta kartangiz yangitdan tarqatildi!");
-  }
-}
-
-async function startVote(){
-  if(room.round <= 1) return say("1-raundda ovoz berish mumkin emas!");
-  playSfx('click');
-  await Promise.all(Object.keys(players).map(i=>updateDoc(doc(db,'rooms',code,'players',i),{vote:''})));
-  await updateDoc(doc(db,'rooms',code),{phase:'vote', runoff:[], voteRound:1});
-}
-
-async function backToPlay(){
-  playSfx('click');
-  await updateDoc(doc(db,'rooms',code),{phase:'play', runoff:[], voteRound:1});
-}
-
-async function vote(id){
-  const mp = players[me.id];
-  if(room.round <= 1 || room.out.includes(me.id) || id === me.id) return;
-  if(mp && mp.silencedRound === room.round) return say("🤐 Siz bu raundda ovoz berish huquqidan mahrum qilingansiz!");
-  if(room.runoff && room.runoff.length > 0 && !room.runoff.includes(id)) return;
-  playSfx('vote');
-  await updateDoc(doc(db,'rooms',code,'players',me.id),{vote:id});
-}
-
-function getVoteCounts(){
-  const alive = Object.keys(players).filter(i=>!room.out.includes(i));
-  const counts = {};
-  alive.forEach(i => counts[i] = 0);
-  alive.forEach(voterId => {
-    const vp = players[voterId];
-    if(vp.silencedRound === room.round) return;
-    const targetId = vp.vote;
-    if(targetId && alive.includes(targetId)){
-      if(players[targetId].immuneRound === room.round) return;
-      const weight = (vp.doubleRound === room.round) ? 2 : 1;
-      counts[targetId] = (counts[targetId] || 0) + weight;
-    }
-  });
-  return counts;
-}
-
-async function tally(){
-  const alive = Object.keys(players).filter(i=>!room.out.includes(i));
-  const counts = getVoteCounts();
-  const candidates = (room.runoff && room.runoff.length > 0) ? room.runoff : alive;
-  const maxVotes = Math.max(0, ...candidates.map(i => counts[i] || 0));
-
-  if(maxVotes === 0) return say("Hali hech kim ovoz bermadi (yoki nomzodda immunitet bor)!");
-
-  const tied = candidates.filter(i => (counts[i] || 0) === maxVotes);
-
-  if(tied.length > 1 && room.voteRound === 1){
-    playSfx('action');
-    await Promise.all(Object.keys(players).map(i=>updateDoc(doc(db,'rooms',code,'players',i),{vote:''})));
-    await updateDoc(doc(db,'rooms',code),{runoff: tied, voteRound: 2});
-    notice("⚖️ OVOZLAR TENG KELDI! Endi faqat teng ovoz olgan nomzodlar ustida qayta ovoz beriladi.");
-    return;
-  }
-
-  const kickedId = pick(tied);
-  const left = alive.length - 1;
-
-  await Promise.all(Object.keys(players).map(i=>updateDoc(doc(db,'rooms',code,'players',i),{vote:''})));
-  await updateDoc(doc(db,'rooms',code),{
-    out: [...room.out, kickedId],
-    last: kickedId,
-    round: room.round + 1,
-    extraAllowedRound: 0,
-    extraCount: 0,
-    currentEvent: pick(RANDOM_EVENTS),
-    runoff: [],
-    voteRound: 1,
-    phase: left <= room.cap ? 'end' : 'play'
-  });
-}
-
-async function nextRoundFromR1(){
-  await updateDoc(doc(db,'rooms',code),{
-    round: 2,
-    extraAllowedRound: 0,
-    extraCount: 0,
-    phase: 'play',
-    currentEvent: pick(RANDOM_EVENTS)
-  });
-}
-
-async function again(){
-  playSfx('click');
-  await Promise.all(Object.keys(players).map(i=>updateDoc(doc(db,'rooms',code,'players',i),{
-    cards:genCards(), rev:[], openedRound:0, openedCount:0, vote:'', action:pick(ACTIONS), actUsed:false, immuneRound:0, doubleRound:0, silencedRound:0
-  })));
-  await updateDoc(doc(db,'rooms',code),{phase:'lobby', round:0, out:[], last:'', extraAllowedRound:0, extraCount:0, runoff:[], voteRound:1, currentEvent:'', rx:null});
-}
-
-function cardHTML(c, show, mine){
-  return show
-    ? `<div class="c v${c.v} ${mine?'mine':''}"><div><b>${esc(c.k)}</b>${esc(c.t)}</div></div>`
-    : `<div class="c h"><b>${esc(c.k)}</b>▓▓▓▓</div>`;
-}
-
-function draw(){
-  const a=$('#app');
-  if(!a) return;
-  const e = err ? `<div class="warn">⚠️ ${esc(err)}</div>` : ''; err='';
-  const m = msg ? `<div class="info">ℹ️ ${esc(msg)}</div>` : ''; msg='';
-
-  if(!code || !room){
-    a.innerHTML = e + m + `
-      <div class="p">
-        <h2>Yangi o'yin yaratish</h2>
-        <input id="nm" placeholder="Ismingizni kiriting" maxlength="14" value="${esc(me.name)}">
-        <button data-a="create">YANGI XONA OCHISH</button>
-      </div>
-      <div class="p">
-        <h2>Xonaga qo'shilish</h2>
-        <input id="cd" placeholder="4 HARFLI KOD" maxlength="4" style="text-transform:uppercase;text-align:center;letter-spacing:8px">
-        <button class="g" data-a="join">QO'SHILISH</button>
-      </div>
-      <div class="p mu">
-        <b>Qoidalar:</b> 1-raundda hamma (xona egasi ham) faqat <b>Kasb</b>ini ochadi va hech kim haydalmaydi. 2-raunddan boshlab har raundda tasodifiy vaziyatlar va ovoz berish boshlanadi.
-      </div>`;
-    return;
-  }
-
-  const ids = Object.keys(players);
-  const host = room.host === me.id;
-  const mp = players[me.id];
-  const nameOf = i => players[i] ? esc(players[i].name) : '?';
-  let h = e + m;
-
-  if(room.phase === 'lobby'){
-    h += `
-      <div class="p">
-        <h2>Xona kodi <button class="s g" data-a="copy">NUSXALASH</button></h2>
-        <div class="code">${esc(code)}</div>
-        <div class="mu" style="text-align:center">Do'stlaringizga shu kodni yuboring</div>
-      </div>
-      <div class="p">
-        <h2>O'yinchilar (${ids.length})</h2>
-        ${ids.map(i=>`<div class="row"><span><span class="av hidden-job">👤</span>${nameOf(i)}${i===room.host?' ★ (Host)':''}</span><span class="tag gd">Tayyor</span></div>`).join('')}
-      </div>
-      ${host ? `<button data-a="start">BUNKERNI YOPISH · O'YINNI BOSHLASH</button>` : `<div class="p big">Host o'yinni boshlashini kuting…</div>`}
-      <button class="g" data-a="leave">XONADAN CHIQISH</button>`;
+function subscribeToRoom(code) {
+  currentRoomCode = code; localStorage.setItem("bunker_last_room", code);
+  if (unsubscribeRoom) { unsubscribeRoom(); unsubscribeRoom = null; }
+  annInit = false;
+  if (!useLocal && db) {
+    unsubscribeRoom = onSnapshot(doc(db, "bunker_rooms", code), (s) => { if (s.exists()) handleIncoming(s.data()); }, (err) => showToast("Ulanish xatosi: " + err.code));
   } else {
-    const alive = ids.filter(i=>!room.out.includes(i));
-    const end = room.phase === 'end';
-    const vp = (room.phase === 'vote' && room.round > 1);
-
-    // O'YIN TUGAGANDA: BASHORAT, UNVONLAR, AVATARLAR VA G'OLIBLARNING TO'LIQ KARTALARI
-    if(end){
-      h += buildProphecy(alive);
-
-      h += `
-        <div class="p" style="border-color:var(--gd);box-shadow:0 0 24px #5cd65c33">
-          <h2 style="color:var(--gd)">🔒 BUNKER ESHIKLARI YOPILDI · G'OLIBLAR</h2>
-          <div class="mu" style="margin-bottom:8px">
-            <b>${esc(room.disTitle || '')}</b> sharoitida quyidagi o'yinchilar bunkerdan joy oldi:
-          </div>
-          ${alive.map(i => `
-            <div style="background:#0d1012;border:2px solid var(--gd);border-radius:6px;padding:10px;margin:10px 0">
-              <div class="big" style="color:var(--gd);text-align:left;margin:0 0 4px">${avatarOf(i, true)}🏆 ${nameOf(i)} ${i===room.host?'★':''}</div>
-              <div class="title-badge">${getPlayerTitle(players[i])}</div>
-              <div class="cards">
-                ${players[i].cards.map(c => cardHTML(c, true, true)).join('')}
-              </div>
-            </div>
-          `).join('')}
-        </div>`;
-
-      if(room.out && room.out.length > 0){
-        h += `
-          <div class="p">
-            <h2>🚪 Tashqarida qolganlar (${room.out.length})</h2>
-            <div class="mu">${room.out.map(i => `${avatarOf(i, true)}${nameOf(i)}`).join(' · ')}</div>
-          </div>`;
-      }
-
-      if(host){
-        h += `<button data-a="again">🔄 YANGI O'YIN BOSHLASH (shu xonada)</button>`;
-      }
-      h += `<button class="g" data-a="leave">CHIQISH</button>`;
-      a.innerHTML = h;
-      return;
-    }
-
-    // TEPADA QOLADIGAN KATASTROFA VA TASODIFIY VAZIYAT PANELI
-    h += `
-      <div class="p top-mission">
-        <h2>${esc(room.disTitle || '☢ KATASTROFA')} <span>#${esc(code)}</span></h2>
-        <div class="mu" style="margin-bottom:6px">${esc(room.disDesc || '')}</div>
-        <div>
-          <span class="tag">${esc(room.area)}</span>
-          <span class="tag">${esc(room.food)}</span>
-          <span class="tag gd">Joylar: ${room.cap}</span>
-          <span class="tag cy">Tirik: ${alive.length}</span>
-        </div>
-        ${room.currentEvent ? `<div class="info"><b>⚠️ RAUND ${room.round} VAZIYATI:</b><br>${esc(room.currentEvent)}</div>` : ''}
-        <div class="bar">
-          <span>RAUND ${room.round}</span>
-          <span>${vp ? (room.voteRound===2 ? '⚖️ QAYTA OVOZ BERISH' : '🗳️ OVOZ BERISH') : '💬 MUHOKAMA'}</span>
-        </div>
-      </div>`;
-
-    // TEZKOR REAKSIYALAR PANELI
-    if(mp){
-      h += `
-        <div class="rx-bar">
-          ${REACTIONS.map((r, idx) => `<button class="rx-btn" data-a="rx" data-i="${idx}">${esc(r)}</button>`).join('')}
-        </div>`;
-    }
-
-    if(room.last && players[room.last]){
-      h += `<div class="warn">🚪 Bunkerdan chiqarib yuborildi: ${avatarOf(room.last, true)}<b>${nameOf(room.last)}</b></div>`;
-    }
-
-    if(mp){
-      const dead = room.out.includes(me.id);
-      const {openedThisRound, limitThisRound} = getRoundRevealInfo(mp);
-      const bonusCount = (room.extraAllowedRound === room.round) ? (room.extraCount || 1) : 0;
-
-      if(mp.action){
-        h += `
-          <div class="act-box">
-            <div style="display:flex;justify-content:space-between;align-items:center">
-              <b style="color:var(--cy);font-size:13px">${esc(mp.action.name)}</b>
-              ${mp.actUsed ? `<span class="tag bd">Ishlatilgan</span>` : `<span class="tag cy">Maxsus karta</span>`}
-            </div>
-            <div class="mu" style="margin:4px 0">${esc(mp.action.desc)}</div>
-            ${!mp.actUsed && !dead ? `<button class="s cy" data-a="useAct" style="margin-top:4px">KARTANI ISHLATISH</button>` : ''}
-          </div>`;
-      }
-
-      h += `
-        <div class="p">
-          <h2>${avatarOf(me.id)}Sizning kartalaringiz ${dead ? '(chiqarilgansiz)' : ''}</h2>
-          ${room.round===1 && !dead ? `<div class="tag" style="margin-bottom:6px">1-raund: Faqat KASB kartasini oching!</div>` : ''}
-          <div class="cards">
-            ${mp.cards.map((c,i)=>{
-              const r = mp.rev.includes(i);
-              const canOpen = !dead && !r && (room.round === 1 ? i === 1 : true) && (openedThisRound < limitThisRound);
-              let inner = `<div><b>${esc(c.k)}</b>${esc(c.t)}</div>`;
-              if(r) inner += `<span class="tag gd" style="align-self:flex-start;margin-top:4px">Ochiq</span>`;
-              else if(canOpen) inner += `<button class="s" data-a="rev" data-i="${i}" style="margin-top:4px">OCHISH</button>`;
-              else if(!dead) inner += `<span class="mu" style="font-size:10px;margin-top:4px">Yopiq</span>`;
-              return `<div class="c v${c.v} mine">${inner}</div>`;
-            }).join('')}
-          </div>
-          <div class="mu" style="margin-top:6px">
-            Bu raundda ochildi: <b>${openedThisRound} / ${limitThisRound}</b> (Jami: ${mp.rev.length}/8)
-            ${bonusCount > 0 ? ` <span class="tag cy">+${bonusCount} Host ruxsati</span>` : ''}
-          </div>
-        </div>`;
-    }
-
-    h += `<div class="p"><h2>O'yinchilar kartalari (${ids.length})</h2>`;
-    ids.forEach(i => {
-      const p = players[i];
-      const o = room.out.includes(i);
-      h += `
-        <details>
-          <summary class="${o ? 'out' : ''}">
-            <span>${avatarOf(i)}${nameOf(i)}${i===room.host?' ★':''}${p.immuneRound===room.round?' 🛡️':''}${p.silencedRound===room.round?' 🤐':''}</span>
-            <span class="mu">${vp && !o ? (p.vote ? '✔ Ovoz berdi ' : '⏳ ') : ''}(${p.rev.length}/8)</span>
-          </summary>
-          <div class="cards" style="margin-top:6px">
-            ${p.cards.map((c,k)=>cardHTML(c, o || p.rev.includes(k), false)).join('')}
-          </div>
-        </details>`;
-    });
-    h += `</div>`;
-
-    if(vp){
-      const counts = getVoteCounts();
-      const targetList = (room.runoff && room.runoff.length > 0) ? room.runoff : alive;
-      const sorted = [...targetList].sort((x,y) => (counts[y]||0) - (counts[x]||0));
-      const topScore = sorted.length ? (counts[sorted[0]]||0) : 0;
-      const amIAlive = mp && !room.out.includes(me.id);
-      const amISilenced = mp && mp.silencedRound === room.round;
-
-      h += `
-        <div class="vote-panel">
-          <h2>${room.voteRound === 2 ? '⚖️ QAYTA OVOZ BERISH (2-TUR)' : '🗳️ OVOZ BERISH VA REYTING'}</h2>
-          <div class="mu" style="margin-bottom:8px">
-            ${amISilenced ? '<b style="color:var(--bd)">🤐 Siz bu raundda ovoz berish huquqidan mahrum qilingansiz!</b>' : (room.voteRound === 2 ? 'Ovozlar teng keldi! Faqat quyidagi nomzodlardan biriga ovoz bering:' : 'Kimni bunkerdan chiqaramiz? O\'yinchi yonidagi tugmani bosing:')}
-          </div>
-          ${sorted.map((id, idx) => {
-            const sc = counts[id] || 0;
-            const isTop = sc > 0 && sc === topScore;
-            const hasImm = players[id].immuneRound === room.round;
-            const isMyChoice = mp && mp.vote === id;
-            const canVoteThis = amIAlive && !amISilenced && id !== me.id;
-
-            return `
-              <div class="v-item ${isTop ? 'top' : ''}">
-                <div class="v-left">
-                  <span>${avatarOf(id)}<b>${idx+1}. ${nameOf(id)}</b> ${hasImm ? '<span class="tag cy">🛡️ Immunitet</span>' : ''}</span>
-                  <span class="mu">${id === me.id ? '(Siz)' : (isMyChoice ? 'Siz shu o\'yinchiga ovoz berdingiz' : '')}</span>
-                </div>
-                <div class="v-right">
-                  <span class="v-badge">${sc} ovoz</span>
-                  ${canVoteThis ? `<button class="s ${isMyChoice?'bd':''}" data-a="vote" data-i="${id}">${isMyChoice ? '✔ BERILDI' : 'OVOZ BERISH'}</button>` : ''}
-                </div>
-              </div>`;
-          }).join('')}
-          <div class="mu" style="text-align:center;margin-top:8px">
-            Ovoz berganlar: ${alive.filter(i=>players[i].vote).length} / ${alive.length}
-          </div>
-        </div>`;
-    }
-
-    if(host){
-      const bonusCount = (room.extraAllowedRound === room.round) ? (room.extraCount || 1) : 0;
-      h += `<div class="p"><h2>★ Boshqaruvchi (Host) paneli</h2>`;
-      if(room.round === 1){
-        h += `<div class="mu" style="margin-bottom:6px">1-raundda ovoz berish bo'lmaydi. Hamma kasbini ochgach, 2-raundga o'ting:</div>
-              <button data-a="nextR1">2-RAUNDGA O'TISH ➡️</button>`;
-      } else {
-        if(!vp){
-          h += `<button class="cy" data-a="extra">➕ HAMMAGA +1 KARTA OCHISH RUXSATI ${bonusCount>0 ? `(Berilgan: +${bonusCount})` : ''}</button>`;
-          h += `<button data-a="startVote">🗳️ OVOZ BERISHNI BOSHLASH</button>`;
-        } else {
-          h += `<button class="cy" data-a="extra">➕ IKKILANISH: YANA +1 KARTA RUXSATI ${bonusCount>0 ? `(Berilgan: +${bonusCount})` : ''}</button>`;
-          h += `<button class="bd" data-a="tally">⚖️ OVOZLARNI YAKUNLASH VA CHIQARISH</button>
-                <button class="g" data-a="backPlay">💬 MUHOKAMAGA QAYTISH</button>`;
-        }
-      }
-      h += `</div>`;
-    }
-
-    h += `<button class="g" data-a="leave">CHIQISH</button>`;
+    const raw = localStorage.getItem(roomKey(code)); if (raw) handleIncoming(JSON.parse(raw));
   }
-
-  const openStates = [...a.querySelectorAll('details')].map(d=>d.open);
-  a.innerHTML = h;
-  a.querySelectorAll('details').forEach((d,i)=>{ if(openStates[i]) d.open = true; });
 }
+window.addEventListener("storage", (e) => {
+  if (useLocal && currentRoomCode && e.key === roomKey(currentRoomCode) && e.newValue) handleIncoming(JSON.parse(e.newValue));
+});
+function leaveRoom() {
+  if (unsubscribeRoom) { unsubscribeRoom(); unsubscribeRoom = null; }
+  localStorage.removeItem("bunker_last_room"); currentRoomCode = null; roomData = null; annInit = false;
+  $("annOverlay").classList.remove("open"); renderRoom();
+}
+$("btnLeave").onclick = () => { if (confirm("Xonadan chiqasanmi?")) leaveRoom(); };
 
-document.addEventListener('click', e => {
-  const b = e.target.closest('[data-a]');
-  if(!b) return;
-  const act = b.dataset.a, i = b.dataset.i;
-  if(act === 'copy'){
-    navigator.clipboard?.writeText(code);
-    playSfx('click');
-    notice(`Xona kodi (${code}) nusxalandi!`);
-    return;
+// ============================ LOBBY ============================
+const savedName = localStorage.getItem("bunker_name"); if (savedName) $("playerNameInput").value = savedName;
+const urlRoom = new URLSearchParams(location.search).get("room");
+if (urlRoom) $("joinCodeInput").value = urlRoom.toUpperCase();
+
+$("btnCreateRoom").onclick = async () => {
+  const name = $("playerNameInput").value.trim(); if (!name) return showToast("Avval laqabingni yoz!");
+  localStorage.setItem("bunker_name", name);
+  let code = genCode();
+  for (let i = 0; i < 6; i++) { if (!(await loadRoomOnce(code))) break; code = genCode(); }
+  await saveNewRoom(code, {
+    code, hostId: myId, status: "lobby", round: 1, roundEvent: null, roundChallenge: null, usedEvents: [], usedChallenges: [],
+    scenario: pickRandom(SCENARIOS), spots: calcSpots(1), usedHistory: {}, players: [newPlayer(myId, name)],
+    votes: {}, stage: null, ann: null, final: null, feed: [`🔥 ${name} bunker xonasini ochdi!`]
+  });
+  subscribeToRoom(code); playTone(600, "sine", 0.15);
+};
+$("btnJoinRoom").onclick = async () => {
+  const name = $("playerNameInput").value.trim(), code = $("joinCodeInput").value.trim().toUpperCase();
+  if (!name) return showToast("Laqabingni kirit!"); if (code.length !== 4) return showToast("4 belgili kodni yoz!");
+  localStorage.setItem("bunker_name", name);
+  const ex = await loadRoomOnce(code); if (!ex) return showToast("Bunday xona topilmadi!");
+  const already = ex.players.some(p => p.id === myId);
+  if (!already && ex.status !== "lobby") return showToast("O'yin allaqachon boshlangan!");
+  currentRoomCode = code;
+  if (!already) {
+    const ok = await mutate(room => {
+      if (room.status !== "lobby") return false;
+      let nm = name; if (room.players.some(p => p.name.toLowerCase() === nm.toLowerCase())) nm += " 2";
+      room.players.push(newPlayer(myId, nm)); room.spots = calcSpots(room.players.length);
+      pushFeed(room, `🚪 ${nm} davraga qo'shildi!`);
+    });
+    if (!ok) { currentRoomCode = null; return; }
   }
-  const map = {
-    create, join, start, leave, tally, again,
-    nextR1: nextRoundFromR1,
-    extra: allowExtraCard,
-    useAct: useAction,
-    startVote,
-    backPlay: backToPlay,
-    rev: () => reveal(+i),
-    vote: () => vote(i),
-    rx: () => sendReaction(+i)
-  };
-  if(map[act]) map[act]();
+  subscribeToRoom(code); playTone(660, "sine", 0.15);
+};
+$("btnCopyInvite").onclick = () => {
+  const url = `${location.origin}${location.pathname}?room=${currentRoomCode}`;
+  navigator.clipboard?.writeText(`☢️ BUNKER 18+ — xona kodi: ${currentRoomCode}\n${url}`);
+  showToast("Kod va ssilka nusxalandi!");
+};
+$("btnRerollScenario").onclick = () => mutate(room => {
+  if (room.hostId !== myId || room.status !== "lobby") return false;
+  room.scenario = pickRandom(SCENARIOS.filter(s => s.title !== room.scenario.title));
 });
 
-draw();
-(async()=>{
-  const c = ls('bk_code');
-  if(c){
-    try{
-      const p = await getDoc(doc(db,'rooms',c,'players',me.id));
-      if(p.exists()) watch(c);
-      else ls('bk_code', null);
-    }catch(e){}
+// Raund boshlash: tungi voqea (ismlar bilan) + raund o'yini
+function rollRound(room) {
+  const alive = shuffle(room.players.filter(p => p.alive));
+  const maxN = alive.length >= 3 ? 3 : 2;
+  let pool = EVENTS.map((e, i) => ({ e, i })).filter(x => x.e.n <= maxN);
+  const fresh = pool.filter(x => !(room.usedEvents || []).includes(x.i)); if (fresh.length) pool = fresh;
+  const pick = pickRandom(pool); room.usedEvents = [...(room.usedEvents || []), pick.i];
+  room.roundEvent = fill(pick.e.t, { A: alive[0].name, B: alive[1] && alive[1].name, C: alive[2] && alive[2].name });
+  let cp = CHALLENGES.map((c, i) => ({ c, i })); const cf = cp.filter(x => !(room.usedChallenges || []).includes(x.i)); if (cf.length) cp = cf;
+  const cpick = pickRandom(cp); room.usedChallenges = [...(room.usedChallenges || []), cpick.i];
+  room.roundChallenge = { type: cpick.c.type, text: cpick.c.text };
+  room.stage = null;
+}
+function roundAnnText(room) {
+  const ch = CHALLENGES.length && room.roundChallenge ? CHALLENGE_TYPES[room.roundChallenge.type] : null;
+  return `${room.roundEvent}\n\n👉 Nomi tilga olinganlar o'zini oqlashi shart!\n\n🎲 ${ch.label}\n${room.roundChallenge.text}`;
+}
+
+$("btnStartGame").onclick = () => mutate(room => {
+  if (room.hostId !== myId || room.status !== "lobby") return false;
+  if (room.players.length < 3) { showToast("Kamida 3 kishi kerak!"); return false; }
+  glassDismissed = false; lastKicked = false;
+  const prev = room.usedHistory || {}, used = {};
+  Object.keys(TRAIT_POOL).forEach(k => used[k] = new Set());
+  const spIds = SPECIAL_CARDS.map(c => c.id), prevSp = new Set(prev.special || []);
+  const spQ = [...shuffle(spIds.filter(i => !prevSp.has(i))), ...shuffle(spIds.filter(i => prevSp.has(i)))];
+  const prevM = new Set(prev.mission || []);
+  const mQ = [...shuffle(MISSIONS.filter(m => !prevM.has(m))), ...shuffle(MISSIONS.filter(m => prevM.has(m)))];
+  room.players.forEach((p, i) => {
+    const np = newPlayer(p.id, p.name); np.traits = {};
+    Object.keys(TRAIT_POOL).forEach(k => { np.traits[k] = pickUnique(TRAIT_POOL[k], used[k], new Set(prev[k] || [])); });
+    np.revealed = { job: false, bio: false, health: false, hobby: false, fact: false, baggage: false };
+    np.special = spQ[i % spQ.length]; np.mission = mQ[i % mQ.length];
+    room.players[i] = np;
+  });
+  const hist = {}; Object.keys(used).forEach(k => hist[k] = [...used[k]]);
+  hist.special = room.players.map(p => p.special); hist.mission = room.players.map(p => p.mission);
+  room.usedHistory = hist;
+  room.status = "playing"; room.round = 1; room.votes = {}; room.final = null;
+  room.usedEvents = []; room.usedChallenges = [];
+  room.spots = calcSpots(room.players.length);
+  rollRound(room);
+  pushFeed(room, `🚨 1-RAUND! Bunkerga ${room.spots} kishi kiradi. Faqat KASB ochiladi.`);
+  pushFeed(room, room.roundEvent);
+  setAnn(room, { icon: "🚨", title: `1-RAUND • ${room.spots} ta joy`, text: roundAnnText(room) });
+});
+
+// ============================ O'YIN HARAKATLARI ============================
+function openTargetModal(title, desc, targets, onSelect, selectedId = null) {
+  $("modalTitle").textContent = title; $("modalDesc").textContent = desc;
+  const list = $("modalOptionsList"); list.innerHTML = "";
+  targets.forEach(t => {
+    const b = document.createElement("button");
+    b.className = t.id === selectedId ? "btn btn-primary" : "btn btn-secondary"; b.style.justifyContent = "space-between";
+    b.innerHTML = `<span>${esc(t.name)}</span><span>${t.id === selectedId ? "✅" : "👉"}</span>`;
+    b.onclick = () => onSelect(t.id); list.appendChild(b);
+  });
+  $("actionModal").classList.add("open");
+}
+const closeModal = () => $("actionModal").classList.remove("open");
+$("btnCloseModal").onclick = closeModal;
+$("btnDismissGlass").onclick = () => { glassDismissed = true; $("glassKickedOverlay").classList.remove("open"); };
+document.querySelectorAll(".nav-tab").forEach(tab => {
+  tab.onclick = () => {
+    document.querySelectorAll(".nav-tab").forEach(t => t.classList.remove("active")); tab.classList.add("active");
+    ["tabMyCards", "tabTable", "tabInfo"].forEach(id => $(id).classList.toggle("hidden", id !== tab.dataset.tab));
+  };
+});
+
+function revealMyTrait(key) {
+  mutate(room => {
+    const me = byId(room, myId); if (!me || !me.alive || me.revealed[key] || room.status !== "playing") return false;
+    if (room.round === 1 && key !== "job") { showToast("1-raundda faqat KASB ochiladi!"); return false; }
+    if (revealedCount(me) >= allowedReveals(me, room.round)) { showToast("Bu raundda limitga yetding. Admin ruxsat bersa ochasan!"); return false; }
+    me.revealed[key] = true;
+    pushFeed(room, `📢 ${me.name} [${TRAIT_LABELS[key]}] kartasini ochdi: «${me.traits[key]}»`);
+  }).then(() => playTone(580, "sine", 0.12));
+}
+function grantBonus(id) {
+  mutate(room => {
+    if (room.hostId !== myId) return false; const t = byId(room, id); if (!t || !t.alive) return false;
+    t.bonusReveals = (t.bonusReveals || 0) + 1; pushFeed(room, `🔓 Admin ${dat(t.name)} qo'shimcha +1 karta ochishga ruxsat berdi!`);
+  });
+}
+function makeRoast(me, t) {
+  const open = (k) => (t.revealed && t.revealed[k]) ? short(t.traits[k]) : null;
+  const avail = ROASTS.filter(r => r.req.every(k => open(k)));
+  const withReq = avail.filter(r => r.req.length);
+  const r = pickRandom((withReq.length && Math.random() < 0.7) ? withReq : avail);
+  return r.t.replace(/\{(job|bio|health|hobby|fact|baggage)\}/g, (m, k) => open(k)).replace(/\{([MT])(?::(ga))?\}/g, (m, k, s) => { const n = k === "M" ? me.name : t.name; return s ? dat(n) : n; });
+}
+function sendStamp(targetId, stampId) {
+  mutate(room => {
+    const me = byId(room, myId), t = byId(room, targetId); if (!me || !t) return false;
+    const text = stampId === "roast" ? makeRoast(me, t) : STAMP_TEXT[stampId].replace(/\{([MT])(?::(ga))?\}/g, (m, k, s) => { const n = k === "M" ? me.name : t.name; return s ? dat(n) : n; });
+    pushFeed(room, text); setAnn(room, { kind: "small", text });
+  });
+}
+
+$("btnUseSpecial").onclick = () => {
+  const me = byId(roomData, myId); if (!me || me.specialUsed || !me.special || !me.alive) return;
+  const card = getCard(me.special);
+  if (!card.needsTarget) executeSpecial(card.id, null);
+  else openTargetModal(card.title, card.desc + " Kimni tanlaysan?", roomData.players.filter(p => p.alive && p.id !== myId), (tid) => executeSpecial(card.id, tid));
+};
+function makeStage(room, pid) { room.stage = { pid, task: pickRandom(STAGE_TASKS), endsAt: Date.now() + 25000 }; return room.stage; }
+function executeSpecial(cardId, targetId) {
+  closeModal();
+  mutate(room => {
+    const me = byId(room, myId), t = targetId ? byId(room, targetId) : null; const card = getCard(cardId);
+    if (!me || !me.alive || me.specialUsed || room.status !== "playing") return false;
+    if (card.needsTarget && (!t || !t.alive)) return false;
+    me.specialUsed = true; let icon = "⚡", title = card.title, text = `${me.name} ${card.title} kartasini ishlatdi!`;
+    switch (cardId) {
+      case "expose_random": { const ks = Object.keys(TRAIT_LABELS).filter(k => !t.revealed[k]); const k = ks.length ? pickRandom(ks) : "fact"; t.revealed[k] = true; t.trolled[k] = true; icon = "🔓"; text = `${me.name} ${t.name}ning [${TRAIT_LABELS[k]}] kartasini hammaga ochdi:\n«${t.traits[k]}»`; break; }
+      case "steal_baggage": { const s = t.traits.baggage; me.traits.baggage = s + " (o'marilgan)"; t.traits.baggage = "Bo'sh cho'ntak va sassiq paypoq"; t.revealed.baggage = true; t.trolled.baggage = true; icon = "🦝"; text = `${me.name} ${t.name}ning bagajini («${s}») tortib oldi!`; break; }
+      case "infect_health": t.traits.health = "O'tkir ichburug' va eshak qichimasi (yuqtirilgan)"; t.revealed.health = true; t.trolled.health = true; icon = "💉"; text = `${me.name} ${dat(t.name)} ichburug' yuqtirdi!`; break;
+      case "slander_fact": t.traits.fact = "TUHMAT: Kechasi hamma uxlaganda boshqalarning tish cho'tkasini ishlatayotgani ko'rilgan!"; t.revealed.fact = true; t.trolled.fact = true; icon = "🗣️"; text = `${me.name} ${t.name}ni jirkanch ish bilan aybladi:\n«${t.traits.fact}»`; break;
+      case "reroll_my_health": me.traits.health = "Mutlaqo sog'lom (mo''jizaviy dori ichdi; yon ta'siri: kuniga 5 marta «Men bardam!» deb baqirish)"; me.revealed.health = true; icon = "💊"; text = `${me.name} maxfiy dori ichib butunlay tuzalib ketdi!`; break;
+      case "swap_jobs": { const x = me.traits.job; me.traits.job = t.traits.job; t.traits.job = x; t.trolled.job = true; icon = "🔄"; text = `${me.name} va ${t.name} kasblarini almashtirishdi!\n${me.name}: «${short(me.traits.job)}»\n${t.name}: «${short(t.traits.job)}»`; break; }
+      case "bunker_spot_plus": room.spots += 1; icon = "🧱"; text = `Yashirin xona topildi! Joylar soni: ${room.spots}`; break;
+      case "bunker_spot_minus": room.spots = Math.max(1, room.spots - 1); icon = "💥"; text = `Shift qulab tushdi! Joylar soni: ${room.spots}`; break;
+      case "mute_player": t.curse = { text: "🤐 Skotch! Raund oxirigacha umuman gapirmaysan (faqat ishora)!", round: room.round }; icon = "🤐"; text = `${me.name} ${t.name}ning og'ziga skotch yopishtirdi. Jim o'tiradi!`; break;
+      case "curse_random": { const pn = pickRandom(PENALTIES); t.curse = { text: "🎭 JAZO: " + pn, round: room.round }; icon = "🎭"; text = `${me.name} ${dat(t.name)} qarg'ish yubordi!\nRaund oxirigacha: ${pn}`; break; }
+      case "double_vote_trap": t.extraVotes = (t.extraVotes || 0) + 1; icon = "🎯"; text = `${me.name} ${dat(t.name)} qora belgi ilib qo'ydi (+1 qarshi ovoz)!`; break;
+      case "poop_pillow_frame": t.extraVotes = (t.extraVotes || 0) + 1; t.trolled.fact = true; icon = "💩"; text = `${me.name} ${t.name}ni «yostiqqa chichib ketgan chort» deb fosh qildi (+1 qarshi ovoz)!`; break;
+      case "swap_baggage": { const x = me.traits.baggage; me.traits.baggage = t.traits.baggage; t.traits.baggage = x; t.trolled.baggage = true; icon = "🎒"; text = `${me.name} ${t.name} bilan bagajini almashtirdi!`; break; }
+      case "expose_health": t.revealed.health = true; t.trolled.health = true; icon = "🩺"; text = `${me.name} ${t.name}ning kasalligini ochdi:\n«${t.traits.health}»`; break;
+      case "expose_fact": t.revealed.fact = true; t.trolled.fact = true; icon = "🔍"; text = `${me.name} ${t.name}ning sirini fosh qildi:\n«${t.traits.fact}»`; break;
+      case "reroll_my_job": { const nj = pickRandom(TRAIT_POOL.job.filter(j => j !== me.traits.job)); me.traits.job = nj; me.revealed.job = true; icon = "📜"; text = `${me.name} yangi kasbga o'tdi: «${nj}»`; break; }
+      case "clear_my_votes": me.extraVotes = (me.extraVotes || 0) - 1; icon = "🛡️"; text = `${me.name} o'zini oqlab, 1 ta qarshi ovozni bekor qildi!`; break;
+      case "call_stage": { const st = makeStage(room, t.id); icon = "🔔"; title = `SUDGA CHAQIRILDI: ${t.name}`; text = `${me.name} ${t.name}ni sahnaga chaqirdi!\n\n${st.task}`; break; }
+    }
+    pushFeed(room, `${icon} ${text.replace(/\n+/g, " ")}`); setAnn(room, { icon, title, text });
+  }).then(() => playTone(320, "sawtooth", 0.25));
+}
+
+$("btnMissionDone").onclick = () => mutate(room => { const me = byId(room, myId); if (!me) return false; me.missionDone = !me.missionDone; });
+
+$("btnOpenVoteModal").onclick = () => {
+  if (roomData.round === 1) return showToast("1-raundda hech kim haydalmaydi!");
+  const me = byId(roomData, myId); if (!me || !me.alive) return showToast("Sen o'yindan chiqqansan!");
+  const cur = (roomData.votes || {})[myId];
+  openTargetModal("🗳️ Kimni tashqariga uloqtiramiz?", cur ? "Ovoz bergansan, xohlasang o'zgartir:" : "Bunkerga loyiq emas deb bilganingni tanla:",
+    roomData.players.filter(p => p.alive && p.id !== myId),
+    (tid) => { closeModal(); mutate(room => { const m = byId(room, myId); if (!m || !m.alive || room.round === 1) return false; room.votes = room.votes || {}; room.votes[myId] = tid; const n = Object.keys(room.votes).length; pushFeed(room, `🗳️ ${m.name} ovoz berdi (${n}/${room.players.filter(p => p.alive).length})`); }); showToast("Ovozing qabul qilindi 😈"); }, cur);
+};
+
+$("btnStage").onclick = () => mutate(room => {
+  if (room.hostId !== myId || room.status !== "playing") return false;
+  const alive = room.players.filter(p => p.alive); const cand = alive.filter(p => !room.stage || p.id !== room.stage.pid);
+  const t = pickRandom(cand.length ? cand : alive); const st = makeStage(room, t.id);
+  pushFeed(room, `🎤 SAHNADA ${t.name}: ${st.task}`); setAnn(room, { icon: "🎤", title: `SAHNAGA CHIQ, ${t.name}!`, text: `25 soniyang bor:\n\n${st.task}` });
+});
+$("btnStageClear").onclick = () => mutate(room => { if (room.hostId !== myId) return false; room.stage = null; });
+
+$("btnNextRound").onclick = () => {
+  if (!roomData || roomData.hostId !== myId) return;
+  if (!confirm("Ovozlarni yig'ib, keyingi raundga o'tamizmi?")) return;
+  mutate(room => {
+    if (room.hostId !== myId || room.status !== "playing") return false;
+    const alive = room.players.filter(p => p.alive); let verdict = "";
+    if (room.round > 1) {
+      const votes = room.votes || {}, real = {}, tally = {}, lazy = [];
+      alive.forEach(p => { real[p.id] = 0; tally[p.id] = p.extraVotes || 0; });
+      Object.values(votes).forEach(tid => { if (tally[tid] !== undefined) { tally[tid]++; real[tid]++; } });
+      alive.forEach(p => { p.votesReceived = (p.votesReceived || 0) + real[p.id];
+        if (revealedCount(p) < Math.min(baseAllowed(room.round), 6)) { tally[p.id]++; lazy.push(p.name); } });
+      const lines = Object.entries(votes).map(([v, t]) => { const a = byId(room, v), b = byId(room, t); return a && b ? `${a.name} → ${b.name}` : null; }).filter(Boolean);
+      const max = Math.max(...alive.map(p => tally[p.id]));
+      let kicked = null, tie = false;
+      if (max > 0) { const tied = alive.filter(p => tally[p.id] === max); tie = tied.length > 1; kicked = pickRandom(tied); }
+      const lazyTxt = lazy.length ? `\n\n🙈 Karta ochmaganlar (+1 ovoz): ${lazy.join(", ")}` : "";
+      const votesTxt = lines.length ? `\n\n🗳️ Kim kimga: ${lines.join(" • ")}` : "";
+      if (kicked) {
+        kicked.alive = false; kicked.kickedRound = room.round; Object.keys(TRAIT_LABELS).forEach(k => { kicked.revealed[k] = true; });
+        verdict = `${tie ? "⚖️ Ovozlar teng — qur'a tashlandi!\n" : ""}${kicked.name} ${max} ta ovoz bilan bunkerdan haydaldi!${lazyTxt}${votesTxt}`;
+        pushFeed(room, `🥾 ${kicked.name} haydaldi (${max} ovoz)${tie ? " — qur'a bilan" : ""}`);
+        if (lines.length) pushFeed(room, `🗳️ Kim kimga: ${lines.join(" • ")}`);
+        setAnn(room, { icon: "🥾", title: `${kicked.name} HAYDALDI!`, text: verdict, skip: [kicked.id] });
+      } else { verdict = `Hech kim haydalmadi.${lazyTxt}${votesTxt}`; pushFeed(room, "⏭️ Hech kim haydalmadi."); setAnn(room, { icon: "🕊️", title: "Hech kim haydalmadi", text: verdict }); }
+    } else pushFeed(room, "🛡️ 1-raund tugadi. Endi ovoz berish boshlanadi!");
+    room.players.forEach(p => { p.extraVotes = 0; p.curse = null; }); room.votes = {}; room.stage = null;
+    const remaining = room.players.filter(p => p.alive);
+    if (room.round > 1 && remaining.length <= room.spots) {
+      finishGame(room); pushFeed(room, `🏁 O'YIN TUGADI! Bunkerga ${remaining.length} kishi kirdi!`);
+      if (!room.ann || room.ann.title.indexOf("HAYDALDI") < 0) setAnn(room, { icon: "🏁", title: "O'YIN TUGADI", text: "Bunker Xronikasi ochilmoqda..." });
+    } else {
+      room.round += 1; rollRound(room); pushFeed(room, room.roundEvent);
+      const prevAnn = room.ann; const extra = prevAnn && prevAnn.title.indexOf("HAYDALDI") >= 0 ? prevAnn : null;
+      pushFeed(room, `🔔 RAUND #${room.round} BOSHLANDI!`);
+      if (!extra) setAnn(room, { icon: "🔔", title: `RAUND #${room.round}`, text: roundAnnText(room) });
+      else setAnn(room, { icon: "🥾", title: extra.title, text: extra.text + "\n\n━━━━━━━━━━\n🔔 RAUND #" + room.round + "\n" + roundAnnText(room), skip: extra.skip });
+    }
+  }).then(() => playTone(400, "square", 0.2));
+};
+$("btnFinishGame").onclick = () => { if (!confirm("Finalni hozir ochamizmi?")) return; mutate(room => { if (room.hostId !== myId || room.status !== "playing") return false; finishGame(room); pushFeed(room, "🏁 Admin o'yinni yakunladi!"); setAnn(room, { icon: "🏁", title: "FINAL", text: "Bunker Xronikasi ochilmoqda..." }); }); };
+$("btnRestartRoom").onclick = () => mutate(room => {
+  if (room.hostId !== myId) return false;
+  room.status = "lobby"; room.round = 1; room.roundEvent = null; room.roundChallenge = null; room.votes = {}; room.stage = null; room.final = null;
+  room.scenario = pickRandom(SCENARIOS); room.players = room.players.map(p => newPlayer(p.id, p.name)); room.spots = calcSpots(room.players.length);
+  room.feed = ["🔄 Yangi o'yin uchun lobbi ochildi!"];
+});
+
+// ============================ FINAL: XRONIKA, MUKOFOT, LAQABLAR ============================
+const bn = (p) => `<b>${esc(p.name)}</b>`;
+const tt = (p, k) => esc(short(p.traits[k]));
+
+const W1 = [
+  (a, b) => `${bn(a)} birinchi kuni hammaga «${tt(a, "job")}»ligini maqtab chiqdi. ${bn(b)} esa «${tt(b, "baggage")}»ni yostig'i tagiga yashirdi — hech kim bilmaydi deb o'ylaydi.`,
+  (a, b) => `${bn(a)} birinchi kechada ${bn(b)}ning yonboshiga «adashib» yotib qoldi. Sababi: «sovuq». Bunkerda harorat 24 daraja.`,
+  (a, b) => `Birinchi haftadayoq ${bn(a)}ning «${tt(a, "health")}»i hammaning asabini ishdan chiqardi. ${bn(b)} esa tunda hammani uyg'otib «tinch bo'linglar!» deb baqirdi.`,
+  (a, b) => `${bn(a)} hojatxona navbatini buzdi va ${bn(b)} bilan jang qildi. Natija: ${bn(b)} o'ch olish uchun 2 kun hojatxonaga bormadi — hamma azob chekdi.`
+];
+const M3 = [
+  (a, b) => `3-oyga kelib ${bn(a)} bilan ${bn(b)} «faqat gaplashamiz» deb hojatxona orqasiga o'ta boshladi. Bunker devorlari yupqa — hamma hamma narsani eshitdi. Hech kim hech narsa demadi.`,
+  (a, b) => `${bn(a)} zerikib ${bn(b)}ga «Dunyo oxiri bo'lsa ham seni yaxshi ko'raman» dedi. ${bn(b)}: «Menimcha bu samogonning ovozi» deb javob berdi.`,
+  (a, b) => `${bn(b)} ${bn(a)}ning «${tt(a, "baggage")}»ini «sinab ko'rish»ni so'radi. ${bn(a)} rozi bo'ldi. Ertasi kuni hamma ikkalasiga ham ma'noli ko'z qisib qaradi.`,
+  (a, b) => `${bn(a)} va ${bn(b)} orasida «${tt(a, "hobby")}» tufayli sirli ittifoq paydo bo'ldi. Hech kim qanday ittifoq ekanini bilmaydi, lekin hamma hasad qiladi.`,
+  (a, b) => `${bn(a)} ${bn(b)}ning yostig'iga yashirincha «sevgi xati» tashladi. Xat ertasi kuni bunker devorida osilib turardi. Hamma gap — ${bn(b)}ning yuzida.`
+];
+const M6 = [
+  (a, b) => `6-oyga kelib ovqat tugadi. ${bn(a)} ${bn(b)}ga qarab «sen biroz to'laroqsan» dedi. ${bn(b)} o'sha kuni krovatini eshik oldiga ko'chirib uxladi.`,
+  (a, b) => `${bn(a)} yashirin zaxirani topdi: «${tt(a, "baggage")}». Hamma ayblaganda «Men faqat saqlab turgandim» dedi. 3 kun hech kim u bilan gaplashmadi.`,
+  (a, b) => `${bn(b)} qorong'uda «${tt(b, "fact")}» deb yig'lab yubordi. ${bn(a)} uni quchoqlab «hammasi yaxshi bo'ladi» dedi va yashirincha cho'ntagini titkiladi.`,
+  (a, b) => `Qo'shiq tanlovi o'tkazildi. ${bn(a)} g'olib bo'ldi (ovozi xurrakdek). ${bn(b)} esa mukofot sifatida «1 kunlik jim bo'lish» oldi.`
+];
+const ENDS = [
+  (a) => `${bn(a)} oxirgi kunda «${tt(a, "baggage")}»ni hammaga tarqatdi va «meni kechiringlar» dedi — hech kim nimaga kechirishni bilmasdi.`,
+  (a) => `${bn(a)} bunkerdan chiqib birinchi ish qilib sobiq sevgilisiga yozdi. Javob: «Bu raqam bloklangan.»`,
+  (a) => `${bn(a)} chiqishi bilan «${tt(a, "hobby")}»ni yana boshladi. Dunyo uni 30 soniyadan keyin yana bunkerga qaytarishni xohladi.`,
+  (a) => `${bn(a)} bunkerdan chiqib hammaga «Men sizlarni sevaman» deb xat tarqatdi. Hamma uni spam deb bloklab qo'ydi.`,
+  (a) => `${bn(a)} oxirida hammaning sirini ochib yubordi: «${tt(a, "fact")}» — aslida o'zining siri ekan. Hamma kuldi.`
+];
+const DEATHS = [
+  (p) => `ko'chaga chiqishi bilan «${tt(p, "job")}»ligini maqtab turganda zombilar buni «kasbiy hazil» deb o'ylab, kulib turib yeb qo'ydi.`,
+  (p) => `«${tt(p, "baggage")}» bilan o'zini himoya qilmoqchi bo'ldi — zombi buni sovg'a deb oldi va uni ham o'zi bilan olib ketdi.`,
+  (p) => `qorong'ida «${tt(p, "health")}» tufayli yuz metrdan eshitildi. Zombilar «ovqat!» deb yugurib kelishdi.`,
+  (p) => `eshik oldida «Men sizni kechirdim» deb baqirib turganda radiatsiyadan sochi yonib ketdi. G'ururi esa saqlanib qoldi.`,
+  (p) => `ko'chada shoshib hojatga o'tirgan edi — zombilar aynan o'sha payt «tushlik»ka chiqishgan ekan. Eng uyatli o'lim.`,
+  (p) => `«${tt(p, "fact")}» ekani ayon bo'lgach, zombilar ham undan nafratlanib yeyishdan bosh tortishdi. U hali ham tashqarida yuribdi.`
+];
+
+function assignTitles(players) {
+  const used = new Set(), res = {};
+  players.forEach(p => {
+    const txt = Object.values(p.traits || {}).join(" ").toLowerCase(); let title = null;
+    for (const [re, t] of SHAME_RULES) { if (re.test(txt) && !used.has(t)) { title = t; break; } }
+    if (!title) title = pickRandom(SHAME_GENERIC.filter(t => !used.has(t)).concat(SHAME_GENERIC));
+    used.add(title); res[p.id] = title;
+  });
+  return res;
+}
+
+function buildStory(room, survivors) {
+  const S = shuffle(survivors), sc = room.scenario, out = [];
+  if (!S.length) return [{ tag: "XATO", html: "Hech kim bunkerga kira olmadi. Zombilar bayram qildi." }];
+  out.push({ tag: "KIRISH", html: `${S.map(bn).join(", ")} bunkerga kirdi, og'ir eshik yopildi. ${esc(sc.time)} boshlandi. Hamma «bu oson bo'ladi» deb o'ylardi.` });
+  if (S.length === 1) {
+    const p = S[0];
+    out.push({ tag: "1-HAFTA", html: `${bn(p)} bunkerda yolg'iz. Birinchi kuni «${tt(p, "job")}»ligini devorga maqtab berdi. Devor jim turdi — birinchi marta kimdir uni tinglagandek bo'ldi.` });
+    out.push({ tag: "3-OY", html: `${bn(p)} «${tt(p, "baggage")}» bilan «suhbatlashishni» boshladi. Endi hojatxona ham, devor ham, unitaz ham — unga yaqin do'st.` });
+    out.push({ tag: "OXIRI", html: pickRandom(ENDS)(p) });
+  } else {
+    const pr = (i) => [S[i % S.length], S[(i + 1) % S.length]];
+    out.push({ tag: "1-HAFTA", html: pickRandom(W1)(...pr(0)) });
+    out.push({ tag: "3-OY", html: pickRandom(M3)(...pr(1)) });
+    out.push({ tag: "6-OY", html: pickRandom(M6)(...pr(2)) });
+    const idx = shuffle(ENDS.map((_, i) => i));
+    S.forEach((p, i) => out.push({ tag: "OXIRI", html: ENDS[idx[i % ENDS.length]](p) }));
   }
+  out.push({ tag: "XULOSA", html: "Insoniyat qutulib qolmadi, lekin bunkerda eng yaxshi «kontent» tug'ildi." });
+  return out;
+}
+
+function buildFinal(room) {
+  const survivors = room.players.filter(p => p.alive), kicked = room.players.filter(p => !p.alive);
+  const titles = assignTitles(room.players), deaths = {};
+  kicked.forEach((p, i) => { deaths[p.id] = DEATHS[(i + Math.floor(Math.random() * DEATHS.length)) % DEATHS.length](p); });
+  const awards = [], sorted = [...room.players].sort((a, b) => (b.votesReceived || 0) - (a.votesReceived || 0));
+  const usedP = new Set();
+  if (sorted[0] && sorted[0].votesReceived > 0) { awards.push({ label: "👑 Bunkerning Eng Nafratlangan Odami", pid: sorted[0].id, note: `${sorted[0].votesReceived} ta ovoz oldi` }); usedP.add(sorted[0].id); }
+  const zero = room.players.filter(p => !(p.votesReceived > 0) && !usedP.has(p.id));
+  if (zero.length && room.round > 1) { const z = pickRandom(zero); awards.push({ label: "🕊️ «Hech Kim Ovoz Bermagan» (shubhali darajada sezilmas)", pid: z.id, note: "" }); usedP.add(z.id); }
+  const rest = shuffle(room.players.filter(p => !usedP.has(p.id))), al = shuffle(AWARDS);
+  for (let i = 0; i < Math.min(rest.length, 4); i++) awards.push({ label: al[i], pid: rest[i].id, note: "(tasodifiy, lekin bahslashib ko'ringlar!)" });
+  return { story: buildStory(room, survivors), awards, titles, deaths };
+}
+function finishGame(room) { room.status = "finished"; room.stage = null; room.final = buildFinal(room); }
+
+// ============================ RENDER ============================
+function updateStageTimer() {
+  const st = roomData && roomData.stage; if (!st) return;
+  const s = Math.max(0, Math.ceil((st.endsAt - Date.now()) / 1000));
+  $("stageTimer").textContent = s > 0 ? `⏱️ ${s} s` : "⏰ VAQT TUGADI!";
+  if (s === 0 && stageBeepFor !== st.endsAt) { stageBeepFor = st.endsAt; playTone(240, "sawtooth", 0.5); }
+}
+setInterval(updateStageTimer, 500);
+
+function renderRoom() {
+  const scr = { home: $("screenHome"), lobby: $("screenLobby"), game: $("screenGame"), final: $("screenFinal") };
+  Object.values(scr).forEach(s => s.classList.add("hidden")); $("gameBottomNav").classList.add("hidden");
+  $("btnLeave").classList.toggle("hidden", !roomData);
+  if (!roomData) { scr.home.classList.remove("hidden"); $("glassKickedOverlay").classList.remove("open"); return; }
+  const r = roomData, isHost = r.hostId === myId, me = byId(r, myId);
+
+  if (me && r.status === "playing" && !me.alive) {
+    if (!lastKicked) { glassDismissed = false; playTone(180, "sawtooth", 0.45); }
+    lastKicked = true;
+    if (!glassDismissed) {
+      $("kickedGlassRole").textContent = (r.final && r.final.titles && r.final.titles[me.id]) || "💀 Sharmandali Mag'lub";
+      $("kickedGlassDesc").textContent = `${me.name}, seni bunkerdan tepib haydashdi! Tashqarida «${short(me.traits.baggage)}» bilan omad!`;
+      $("glassKickedOverlay").classList.add("open");
+    }
+  } else { lastKicked = false; $("glassKickedOverlay").classList.remove("open"); }
+
+  if (r.status === "lobby") {
+    scr.lobby.classList.remove("hidden");
+    $("lobbyRoomCode").textContent = r.code; $("lobbyScenarioTitle").textContent = r.scenario.title; $("lobbyScenarioDesc").textContent = r.scenario.desc;
+    $("lobbySpotsChip").textContent = `🚪 Joylar: ${r.spots} ta`; $("lobbyTimeChip").textContent = `⏳ ${r.scenario.time}`; $("lobbyCount").textContent = r.players.length;
+    $("btnRerollScenario").classList.toggle("hidden", !isHost); $("btnStartGame").classList.toggle("hidden", !isHost); $("waitingHostMsg").classList.toggle("hidden", isHost);
+    $("lobbyPlayersList").innerHTML = r.players.map(p => `<div class="player-row ${p.id === myId ? "me" : ""}"><div class="p-name"><span>${esc(p.name)}</span>${p.id === r.hostId ? '<span class="badge-host">ADMIN</span>' : ""}${p.id === myId ? '<span class="badge-me">SEN</span>' : ""}</div>${isHost && p.id !== myId ? `<button class="troll-chip" data-act="lobbykick" data-id="${esc(p.id)}">❌</button>` : '<span style="font-size:12px;color:var(--green);">Tayyor</span>'}</div>`).join("");
+    return;
+  }
+
+  if (r.status === "playing") {
+    scr.game.classList.remove("hidden"); $("gameBottomNav").classList.remove("hidden");
+    const aliveN = r.players.filter(p => p.alive).length, voteN = Object.keys(r.votes || {}).length;
+    $("gameRoundNum").textContent = r.round;
+    $("gameAliveChip").textContent = `Tirik: ${aliveN} | Joy: ${r.spots} | Ovoz: ${r.round === 1 ? "YO'Q" : voteN + "/" + aliveN}`;
+    const eb = $("roundEventBox"); eb.classList.toggle("hidden", !r.roundEvent);
+    if (r.roundEvent) eb.innerHTML = `<b>🌙 Tungi voqea:</b> ${esc(r.roundEvent)}<div class="sub">Nomi tilga olinganlar o'zini oqlashi shart!</div>`;
+    const cb = $("roundChalBox"); const ch = r.roundChallenge; cb.classList.toggle("hidden", !ch);
+    if (ch) { const ct = CHALLENGE_TYPES[ch.type]; cb.innerHTML = `<b>🎲 Raund o'yini — ${ct.label}</b><br>${esc(ch.text)}<div class="sub">${esc(ct.hint)}</div>`; }
+    $("gameRuleHint").textContent = r.round === 1 ? "1-RAUND: hech kim haydalmaydi. Faqat KASB kartangni och." : `RAUND #${r.round}: kamida ${Math.min(baseAllowed(r.round), 6)} ta karta ochiq bo'lishi kerak, aks holda +1 qarshi ovoz! Ovoz ber.`;
+    const bv = $("btnOpenVoteModal"); bv.disabled = r.round === 1 || (me && !me.alive);
+    bv.textContent = r.round === 1 ? "🛡️ 1-raundda ovoz yo'q" : (me && !me.alive ? "💀 Sen haydalgansan" : "🗳️ Kimni haydaymiz?");
+    $("hostGameActions").classList.toggle("hidden", !isHost);
+
+    const stg = r.stage; $("stageBox").classList.toggle("hidden", !stg);
+    if (stg) { const sp = byId(r, stg.pid); $("stageWho").textContent = sp ? sp.name : "???"; $("stageTask").textContent = stg.task; $("btnStageClear").classList.toggle("hidden", !isHost); updateStageTimer(); }
+    const cur = me && me.curse && me.curse.round === r.round ? me.curse : null; $("curseBanner").classList.toggle("hidden", !cur); if (cur) $("curseBanner").textContent = cur.text;
+
+    if (me && me.traits) {
+      $("myStatusBadge").textContent = me.alive ? "O'YINDA" : "HAYDALGAN 💀"; $("myStatusBadge").style.color = me.alive ? "var(--green)" : "var(--accent)";
+      const allowed = allowedReveals(me, r.round), opened = revealedCount(me);
+      $("myOpenQuotaText").textContent = `Ochilgan: ${opened}/${allowed}${me.bonusReveals ? ` (+${me.bonusReveals} admin ruxsati)` : ""}${r.round === 1 ? " • faqat Kasb" : ""}`;
+      $("myTraitsList").innerHTML = Object.keys(TRAIT_LABELS).map(k => {
+        const open = !!me.revealed[k], trolled = !!(me.trolled && me.trolled[k]), blocked = r.round === 1 && k !== "job";
+        const can = me.alive && !open && !blocked && opened < allowed;
+        return `<div class="trait-item ${open ? "revealed" : ""} ${trolled ? "trolled" : ""}"><div><div class="trait-label">${TRAIT_LABELS[k]}</div><div class="trait-val">${esc(me.traits[k])}</div></div>${open ? '<span class="revealed-tag">👁️ Ochiq</span>' : (me.alive ? `<button class="reveal-btn" data-act="reveal" data-key="${k}" ${can ? "" : "disabled"}>${blocked ? "2-raund" : "Ochish"}</button>` : "")}</div>`;
+      }).join("");
+      const card = getCard(me.special);
+      if (card) { $("mySpecialTitle").textContent = card.title; $("mySpecialDesc").textContent = card.desc; $("mySpecialState").textContent = me.specialUsed ? "ISHLATILGAN" : "TAYYOR"; const bs = $("btnUseSpecial"); bs.disabled = me.specialUsed || !me.alive; bs.textContent = me.specialUsed ? "✅ Ishlatilgan" : "⚡ Kartani ishlatish"; }
+      $("myMissionText").textContent = me.mission || ""; $("btnMissionDone").textContent = me.missionDone ? "✅ Bajardim (bosib qaytarish)" : "☐ Bajardim deb belgilash";
+    }
+
+    $("tablePlayersContainer").innerHTML = r.players.map(p => {
+      const against = Object.values(r.votes || {}).filter(v => v === p.id).length + (p.extraVotes || 0);
+      const needBonus = isHost && p.alive && revealedCount(p) >= allowedReveals(p, r.round);
+      return `<div class="board-player ${p.alive ? "" : "kicked"}"><div class="board-header"><div class="p-name"><span>${p.alive ? "🟢" : "💀"} ${esc(p.name)}</span>${p.id === myId ? '<span class="badge-me">SEN</span>' : ""}</div><div style="display:flex;align-items:center;gap:6px;">${needBonus ? `<button class="troll-chip green" data-act="bonus" data-id="${esc(p.id)}">+1 karta</button>` : ""}<span style="font-size:11px;font-weight:800;color:${against > 0 || !p.alive ? "var(--accent)" : "var(--muted)"};">${p.alive ? (r.round === 1 ? "1-Raund" : "Ovoz: " + against) : "HAYDALGAN"}</span></div></div>
+        <div class="board-traits">${Object.keys(TRAIT_LABELS).map(k => { const o = p.revealed && p.revealed[k], tr = p.trolled && p.trolled[k]; return `<div class="mini-trait ${o ? "open" : ""} ${tr ? "trolled-trait" : ""}"><div class="mini-k">${TRAIT_LABELS[k]}</div><div class="mini-v ${o ? "" : "hidden-v"}">${o ? esc(p.traits[k]) : "🔒 Yopiq"}</div></div>`; }).join("")}</div>
+        ${p.id !== myId && p.alive ? `<div class="troll-bar">${STAMPS.map(s => `<button class="troll-chip" data-act="stamp" data-id="${esc(p.id)}" data-st="${s.id}">${s.label}</button>`).join("")}</div>` : ""}</div>`;
+    }).join("");
+
+    $("gameScenarioTitle").textContent = r.scenario.title; $("gameScenarioDesc").textContent = r.scenario.desc;
+    $("gameBunkerExtras").innerHTML = `<span class="meta-chip">⏳ ${esc(r.scenario.time)}</span><span class="meta-chip">📦 ${esc(r.scenario.extras)}</span>`;
+    $("gameFeedList").innerHTML = (r.feed || []).map(i => `<div class="feed-item">${esc(i)}</div>`).join("");
+    return;
+  }
+
+  // FINAL
+  scr.final.classList.remove("hidden"); $("btnRestartRoom").classList.toggle("hidden", !isHost);
+  const f = r.final || buildFinal(r);
+  const nm = (id) => { const p = byId(r, id); return p ? esc(p.name) : "?"; };
+  $("finalSurvivorsList").innerHTML = r.players.filter(p => p.alive).map(p => `<div class="board-player" style="border-color:var(--green);"><div class="p-name"><span>🏆 ${esc(p.name)}</span><span class="badge-shame">${esc(f.titles[p.id] || "")}</span></div><div style="font-size:12px;line-height:1.5;color:#d4d4dc;"><b>Kasbi:</b> ${esc(p.traits.job)}<br><b>Tabiati:</b> ${esc(p.traits.bio)}<br><b>Sog'lig'i:</b> ${esc(p.traits.health)}<br><b>Qiziqishi:</b> ${esc(p.traits.hobby)}<br><b>Siri:</b> ${esc(p.traits.fact)}<br><b>Bagaji:</b> ${esc(p.traits.baggage)}</div></div>`).join("") || '<div style="font-size:12px;color:var(--muted);">Hech kim kirmadi.</div>';
+  $("finalStory").innerHTML = f.story.map(s => `<div class="story-line"><span class="story-tag">${esc(s.tag)}</span>${s.html}</div>`).join("");
+  $("finalAwards").innerHTML = f.awards.map(a => `<div class="award-row"><span>${esc(a.label)}</span><span style="text-align:right;"><b>${nm(a.pid)}</b>${a.note ? `<br><span style="font-size:10px;color:var(--muted);">${esc(a.note)}</span>` : ""}</span></div>`).join("");
+  const kicked = r.players.filter(p => !p.alive);
+  $("finalKickedList").innerHTML = kicked.length ? kicked.map(p => `<div class="board-player kicked" style="opacity:.92;"><div class="p-name"><span>💀 ${esc(p.name)}</span><span class="badge-shame">${esc(f.titles[p.id] || "")}</span></div><div style="font-size:12px;line-height:1.45;color:#d4d4dc;">${esc(p.name)} (${esc(short(p.traits.job))}) ${f.deaths[p.id] || ""}</div></div>`).join("") : '<div style="font-size:12px;color:var(--muted);">Hech kim haydalmadi.</div>';
+  $("finalMissions").innerHTML = r.players.map(p => `<div class="award-row"><span><b>${esc(p.name)}</b>: ${esc(p.mission || "—")}</span><span>${p.missionDone ? "✅" : "❌"}</span></div>`).join("");
+}
+
+// Bosishlar (event delegation)
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-act]"); if (!b || b.disabled) return;
+  const a = b.dataset.act;
+  if (a === "reveal") revealMyTrait(b.dataset.key);
+  else if (a === "bonus") grantBonus(b.dataset.id);
+  else if (a === "stamp") sendStamp(b.dataset.id, b.dataset.st);
+  else if (a === "lobbykick") mutate(room => { if (room.hostId !== myId || room.status !== "lobby") return false; room.players = room.players.filter(p => p.id !== b.dataset.id); room.spots = calcSpots(room.players.length); });
+});
+
+// Ishga tushirish
+(async () => {
+  await initBackend();
+  const last = localStorage.getItem("bunker_last_room");
+  if (last && !urlRoom) {
+    try { const ex = await loadRoomOnce(last); if (ex && ex.players.some(p => p.id === myId)) subscribeToRoom(last); else localStorage.removeItem("bunker_last_room"); } catch (e) {}
+  }
+  renderRoom();
 })();
-</script></body></html>
+</script>
+</body>
+</html>
